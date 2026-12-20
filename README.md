@@ -13,10 +13,10 @@ Onni_S/
 │   ├── tieu-luan-bao-cao.html      Viết tiểu luận và chỉnh sửa báo cáo đồ án
 │   ├── web-phan-mem-tool.html      Làm Web, Phần mềm và Tool
 │   └── thiet-ke-giao-dien.html     Thiết kế giao diện
-├── lien-he.html                    Email, số điện thoại, form soạn email (điền sẵn từ công cụ ước tính)
+├── lien-he.html                    Email và số điện thoại (có nút sao chép)
 ├── 404.html                        Trang báo lỗi (hosting tự dùng)
 ├── css/style.css                   Màu sắc, bố cục, hiệu ứng (màu chính ở đầu file, trong :root)
-└── js/main.js                      Nền pixel, hiệu ứng, menu, chủ đề sáng/tối, đếm số, ước tính chi phí, form liên hệ
+└── js/main.js                      Nền pixel, hiệu ứng, menu, chủ đề sáng/tối, đếm số, ước tính chi phí, sao chép liên hệ
 ```
 
 ## Sửa nội dung

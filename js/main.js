@@ -80,42 +80,6 @@ if('ResizeObserver' in window)new ResizeObserver(()=>{updateMaxScroll();onScroll
 applyScroll();
 if(topBtn)topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:R?'auto':'smooth'}));
 
-/* ánh sáng theo chuột trên thẻ dịch vụ (rAF) */
-if(!R&&matchMedia('(hover:hover)').matches){
- document.querySelectorAll('.card').forEach(c=>{
-  let raf=0,cx=0,cy=0;
-  c.addEventListener('pointermove',e=>{
-   cx=e.clientX;cy=e.clientY;
-   if(!raf)raf=requestAnimationFrame(()=>{
-    raf=0;
-    const r=c.getBoundingClientRect();
-    c.style.setProperty('--mx',(cx-r.left)+'px');
-    c.style.setProperty('--my',(cy-r.top)+'px');
-   });
-  });
- });
-}
-
-/* nghiêng nhẹ khung workspace ở hero theo chuột (rAF) */
-const ws=document.querySelector('.hr .ws');
-if(ws&&!R&&matchMedia('(hover:hover)').matches){
- const hr2=ws.closest('.hr');
- let raf=0,cx=0,cy=0;
- hr2.addEventListener('pointermove',e=>{
-  cx=e.clientX;cy=e.clientY;
-  if(!raf)raf=requestAnimationFrame(()=>{
-   raf=0;
-   const r=hr2.getBoundingClientRect();
-   ws.style.setProperty('--ry',((cx-r.left)/r.width-.5)*10+'deg');
-   ws.style.setProperty('--rx',(.5-(cy-r.top)/r.height)*8+'deg');
-  });
- });
- hr2.addEventListener('pointerleave',()=>{
-  if(raf){cancelAnimationFrame(raf);raf=0;}
-  ws.style.setProperty('--ry','0deg');
-  ws.style.setProperty('--rx','0deg');
- });
-}
 
 /* sao chép email, số điện thoại */
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
@@ -204,12 +168,11 @@ if(est){
   'viet-tl':{t:'Viết tiểu luận, có trích dẫn nguồn',a:400000,b:700000,d:'Giá tùy mức độ đề tài, không đạo văn'},
   'web':{t:'Làm Web, Phần mềm và Tool',n:1,d:'Giá thương lượng theo yêu cầu của sản phẩm'},
   'ui':{t:'Thiết kế giao diện',n:1,d:'Giá thương lượng theo yêu cầu của sản phẩm'}};
- const lv=$('lv'),P=$('est-p'),A=$('est-a'),fmt=n=>n.toLocaleString('vi-VN')+'đ';
+ const lv=$('lv'),P=$('est-p'),fmt=n=>n.toLocaleString('vi-VN')+'đ';
  const upd=()=>{
   const k=est.querySelector('input[name=dv]:checked').value,d=D[k],l=+lv.value;
   $('est-t').textContent=d.t;$('est-d').textContent=d.d;$('lvl').hidden=!!d.n;
   P.textContent=d.n?'Thương lượng':fmt(Math.round((d.a+(d.b-d.a)*l/2)/5000)*5000);
-  A.href='lien-he.html?dv='+k+(d.n?'':'&muc='+l)+'#gui-yeu-cau';
   if(!R){P.classList.remove('pop');void P.offsetWidth;P.classList.add('pop');}
  };
  est.addEventListener('input',upd);upd();
@@ -229,47 +192,4 @@ if(sn){
  map.forEach((a,id)=>{const t=document.getElementById(id);if(t)so.observe(t);});
 }
 
-/* form liên hệ: soạn email, sao chép, điền sẵn từ ước tính */
-const frm=$('gui-yeu-cau');
-if(frm){
- const mail=(document.querySelector('a[href^="mailto:"]')||{}).href?.replace('mailto:','')||'';
- const q=new URLSearchParams(location.search),dvSel=$('f-dv');
- if(q.get('dv')&&[...dvSel.options].some(o=>o.value===q.get('dv')))dvSel.value=q.get('dv');
- const lvN=['nhẹ','vừa','nặng'];
- const han=$('f-han');const td=new Date();han.min=new Date(td.getTime()-td.getTimezoneOffset()*6e4).toISOString().slice(0,10);
- const build=()=>{
-  const g=id=>$(id).value.trim(),dv=dvSel.options[dvSel.selectedIndex].text,mu=q.get('muc');
-  const L=['Xin chào Onni_S,','',`Tôi cần: ${dv}`];
-  if(g('f-mon'))L.push(`Môn học / sản phẩm: ${g('f-mon')}`);
-  if(mu!==null&&q.get('dv')===dvSel.value&&lvN[+mu])L.push(`Mức độ dự kiến: ${lvN[+mu]}`);
-  if(han.value)L.push(`Hạn mong muốn: ${han.value.split('-').reverse().join('/')}`);
-  L.push('','Mô tả yêu cầu:',g('f-mt'),'');
-  if(g('f-sdt'))L.push(`Liên hệ lại: ${g('f-sdt')}`);
-  L.push(g('f-ten')?`Cảm ơn bạn, ${g('f-ten')}`:'Cảm ơn bạn');
-  const body=L.join('\n');
-  return {subject:'[Onni_S] Yêu cầu: '+dv,body};
- };
- const ok=()=>{
-  const v=$('f-mt').value.trim().length>=8;
-  $('f-mt').closest('.f').classList.toggle('bad',!v);
-  $('f-err').hidden=v;
-  if(!v){$('f-mt').focus();return false}
-  if(!frm.checkValidity()){frm.reportValidity();return false}
-  return true;
- };
- $('f-mt').addEventListener('input',()=>{if(!$('f-err').hidden)ok();});
- frm.addEventListener('submit',e=>{
-  e.preventDefault();if(!ok())return;
-  const m=build();
-  location.href=`mailto:${mail}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
-  $('f-st').textContent='Đã mở ứng dụng email. Nếu chưa thấy, bấm "Sao chép nội dung" rồi dán vào email.';
- });
- $('f-copy').addEventListener('click',async()=>{
-  if(!ok())return;
-  const m=build();
-  try{await navigator.clipboard.writeText(m.subject+'\n\n'+m.body);$('f-st').textContent='Đã sao chép. Dán vào email hoặc tin nhắn gửi cho Onni_S.';}
-  catch{$('f-st').textContent='Không sao chép được, hãy bôi đen và chép thủ công.';}
- });
- if(location.hash==='#gui-yeu-cau'&&q.get('dv'))setTimeout(()=>$('f-mt').focus({preventScroll:true}),600);
-}
 }
