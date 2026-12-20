@@ -59,3 +59,5 @@ Vercel:
 ## Đổi tên miền
 
 `https://onni-s.example` chỉ là tên miền tạm (placeholder), đang dùng trong thẻ canonical, Open Graph, JSON-LD, `sitemap.xml` và `robots.txt`. Khi có tên miền thật, dùng Tìm và thay thế trong toàn thư mục (VS Code: Ctrl+Shift+H) để đổi `https://onni-s.example` thành tên miền của bạn.
+
+Lưu ý khi đưa lên thư mục con (ví dụ GitHub Pages dạng `ten.github.io/ten-repo/`): `404.html` và `site.webmanifest` dùng đường dẫn tuyệt đối từ gốc (`/`), để trang 404 hiển thị đúng ở mọi độ sâu đường dẫn. Nếu web không nằm ở gốc tên miền, thêm tiền tố thư mục (ví dụ `/ten-repo/`) vào các đường dẫn bắt đầu bằng `/` trong hai file này.
