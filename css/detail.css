@@ -1305,6 +1305,14 @@ html:not(.js) .js-only {
   font-weight: 700;
 }
 
+.test-console-bar .demo-caption {
+  color: var(--sky-50);
+}
+
+.test-console-bar .demo-caption::before {
+  border-color: #fff;
+}
+
 .test-console-rows {
   padding: 16px 20px;
   display: grid;
@@ -1516,6 +1524,10 @@ html:not(.js) .js-only {
   font-weight: 700;
   text-transform: uppercase;
   color: var(--spark);
+}
+
+.gate-03-phase--handover .gate-03-kicker {
+  color: #fff;
 }
 
 .gate-03-phase h3 {
@@ -1886,14 +1898,16 @@ html:not(.js) .js-only {
   gap: 6px;
 }
 
-.flow-node h3 {
+.flow-node-title {
+  display: block;
   font-family: var(--font-disp);
   font-weight: 800;
   font-size: 19px;
   line-height: 1.2;
 }
 
-.flow-node p {
+.flow-node-text {
+  display: block;
   font-size: 15px;
   line-height: 1.45;
   color: var(--ink-2);

@@ -260,7 +260,7 @@
           <h3>Trạng thái hiển thị</h3>
           <div class="layer-body">
             <p>Thể hiện đủ trạng thái của thành phần và màn hình trong quá trình dùng thực tế; phí thiết kế chưa gồm lập trình thành mã chạy được.</p>
-            <div class="state-chips" aria-label="Các trạng thái giao diện được dựng">
+            <div class="state-chips" role="group" aria-label="Các trạng thái giao diện được dựng">
               <span class="state-chip">TRỐNG DỮ LIỆU</span>
               <span class="state-chip state-chip--load">ĐANG TẢI</span>
               <span class="state-chip state-chip--err">BÁO LỖI</span>
@@ -345,7 +345,7 @@
           </div>
         </div>
 
-        <div class="prep-scope" id="pham-vi" aria-labelledby="phamvi-h">
+        <div class="prep-scope" id="pham-vi" role="region" aria-labelledby="phamvi-h">
           <h3 class="prep-subhead" id="phamvi-h">Ranh giới thiết kế</h3>
           <p class="yesno-rule">Phí thiết kế <strong>chưa gồm lập trình</strong>; mọi màn hình đều làm thủ công và <strong>không dùng AI tạo sinh</strong>.</p>
 
@@ -461,8 +461,8 @@
               <span class="fw-row"><i class="fw-dot fw-dot--spark"></i><i class="fw-bar fw-bar--sm"></i></span>
             </span>
             <span class="flow-node-body">
-              <h3>Khóa danh sách</h3>
-              <p>Chốt số màn hình và chữ thật.</p>
+              <span class="flow-node-title">Khóa danh sách</span>
+              <span class="flow-node-text">Chốt số màn hình và chữ thật.</span>
             </span>
           </button>
 
@@ -495,8 +495,8 @@
               <span class="fw-branch">↩ QUAY LẠI</span>
             </span>
             <span class="flow-node-body">
-              <h3>Duyệt luồng màn hình</h3>
-              <p>Xác nhận đường đi thao tác giữa các trang rồi mới dựng chi tiết.</p>
+              <span class="flow-node-title">Duyệt luồng màn hình</span>
+              <span class="flow-node-text">Xác nhận đường đi thao tác giữa các trang rồi mới dựng chi tiết.</span>
             </span>
           </button>
 
@@ -523,8 +523,8 @@
               </span>
             </span>
             <span class="flow-node-body">
-              <h3>Dựng từng trạng thái</h3>
-              <p>Thủ công từng màn trên lưới rõ ràng, không AI.</p>
+              <span class="flow-node-title">Dựng từng trạng thái</span>
+              <span class="flow-node-text">Thủ công từng màn trên lưới rõ ràng, không AI.</span>
             </span>
           </button>
 
@@ -546,8 +546,8 @@
               <span class="fw-done-badge">OK</span>
             </span>
             <span class="flow-node-body">
-              <h3>Rà soát &amp; bàn giao</h3>
-              <p>Chỉnh theo góp ý, giao bản thiết kế (chưa gồm lập trình).</p>
+              <span class="flow-node-title">Rà soát &amp; bàn giao</span>
+              <span class="flow-node-text">Chỉnh theo góp ý, giao bản thiết kế (chưa gồm lập trình).</span>
             </span>
           </button>
         </div>
