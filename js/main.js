@@ -1,5 +1,5 @@
 {
-const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),R=RM.matches;
 const root=document.documentElement;root.classList.add('js');
 const $=id=>document.getElementById(id);
 
@@ -127,7 +127,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 /* chuyển trang mượt (đồng bộ 220ms với CSS .22s) */
 if(!R)document.addEventListener('click',e=>{
  const a=e.target.closest('a[href]');
- if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
+ if(RM.matches||!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
  const u=new URL(a.href,location.href);
  if(u.origin!==location.origin||/^(mailto|tel):/.test(u.protocol)||(u.pathname===location.pathname&&u.search===location.search))return;
  e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=u.href,220);
@@ -141,6 +141,7 @@ if(!R){
   if(!sum||!ans)return;
   let anim=null;
   sum.addEventListener('click',e=>{
+   if(RM.matches)return;
    e.preventDefault();
    if(anim){anim.cancel();anim=null;det.style.height='';}
    if(det.open){
@@ -168,6 +169,7 @@ if(tw&&!R){
  const w=['chỉnh sửa đồ án','viết tiểu luận','làm website','làm phần mềm, tool','thiết kế giao diện'];
  let i=0,k=w[0].length,del=true;
  const step=()=>{
+  if(RM.matches){tw.textContent=w[i];return}
   const t=w[i];
   if(del){k--;tw.textContent=t.slice(0,k);if(k<=0){del=false;i=(i+1)%w.length;return setTimeout(step,260)}return setTimeout(step,32)}
   k++;tw.textContent=w[i].slice(0,k);if(k>=w[i].length){del=true;return setTimeout(step,1700)}setTimeout(step,70);
