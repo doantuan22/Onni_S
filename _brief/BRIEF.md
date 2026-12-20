@@ -89,3 +89,11 @@ Hiệu năng: chỉ transform/opacity, rAF gom sự kiện, IntersectionObserver
 - Mở bằng Chrome headless chụp ảnh 1440×900 (full page) và 390×844: `"/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --hide-scrollbars --window-size=1440,900 --screenshot=out.png file:///.../index.html` (thêm `--virtual-time-budget=4000`). Tự xem ảnh, sửa chỗ vỡ, chữ tràn, khoảng trắng chết.
 - Không lỗi console (kiểm `node --check js/main.js`). Mọi link nội bộ tồn tại. HTML hợp lệ cơ bản (thẻ đóng đủ).
 - Rà lại mục 4: tự chỉ ra trong báo cáo chỗ nào có nguy cơ "mùi AI" và đã xử lý thế nào.
+
+## 11. Bổ sung sau kiểm tra giả định
+- Mỗi trang con có thêm mục "không nhận" riêng (giữ nguyên từ HTML cũ): đồ án "Sửa đề bài hoặc đổi yêu cầu môn học giúp bạn"; tiểu luận "Làm đồ án hoặc viết mã", "Sao chép nguyên văn hoặc làm bài không có nguồn"; web và thiết kế: xem HTML cũ.
+- Bảo hành (03) đúng nguyên văn điều kiện: chỉ khi mã bàn giao chưa bị chỉnh sửa ngoài phạm vi; không áp dụng cho tính năng thêm mới hay lỗi từ máy chủ khách tự triển khai; kiểm thử trong môi trường phát triển, chưa gồm cài lên máy chủ.
+- Sửa báo cáo đồ án: thống nhất cách nói "tính riêng, theo mức sửa bài 70.000–120.000đ".
+- Điểm A+: dùng tên nhóm "Môn nền tảng" (DSA, OOP, RAC) và "Môn có đồ án" (Lập trình Web, Công nghệ phần mềm, Lập trình Windows, Trí tuệ nhân tạo) ở mọi nơi.
+- theme-color đã là #2563eb. Trong head index.html: giữ dòng 4–32 và link style.css; thay link font; xoá script theme.
+- Chụp toàn trang: --window-size=1440,4000 (Chrome chụp theo khung cửa sổ). Git Bash: gọi chrome qua đường dẫn "/c/Program Files/Google/Chrome/Application/chrome.exe", screenshot dạng /d/..., URL dạng file:///D:/...
