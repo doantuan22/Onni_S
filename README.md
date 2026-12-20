@@ -45,7 +45,9 @@ Vercel:
 
 - Mỗi trang có `title`, `description`, `canonical`, Open Graph, dữ liệu có cấu trúc JSON-LD (Organization, Service, BreadcrumbList, FAQPage) và `favicon.svg`.
 - `sitemap.xml`, `robots.txt` và các thẻ canonical/og đang dùng tên miền tạm `https://onni-s.example`. Khi có tên miền thật, tìm và thay chuỗi này trong toàn thư mục.
-- `og.svg` là ảnh chia sẻ; Facebook và Zalo chưa hiển thị SVG, nên nếu cần hãy xuất thành `og.png` (1200x630) rồi đổi đường dẫn trong thẻ `og:image`.
+- `og.png` (1200x630) là ảnh chia sẻ dùng trong `og:image`/`twitter:image`; `og.svg` là bản gốc. Sửa `og.svg` rồi xuất lại PNG, ví dụ: `chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=og.png og.svg`.
+- `site.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` dùng khi thêm trang vào màn hình chính điện thoại.
+- Câu hỏi thường gặp: khi thêm hoặc sửa một khối `<details>`, cập nhật luôn `FAQPage` trong JSON-LD ở `<head>` của trang đó.
 
 ## Tính năng chính
 
