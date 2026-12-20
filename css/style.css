@@ -477,3 +477,31 @@ html{scroll-behavior:smooth}
 .frm .small{margin:0;min-height:1.5em}
 @media(max-width:560px){.fg2{grid-template-columns:minmax(0,1fr)}}
 .cbox .call{display:inline-flex}
+
+/* ===== v8: chân trang, chủ đề sáng/tối, menu ===== */
+.tg{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;transition:border-color .2s,transform .3s var(--ease)}
+.tg:hover{border-color:var(--blue);transform:rotate(15deg)}
+.tg svg{width:20px;height:20px;grid-area:1/1;transition:opacity .25s,transform .4s var(--ease)}
+.tg .sun{opacity:0;transform:rotate(-90deg) scale(.5)}
+:root{--is-dark:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tg .sun{opacity:1;transform:none}:root:not([data-theme=light]) .tg .moon{opacity:0;transform:rotate(90deg) scale(.5)}}
+:root[data-theme=dark] .tg .sun{opacity:1;transform:none}:root[data-theme=dark] .tg .moon{opacity:0;transform:rotate(90deg) scale(.5)}
+.hd{gap:12px}.hd .nav{margin-inline:auto}
+@media(max-width:960px){.hd .nav{margin:0}.hd .tg{margin-left:auto}}
+footer{padding:clamp(44px,6vw,72px) 0 28px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.fb{display:grid;gap:18px;align-content:start;justify-items:start}.fb p{max-width:340px}
+.fgrid h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;font-weight:700}
+.fgrid nav,.fc{display:grid;gap:10px;align-content:start}
+.fgrid nav a,.fc a,.fc span{display:inline-flex;align-items:center;gap:8px;transition:color .2s,transform .25s var(--ease);width:fit-content}
+.fgrid nav a:hover,.fc a:hover{color:var(--deep);transform:translateX(3px)}
+.fc svg{width:18px;height:18px;flex:none;color:var(--deep)}
+.fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(32px,5vw,52px);padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-column:1/-1}}
+@media(max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+body.lock{overflow:hidden}
+.stat b,.est-p,.ring b{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.stat b{font-size:clamp(34px,4.4vw,54px);letter-spacing:-.03em}
+.est-p{letter-spacing:-.03em}
+.ring b{font-size:20px}
+.band .awards{align-items:start}

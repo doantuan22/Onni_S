@@ -22,7 +22,14 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* header + menu điện thoại */
 const hdr=$('hdr'),mb=$('mb');
-mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+const setMenu=o=>{hdr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Đóng menu':'Mở menu');document.body.classList.toggle('lock',o&&innerWidth<=960)};
+mb.addEventListener('click',()=>setMenu(!hdr.classList.contains('open')));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('open')){setMenu(false);mb.focus()}});
+document.addEventListener('click',e=>{if(hdr.classList.contains('open')&&!e.target.closest('header'))setMenu(false)});
+addEventListener('resize',()=>{if(innerWidth>960)setMenu(false)});
+/* chủ đề sáng, tối */
+$('tg').addEventListener('click',()=>{const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch{}});
 addEventListener('scroll',()=>hdr.classList.toggle('s',scrollY>4),{passive:true});
 hdr.classList.toggle('s',scrollY>4);
 
