@@ -65,4 +65,21 @@ const cio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){c
  const f=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=pre+v+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}},{threshold:.6});
 document.querySelectorAll('[data-n]').forEach(b=>{if(R)b.textContent=(b.dataset.p||'')+b.dataset.n+(b.dataset.s||'');cio.observe(b)});
 /* tilt: áp dụng cho cả .ws */
+
+/* ước tính chi phí */
+const est=$('est');
+if(est){
+ const D={'do-an':{t:'Chỉnh sửa, tối ưu đồ án',a:150000,b:300000,d:'Bàn giao trong khoảng 2 đến 5 ngày, tùy mức độ'},
+  'sua-bc':{t:'Chỉnh sửa tiểu luận, báo cáo đồ án',a:70000,b:120000,d:'Giá tùy mức độ đề tài'},
+  'viet-tl':{t:'Viết tiểu luận, có trích dẫn nguồn',a:400000,b:700000,d:'Giá tùy mức độ đề tài, không đạo văn'},
+  'web':{t:'Làm Web, Phần mềm và Tool',n:1,d:'Giá thương lượng theo yêu cầu của sản phẩm'},
+  'ui':{t:'Thiết kế giao diện',n:1,d:'Giá thương lượng theo yêu cầu của sản phẩm'}};
+ const lv=$('lv'),P=$('est-p'),A=$('est-a'),fmt=n=>n.toLocaleString('vi-VN')+'đ';
+ const upd=()=>{const k=est.querySelector('input[name=dv]:checked').value,d=D[k],l=+lv.value;
+  $('est-t').textContent=d.t;$('est-d').textContent=d.d;$('lvl').hidden=!!d.n;
+  P.textContent=d.n?'Thương lượng':fmt(Math.round((d.a+(d.b-d.a)*l/2)/5000)*5000);
+  A.href='lien-he.html?dv='+k+(d.n?'':'&muc='+l)+'#gui-yeu-cau';
+  if(!R){P.classList.remove('pop');void P.offsetWidth;P.classList.add('pop')}};
+ est.addEventListener('input',upd);upd();
+}
 }
