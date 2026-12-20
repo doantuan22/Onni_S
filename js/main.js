@@ -217,7 +217,7 @@ if(sn){
   for(const e of es)if(e.isIntersecting){
    links.forEach(l=>l.classList.remove('on'));
    const a=map.get(e.target.id);
-   if(a){a.classList.add('on');a.scrollIntoView({inline:'center',block:'nearest',behavior:R?'auto':'smooth'});}
+   if(a){a.classList.add('on');const nv=a.parentElement;const ar=a.getBoundingClientRect(),nr=nv.getBoundingClientRect();nv.scrollTo({left:nv.scrollLeft+ar.left-nr.left-(nv.clientWidth-ar.width)/2,behavior:RM.matches?'auto':'smooth'});}
   }
  },{rootMargin:'-40% 0px -55% 0px'});
  map.forEach((a,id)=>{const t=document.getElementById(id);if(t)so.observe(t);});
