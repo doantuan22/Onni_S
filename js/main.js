@@ -14,6 +14,20 @@
 
   const $ = id => document.getElementById(id);
 
+  // Pixelify and the system monospace fallback have different glyph widths.
+  const wordmark = document.querySelector('.ftr-wm');
+  if (wordmark && document.fonts && CSS.supports('font-size', '1cqi')) {
+    document.fonts.ready.then(() => {
+      const range = document.createRange();
+      range.selectNodeContents(wordmark);
+      const width = range.getBoundingClientRect().width;
+      if (width) {
+        const em = parseFloat(getComputedStyle(wordmark).fontSize);
+        wordmark.style.setProperty('--wordmark-size', `${100 * em / width}cqi`);
+      }
+    });
+  }
+
   /* Dọn lớp .rv cũ nếu trang con chưa nâng cấp vẫn dùng js/main.js mới */
   document.querySelectorAll('.rv').forEach(el => el.classList.remove('rv', 'in'));
 
@@ -37,22 +51,44 @@
     mobTiles.appendChild(frag);
   }
 
-  if (hdr && mb) {
+  if (hdr && mb && nav) {
+    const links = [...nav.querySelectorAll('a[href]')];
+    const background = new Set();
     const setMenu = open => {
+      if (open === hdr.classList.contains('open')) return;
       hdr.classList.toggle('open', open);
       mb.setAttribute('aria-expanded', String(open));
       mb.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
-      document.body.classList.toggle('lock', open && MQ_MOBILE.matches);
+      document.body.classList.toggle('lock', open);
+      if (open) {
+        const outside = document.querySelectorAll(
+          'body > :not(header, script, style), #hdr .mark, #hdr .hd-act > :not(#mb)'
+        );
+        for (const el of outside) {
+          if (el.inert) continue;
+          background.add(el);
+          el.inert = true;
+        }
+        nav.scrollTop = 0;
+        links[0]?.focus({ preventScroll: true });
+      } else {
+        for (const el of background) el.inert = false;
+        background.clear();
+        if (MQ_MOBILE.matches) mb.focus({ preventScroll: true });
+      }
     };
 
     mb.addEventListener('click', () => setMenu(!hdr.classList.contains('open')));
-    if (nav) {
-      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-    }
+    links.forEach(a => a.addEventListener('click', () => setMenu(false)));
     window.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && hdr.classList.contains('open')) {
+      if (!hdr.classList.contains('open')) return;
+      if (e.key === 'Escape') {
         setMenu(false);
-        mb.focus();
+      } else if (e.key === 'Tab') {
+        const items = [...links.filter(a => a.getClientRects().length), mb];
+        const i = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
       }
     });
     document.addEventListener('click', e => {
@@ -341,6 +377,11 @@
       const rect = heroCanvas.getBoundingClientRect();
       explodeLogo(e.clientX - rect.left, e.clientY - rect.top);
     });
+    heroCanvas.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (!e.repeat) explodeLogo();
+    });
 
     if ('IntersectionObserver' in window) {
       const co = new IntersectionObserver(entries => {
@@ -365,6 +406,9 @@
     resizeCanvas();
     const syncMotion = () => {
       heroCanvas.classList.toggle('is-interactive', !RM.matches);
+      heroCanvas.tabIndex = RM.matches ? -1 : 0;
+      heroCanvas.setAttribute('role', RM.matches ? 'img' : 'button');
+      heroCanvas.setAttribute('aria-label', RM.matches ? 'Logo pixel Onni_S' : 'Tách hạt logo Onni_S');
       if (RM.matches) {
         stopCanvasLoop();
         drawStatic();
