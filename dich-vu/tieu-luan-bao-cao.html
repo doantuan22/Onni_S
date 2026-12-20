@@ -33,6 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/detail.css">
+<link rel="stylesheet" href="../css/demo.css">
 </head>
 <body id="dau" class="svc-page svc-page--02">
 <a class="skip" href="#main">Bỏ qua, tới nội dung chính</a>
@@ -114,41 +115,49 @@
             <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
           <div class="detail-stage-body">
-            <svg class="detail-art art-essay" viewBox="0 0 320 240" shape-rendering="crispEdges" role="img" aria-label="Minh họa pixel trang tiểu luận được gạch sửa câu chữ và gắn nhãn trích nguồn">
-              <rect x="0" y="0" width="320" height="240" fill="#e0f4fe"/>
-              <!-- Back sheet -->
-              <rect x="52" y="20" width="224" height="202" fill="#eaf2ff" stroke="#0b1638" stroke-width="2"/>
-              <!-- Front manuscript sheet -->
-              <rect x="42" y="12" width="224" height="202" fill="#ffffff" stroke="#0b1638" stroke-width="2"/>
-              <!-- Document header block -->
-              <rect x="60" y="28" width="96" height="14" fill="#2563eb"/>
-              <rect x="208" y="28" width="40" height="14" fill="#e0f4fe" stroke="#0b1638" stroke-width="2"/>
-              <!-- Paragraph 1 -->
-              <rect x="60" y="56" width="188" height="8" fill="#0b1638"/>
-              <rect x="60" y="72" width="164" height="8" fill="#c9d7f0"/>
-              <rect class="e-strike" x="60" y="75" width="164" height="3" fill="#dc2626"/>
-              <!-- Corrected blue line + citation [1] -->
-              <rect class="e-fix" x="60" y="88" width="144" height="8" fill="#1d4ed8"/>
-              <g class="e-cite-1">
-                <rect x="212" y="84" width="36" height="16" fill="#f59e0b" stroke="#0b1638" stroke-width="2"/>
-                <rect x="220" y="90" width="4" height="4" fill="#0b1638"/>
-                <rect x="228" y="88" width="4" height="8" fill="#0b1638"/>
-                <rect x="236" y="90" width="4" height="4" fill="#0b1638"/>
-              </g>
-              <!-- Paragraph 2 -->
-              <rect x="60" y="114" width="188" height="8" fill="#0b1638"/>
-              <rect x="60" y="130" width="128" height="8" fill="#3b4a6b"/>
-              <g class="e-cite-2">
-                <rect x="196" y="126" width="36" height="16" fill="#38bdf8" stroke="#0b1638" stroke-width="2"/>
-                <rect x="204" y="132" width="4" height="4" fill="#0b1638"/>
-                <rect x="212" y="130" width="4" height="8" fill="#0b1638"/>
-                <rect x="220" y="132" width="4" height="4" fill="#0b1638"/>
-              </g>
-              <!-- Reference footer box -->
-              <rect x="60" y="158" width="188" height="40" fill="#eaf2ff" stroke="#0b1638" stroke-width="2"/>
-              <rect x="70" y="168" width="84" height="6" fill="#2563eb"/>
-              <rect x="70" y="180" width="152" height="6" fill="#3b4a6b"/>
-            </svg>
+            <div class="demo demo--essay" data-demo="essay">
+              <div class="demo-head">
+                <span class="demo-caption">Ví dụ minh hoạ</span>
+                <span class="essay-pin"><span class="essay-pin-dot" aria-hidden="true"></span>Báo cáo đồ án: chỉ nhận sửa</span>
+              </div>
+              <div class="essay-sheet">
+                <div class="essay-sheet-top">
+                  <span class="essay-doc-label">Bản thảo · phần mở đầu</span>
+                  <span class="essay-pen-label">Bút đỏ</span>
+                </div>
+                <p class="essay-quote">
+                  Trí tuệ nhân tạo <del class="pen-del">thay đổi hoàn toàn</del>
+                  <ins class="pen-ins">định hình lại</ins> cách con người học tập<sup class="pen-cite">[1]</sup>.
+                </p>
+                <div class="essay-notes" aria-label="Ký hiệu bút đỏ">
+                  <span class="essay-note"><i class="note-del" aria-hidden="true"></i>gạch câu cũ</span>
+                  <span class="essay-note"><i class="note-ins" aria-hidden="true"></i>chèn ý mới</span>
+                  <span class="essay-note"><i class="note-cite" aria-hidden="true"></i>thêm nguồn [1]</span>
+                </div>
+              </div>
+              <div class="demo-tabs" role="tablist" aria-label="Hình thức tiểu luận" data-tabs="essay">
+                <button class="demo-tab" type="button" role="tab" id="essay-tab-draft" aria-selected="true" aria-controls="essay-panel-draft" tabindex="0">Đã có bản thảo</button>
+                <button class="demo-tab" type="button" role="tab" id="essay-tab-new" aria-selected="false" aria-controls="essay-panel-new" tabindex="-1">Viết mới tiểu luận</button>
+              </div>
+              <div class="essay-panel" role="tabpanel" id="essay-panel-draft" aria-labelledby="essay-tab-draft" tabindex="0">
+                <p class="essay-fee"><span>Phí sửa bài</span><strong>70.000–120.000đ</strong></p>
+                <p class="essay-send-label">Cần gửi</p>
+                <ul class="essay-list">
+                  <li>Bản thảo hiện có</li>
+                  <li>Đề bài và yêu cầu môn học</li>
+                  <li>Hạn nộp bài</li>
+                </ul>
+              </div>
+              <div class="essay-panel" role="tabpanel" id="essay-panel-new" aria-labelledby="essay-tab-new" tabindex="0" hidden>
+                <p class="essay-fee"><span>Phí viết mới</span><strong>400.000–700.000đ</strong></p>
+                <p class="essay-send-label">Cần gửi</p>
+                <ul class="essay-list">
+                  <li>Đề bài, tên môn, số trang dự kiến</li>
+                  <li>Nguồn tham khảo bắt buộc (nếu có)</li>
+                  <li>Hạn nộp bài</li>
+                </ul>
+              </div>
+            </div>
           </div>
           <div class="detail-stage-foot">
             <span>CHỐT DÀN Ý TRƯỚC KHI VIẾT</span>
@@ -680,5 +689,6 @@
   }
 })();
 </script>
+<script src="../js/demo.js" defer></script>
 </body>
 </html>
