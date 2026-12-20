@@ -33,6 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/detail.css">
+<link rel="stylesheet" href="../css/demo.css">
 </head>
 <body id="dau" class="svc-page svc-page--03">
 <a class="skip" href="#main">Bỏ qua, tới nội dung chính</a>
@@ -114,45 +115,127 @@
             <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
           <div class="detail-stage-body">
-            <svg class="detail-art art-app" viewBox="0 0 320 240" shape-rendering="crispEdges" role="img" aria-label="Minh họa pixel cửa sổ ứng dụng web và phần mềm tự lắp các khối chức năng">
-              <rect x="0" y="0" width="320" height="240" fill="#eaf2ff"/>
-              <!-- Outer app window -->
-              <rect x="14" y="14" width="292" height="212" fill="#ffffff" stroke="#0b1638" stroke-width="2"/>
-              <rect x="14" y="14" width="292" height="26" fill="#0b1638"/>
-              <rect x="24" y="23" width="56" height="8" fill="#38bdf8"/>
-              <rect x="256" y="23" width="40" height="8" fill="#f59e0b"/>
-              <!-- Left sidebar assembling -->
-              <g class="a-side">
-                <rect x="24" y="50" width="66" height="164" fill="#e0f4fe" stroke="#0b1638" stroke-width="2"/>
-                <rect x="34" y="62" width="46" height="10" fill="#1d4ed8"/>
-                <rect x="34" y="82" width="46" height="8" fill="#0b1638"/>
-                <rect x="34" y="98" width="46" height="8" fill="#0b1638"/>
-                <rect x="34" y="114" width="46" height="8" fill="#3b4a6b"/>
-                <rect x="34" y="190" width="46" height="12" fill="#f59e0b" stroke="#0b1638" stroke-width="2"/>
-              </g>
-              <!-- Main hero panel assembling -->
-              <g class="a-hero">
-                <rect x="100" y="50" width="194" height="68" fill="#1d4ed8" stroke="#0b1638" stroke-width="2"/>
-                <rect x="114" y="64" width="112" height="12" fill="#ffffff"/>
-                <rect x="114" y="84" width="76" height="8" fill="#38bdf8"/>
-                <rect class="a-pill" x="236" y="64" width="44" height="20" fill="#f59e0b" stroke="#0b1638" stroke-width="2"/>
-              </g>
-              <!-- Lower widget 1 -->
-              <g class="a-card1">
-                <rect x="100" y="130" width="92" height="84" fill="#fff4dc" stroke="#0b1638" stroke-width="2"/>
-                <rect x="112" y="142" width="40" height="18" fill="#f59e0b" stroke="#0b1638" stroke-width="2"/>
-                <rect x="112" y="170" width="66" height="8" fill="#0b1638"/>
-                <rect x="112" y="186" width="52" height="8" fill="#3b4a6b"/>
-              </g>
-              <!-- Lower widget 2 -->
-              <g class="a-card2">
-                <rect x="202" y="130" width="92" height="84" fill="#eaf2ff" stroke="#0b1638" stroke-width="2"/>
-                <rect x="214" y="142" width="68" height="10" fill="#2563eb"/>
-                <rect x="214" y="162" width="68" height="8" fill="#0b1638"/>
-                <rect x="214" y="178" width="48" height="8" fill="#0b1638"/>
-                <rect x="214" y="194" width="32" height="8" fill="#15803d"/>
-              </g>
-            </svg>
+            <div class="demo demo--app" data-demo="app">
+              <div class="demo-head">
+                <span class="demo-caption">Ví dụ minh hoạ</span>
+                <span class="app-kicker">Kịch bản mẫu</span>
+              </div>
+              <div class="app-win">
+                <div class="app-win-bar">
+                  <span class="app-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="app-win-name">Ứng dụng mẫu</span>
+                  <button class="app-run" type="button" data-script-run>Chạy thử</button>
+                </div>
+                <div class="demo-tabs app-tabs" role="tablist" aria-label="Chế độ ứng dụng" data-tabs="app">
+                  <button class="demo-tab app-tab" type="button" role="tab" id="app-tab-web" aria-selected="true" aria-controls="app-panel-web" tabindex="0">Web</button>
+                  <button class="demo-tab app-tab" type="button" role="tab" id="app-tab-win" aria-selected="false" aria-controls="app-panel-win" tabindex="-1">Windows</button>
+                  <button class="demo-tab app-tab" type="button" role="tab" id="app-tab-tool" aria-selected="false" aria-controls="app-panel-tool" tabindex="-1">Công cụ</button>
+                </div>
+                <div class="app-panel" role="tabpanel" id="app-panel-web" aria-labelledby="app-tab-web" tabindex="0" data-mode="Web" data-status="Đã chạy kịch bản Web: 2/3 đơn chờ giao.">
+                  <ol class="pipe">
+                    <li class="pipe-step">
+                      <span class="pipe-idx" aria-hidden="true">01</span>
+                      <div class="pipe-body">
+                        <span class="pipe-k">Dữ liệu mẫu</span>
+                        <p>3 đơn hàng mẫu (JSON), 2 đơn “Chờ giao”.</p>
+                      </div>
+                    </li>
+                    <li class="pipe-step">
+                      <span class="pipe-idx" aria-hidden="true">02</span>
+                      <div class="pipe-body">
+                        <span class="pipe-k">Thao tác</span>
+                        <p>Lọc đơn “Chờ giao” và vẽ bảng đơn hàng.</p>
+                      </div>
+                    </li>
+                    <li class="pipe-step">
+                      <span class="pipe-idx" aria-hidden="true">03</span>
+                      <div class="pipe-body">
+                        <span class="pipe-k">Kết quả</span>
+                        <div class="pipe-result">
+                          <div class="result-head"><span>Đơn đang chờ giao</span><span class="result-count">2/3</span></div>
+                          <ul class="result-rows">
+                            <li><span class="r-id">#102</span><span class="r-name">Mai · Chờ giao</span><span class="r-num">240.000đ</span></li>
+                            <li><span class="r-id">#104</span><span class="r-name">An · Chờ giao</span><span class="r-num">180.000đ</span></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+                <div class="app-panel" role="tabpanel" id="app-panel-win" aria-labelledby="app-tab-win" tabindex="0" data-mode="Windows" data-status="Đã chạy kịch bản Windows: 20 ảnh đã đổi tên và nén ZIP." hidden>
+                  <ol class="pipe">
+                    <li class="pipe-step">
+                      <span class="pipe-idx" aria-hidden="true">01</span>
+                      <div class="pipe-body">
+                        <span class="pipe-k">Dữ liệu mẫu</span>
+                        <p>20 ảnh trong thư mục D:\Anh.</p>
+                      </div>
+                    </li>
+                    <li class="pipe-step">
+                      <span class="pipe-idx" aria-hidden="true">02</span>
+                      <div class="pipe-body">
+                        <span class="pipe-k">Thao tác</span>
+                        <p>Đổi tên 2026_01…20.jpg và nén ZIP.</p>
+                      </div>
+                    </li>
+                    <li class="pipe-step">
+                      <span class="pipe-idx" aria-hidden="true">03</span>
+                      <div class="pipe-body">
+                        <span class="pipe-k">Kết quả</span>
+                        <div class="pipe-result">
+                          <div class="result-head"><span>Đã đổi tên 20 tệp</span><span class="result-count">20</span></div>
+                          <ul class="result-rows">
+                            <li><span class="r-id">2026_01.jpg</span><span class="r-name">ảnh gốc 01</span><span class="r-num">1,2 MB</span></li>
+                            <li><span class="r-id">2026_02.jpg</span><span class="r-name">ảnh gốc 02</span><span class="r-num">1,4 MB</span></li>
+                            <li><span class="r-id">2026_20.jpg</span><span class="r-name">ảnh gốc 20</span><span class="r-num">1,1 MB</span></li>
+                          </ul>
+                          <div class="result-foot"><span>1 tệp nén</span><strong>anh-moi.zip · 4,2 MB</strong></div>
+                        </div>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+                <div class="app-panel" role="tabpanel" id="app-panel-tool" aria-labelledby="app-tab-tool" tabindex="0" data-mode="Công cụ" data-status="Đã chạy kịch bản Công cụ: gộp 3 file CSV thành 1 bảng 3 dòng." hidden>
+                  <ol class="pipe">
+                    <li class="pipe-step">
+                      <span class="pipe-idx" aria-hidden="true">01</span>
+                      <div class="pipe-body">
+                        <span class="pipe-k">Dữ liệu mẫu</span>
+                        <p>3 file CSV: don-hang, kho, khach.</p>
+                      </div>
+                    </li>
+                    <li class="pipe-step">
+                      <span class="pipe-idx" aria-hidden="true">02</span>
+                      <div class="pipe-body">
+                        <span class="pipe-k">Thao tác</span>
+                        <p>Gộp 3 file theo mã đơn, bỏ dòng trùng.</p>
+                      </div>
+                    </li>
+                    <li class="pipe-step">
+                      <span class="pipe-idx" aria-hidden="true">03</span>
+                      <div class="pipe-body">
+                        <span class="pipe-k">Kết quả</span>
+                        <div class="pipe-result">
+                          <div class="result-head"><span>Bảng gộp</span><span class="result-count">3 dòng</span></div>
+                          <table class="csv-table">
+                            <thead>
+                              <tr><th scope="col">Mã đơn</th><th scope="col">Khách</th><th scope="col">SL</th></tr>
+                            </thead>
+                            <tbody>
+                              <tr><td>#102</td><td>Mai</td><td>3</td></tr>
+                              <tr><td>#104</td><td>An</td><td>2</td></tr>
+                              <tr><td>#108</td><td>Bình</td><td>1</td></tr>
+                            </tbody>
+                          </table>
+                          <div class="result-foot"><span>3 file CSV</span><strong>1 bảng</strong></div>
+                        </div>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+                <p class="demo-sr" role="status" aria-live="polite" data-script-status>Đã chạy kịch bản Web: 2/3 đơn chờ giao.</p>
+              </div>
+            </div>
           </div>
           <div class="detail-stage-foot">
             <span>KIỂM THỬ MÔI TRƯỜNG PHÁT TRIỂN</span>
@@ -702,5 +785,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 <script src="../js/main.js"></script>
+<script src="../js/demo.js" defer></script>
 </body>
 </html>

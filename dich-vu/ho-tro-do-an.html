@@ -33,6 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/detail.css">
+<link rel="stylesheet" href="../css/demo.css">
 </head>
 <body id="dau" class="svc-page svc-page--01">
 <a class="skip" href="#main">Bỏ qua, tới nội dung chính</a>
@@ -114,60 +115,31 @@
             <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
           <div class="detail-stage-body">
-            <svg class="detail-art art-code" viewBox="0 0 320 240" shape-rendering="crispEdges" role="img" aria-label="Minh họa pixel cửa sổ mã nguồn đang dò và sửa dòng lỗi thành đạt chuẩn">
-              <rect x="0" y="0" width="320" height="240" fill="#f7faff"/>
-              <rect x="12" y="12" width="296" height="216" fill="#ffffff" stroke="#0b1638" stroke-width="2"/>
-              <!-- Titlebar -->
-              <rect x="12" y="12" width="296" height="26" fill="#0b1638"/>
-              <rect x="22" y="21" width="8" height="8" fill="#38bdf8"/>
-              <rect x="34" y="21" width="8" height="8" fill="#2563eb"/>
-              <rect x="46" y="21" width="8" height="8" fill="#f59e0b"/>
-              <rect x="236" y="21" width="60" height="8" fill="#38bdf8"/>
-              <!-- Sidebar tree -->
-              <rect x="12" y="38" width="68" height="140" fill="#eaf2ff" stroke="#0b1638" stroke-width="2"/>
-              <rect x="20" y="48" width="44" height="6" fill="#0b1638"/>
-              <rect x="24" y="62" width="44" height="6" fill="#2563eb"/>
-              <rect x="24" y="74" width="36" height="6" fill="#3b4a6b"/>
-              <rect x="20" y="90" width="48" height="6" fill="#0b1638"/>
-              <rect x="24" y="104" width="40" height="6" fill="#2563eb"/>
-              <rect x="24" y="116" width="32" height="6" fill="#3b4a6b"/>
-              <!-- Code lines -->
-              <rect x="92" y="50" width="14" height="8" fill="#c9d7f0"/>
-              <rect x="114" y="50" width="112" height="8" fill="#0b1638"/>
-              <rect x="234" y="50" width="48" height="8" fill="#38bdf8"/>
-
-              <rect x="92" y="68" width="14" height="8" fill="#c9d7f0"/>
-              <rect class="c-err" x="114" y="68" width="146" height="8" fill="#dc2626"/>
-              <rect class="c-err" x="266" y="68" width="24" height="8" fill="#dc2626"/>
-              <rect class="c-ok" x="114" y="68" width="108" height="8" fill="#15803d"/>
-              <rect class="c-ok" x="228" y="68" width="54" height="8" fill="#2563eb"/>
-
-              <rect x="92" y="86" width="14" height="8" fill="#c9d7f0"/>
-              <rect x="114" y="86" width="96" height="8" fill="#3b4a6b"/>
-              <rect x="218" y="86" width="44" height="8" fill="#c9d7f0"/>
-
-              <rect x="92" y="104" width="14" height="8" fill="#c9d7f0"/>
-              <rect class="c-err" x="114" y="104" width="132" height="8" fill="#dc2626"/>
-              <rect class="c-ok" x="114" y="104" width="148" height="8" fill="#15803d"/>
-
-              <rect x="92" y="122" width="14" height="8" fill="#c9d7f0"/>
-              <rect x="114" y="122" width="124" height="8" fill="#0b1638"/>
-
-              <rect x="92" y="140" width="14" height="8" fill="#c9d7f0"/>
-              <rect class="c-err" x="114" y="140" width="84" height="8" fill="#dc2626"/>
-              <rect class="c-ok" x="114" y="140" width="116" height="8" fill="#2563eb"/>
-
-              <!-- Scanner highlight -->
-              <rect class="c-scan" x="84" y="62" width="218" height="16" fill="#38bdf8" fill-opacity="0.28"/>
-
-              <!-- Terminal bottom -->
-              <rect x="12" y="178" width="296" height="50" fill="#0b1638"/>
-              <rect class="c-term-err" x="24" y="196" width="92" height="12" fill="#dc2626"/>
-              <rect class="c-term-err" x="124" y="196" width="68" height="12" fill="#3b4a6b"/>
-              <rect class="c-term-ok" x="24" y="196" width="108" height="12" fill="#15803d"/>
-              <rect class="c-term-ok" x="140" y="196" width="84" height="12" fill="#38bdf8"/>
-              <rect x="260" y="194" width="36" height="16" fill="#f59e0b"/>
-            </svg>
+            <div class="demo demo--code" data-demo="code" data-state="after">
+              <div class="demo-head">
+                <span class="demo-caption">Ví dụ minh hoạ</span>
+                <span class="code-file">cart.js · lỗi: bỏ sót phần tử cuối</span>
+              </div>
+              <div class="code-pane" role="group" aria-label="Khung diff mã mẫu: vòng lặp bỏ sót phần tử cuối và bản sửa">
+                <ol class="code-lines">
+                  <li class="ln-row"><span class="ln" aria-hidden="true">1</span><code>const n = items.length;</code></li>
+                  <li class="ln-row"><span class="ln" aria-hidden="true">2</span><code>let total = 0;</code></li>
+                  <li class="ln-row ln-row--bug"><span class="ln" aria-hidden="true">3</span><span class="ln-sign" aria-hidden="true">-</span><span class="demo-sr">Dòng lỗi: </span><code>for (let i = 0; i &lt; n - 1; i++) {</code></li>
+                  <li class="ln-row ln-row--fix"><span class="ln" aria-hidden="true">3</span><span class="ln-sign" aria-hidden="true">+</span><span class="demo-sr">Bản sửa: </span><code>for (let i = 0; i &lt; n; i++) {</code></li>
+                  <li class="ln-row"><span class="ln" aria-hidden="true">4</span><code>  total += items[i].qty;</code></li>
+                  <li class="ln-row"><span class="ln" aria-hidden="true">5</span><code>}</code></li>
+                  <li class="ln-row"><span class="ln" aria-hidden="true">6</span><code>return total;</code></li>
+                </ol>
+              </div>
+              <div class="term" aria-label="Kết quả chạy thử">
+                <span class="term-cmd" aria-hidden="true">$ node test.js</span>
+                <p class="term-out" role="status" aria-live="polite" data-term>PASS · total = 6</p>
+              </div>
+              <div class="code-act">
+                <button class="demo-btn" type="button" data-run>Chạy lại</button>
+                <span class="demo-hint">Cần có mã hoặc khung sẵn</span>
+              </div>
+            </div>
           </div>
           <div class="detail-stage-foot">
             <span>CHẠY THỬ TRƯỚC KHI GIAO</span>
@@ -684,5 +656,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 <script src="../js/main.js"></script>
+<script src="../js/demo.js" defer></script>
 </body>
 </html>
