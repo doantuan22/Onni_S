@@ -14,9 +14,13 @@ Onni_S/
 │   ├── web-phan-mem-tool.html      Làm Web, Phần mềm và Tool
 │   └── thiet-ke-giao-dien.html     Thiết kế giao diện
 ├── lien-he.html                    Email và số điện thoại (có nút sao chép)
-├── 404.html                        Trang báo lỗi (hosting tự dùng)
-├── css/style.css                   Màu sắc, bố cục, hiệu ứng (màu chính ở đầu file, trong :root)
-└── js/main.js                      Menu, chủ đề sáng/tối, đếm số, sao chép liên hệ
+├── 404.html                        Trang báo lỗi (hosting tự dùng), có trò ráp lại logo pixel
+├── css/style.css                   Màu, chữ, khung chung, trang chủ (màu chính trong :root)
+├── css/service.css                 Riêng dich-vu.html (vé giá, bảng đối chiếu, biên lai)
+├── css/detail.css                  Riêng 4 trang dich-vu/*.html
+├── css/demo.css, js/demo.js        Demo tương tác ở đầu 4 trang chi tiết
+├── css/contact.css                 Riêng lien-he.html và 404.html
+└── js/main.js                      Menu, hiệu ứng (logo hạt, tách chữ, chuyển trang pixel...), sao chép liên hệ
 ```
 
 ## Sửa nội dung
@@ -28,7 +32,7 @@ Onni_S/
 
 ## Mở trên máy
 
-Mở trực tiếp file `index.html` bằng trình duyệt. Cần có mạng để tải font Be Vietnam Pro và Pixelify Sans từ Google Fonts; không có mạng trang vẫn chạy, chỉ đổi sang font mặc định.
+Mở trực tiếp file `index.html` bằng trình duyệt. Cần có mạng để tải font Bricolage Grotesque, Be Vietnam Pro, JetBrains Mono và Pixelify Sans từ Google Fonts (Pixelify chỉ dùng cho chữ không dấu: wordmark, số, A+, 404); không có mạng trang vẫn chạy, chỉ đổi sang font mặc định.
 
 ## Đưa lên mạng
 
@@ -51,9 +55,10 @@ Vercel:
 
 ## Tính năng chính
 
-- Giao diện theo lưới cứng: khung viền ngoài, các hàng chia cột chung đường kẻ (bảng giá, phạm vi, quy trình, cam kết, hỏi đáp, liên hệ). Giá ghi ở trang chủ, `dich-vu.html` và các trang `dich-vu/*.html`; khi đổi giá phải sửa ở cả các nơi đó và trong JSON-LD.
+- Giao diện "xưởng pixel": nền sáng, màu theo logo (#38bdf8, #2563eb, #1d4ed8, điểm nhấn #f59e0b), ô vuông cạnh cứng, bóng lệch không mờ. Giá ghi ở trang chủ, `dich-vu.html` và các trang `dich-vu/*.html`; khi đổi giá phải sửa ở cả các nơi đó và trong JSON-LD.
 - Trang liên hệ: hai kênh email và điện thoại có nút sao chép, nút soạn email mở ứng dụng thư (`mailto:`), không có form.
-- Nút đổi giao diện sáng/tối lưu lựa chọn trong trình duyệt.
+- Hiệu ứng: logo tự ráp từ hạt pixel (né chuột, bấm để tách), tiêu đề trồi từng từ, thẻ dịch vụ xếp chồng khi cuộn, đóng dấu A+, đường ray quy trình, chuyển trang bằng lưới ô vuông, 4 demo tương tác ở trang chi tiết.
+- Tắt JS vẫn đọc được toàn bộ nội dung; các nút chỉ chạy bằng JS tự ẩn.
 - Mọi hiệu ứng chuyển động tắt khi người dùng bật "giảm chuyển động" trong hệ điều hành.
 
 ## Đổi tên miền
