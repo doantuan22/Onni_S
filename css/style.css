@@ -997,7 +997,7 @@ main{min-height:70vh}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:clamp(2.5rem,5.5vw,4rem) 0 1.75rem;color:var(--mute);font-size:.9375rem}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,.85fr)) minmax(0,1.35fr);gap:clamp(1.5rem,4vw,3rem)}
 .fb{display:grid;gap:1rem;align-content:start;justify-items:start}
 .fb p{max-width:21rem;font-size:.9063rem}
 .fgrid h3{font-size:.7813rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:.75rem;font-weight:700}
