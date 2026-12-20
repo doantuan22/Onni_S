@@ -666,7 +666,52 @@ blockquote {
     display: inline-flex;
   }
 
-  .nav {
+  html:not(.js) .hdr {
+    position: static;
+  }
+
+  html:not(.js) .hd {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  html:not(.js) .nav {
+    order: 1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  html:not(.js) .dd {
+    display: contents;
+  }
+
+  html:not(.js) .nav :is(.i, .nav-cta) {
+    display: none;
+  }
+
+  html:not(.js) .nav :is(a, a:visited) {
+    font-size: 13px;
+    padding: 7px 3px;
+    justify-content: center;
+  }
+
+  html:not(.js) .nav > a:not(.nav-cta),
+  html:not(.js) .dd > a {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  html:not(.js) .nav .sub {
+    order: 1;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0;
+  }
+
+  .js .nav {
     position: fixed;
     inset: var(--hdr-h) 0 0;
     z-index: 505;
@@ -2242,7 +2287,7 @@ html:not(.js) .yesno + .yesno {
   grid-template-columns: 1fr;
 }
 
-html:not(.js) .copy-btn { display: none; }
+html:not(.js) [data-copy] { display: none; }
 .copy-status:empty { display: none; }
 
 .cta-email {
