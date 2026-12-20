@@ -49,8 +49,20 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 if(top)top.addEventListener('click',()=>scrollTo({top:0,behavior:R?'auto':'smooth'}));
 
 /* nghiêng nhẹ khung mô phỏng ở hero theo chuột */
-const mock=document.querySelector('.hr .mock');
+const mock=document.querySelector('.hr .ws,.hr .mock');
 if(mock&&!R&&matchMedia('(hover:hover)').matches){const hr2=mock.closest('.hr');
  hr2.addEventListener('pointermove',e=>{const r=hr2.getBoundingClientRect();mock.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');mock.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*8+'deg')});
  hr2.addEventListener('pointerleave',()=>{mock.style.setProperty('--ry','0deg');mock.style.setProperty('--rx','0deg')})}
+
+/* chữ gõ xoay vòng ở hero */
+const tw=$('tw');
+if(tw&&!R){const w=['chỉnh sửa đồ án','viết tiểu luận','làm website','làm phần mềm, tool','thiết kế giao diện'];let i=0,k=w[0].length,del=true;
+ const step=()=>{const t=w[i];if(del){k--;tw.textContent=t.slice(0,k);if(k<=0){del=false;i=(i+1)%w.length;return setTimeout(step,260)}return setTimeout(step,32)}
+  k++;tw.textContent=w[i].slice(0,k);if(k>=w[i].length){del=true;return setTimeout(step,1700)}setTimeout(step,70)};setTimeout(step,1800)}
+/* đếm số */
+const cio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const b=e.target,n=+b.dataset.n,suf=b.dataset.s||'',pre=b.dataset.p||'';cio.unobserve(b);
+ if(R){b.textContent=pre+n+suf;continue}const t0=performance.now(),d=1300;
+ const f=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=pre+v+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}},{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(b=>{if(R)b.textContent=(b.dataset.p||'')+b.dataset.n+(b.dataset.s||'');cio.observe(b)});
+/* tilt: áp dụng cho cả .ws */
 }
