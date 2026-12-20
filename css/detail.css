@@ -2337,3 +2337,5 @@ html:not(.js) .js-only {
     transition: none !important;
   }
 }
+
+.detail-h1 { text-wrap: balance; }
