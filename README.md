@@ -16,7 +16,7 @@ Onni_S/
 ├── lien-he.html                    Email và số điện thoại (có nút sao chép)
 ├── 404.html                        Trang báo lỗi (hosting tự dùng)
 ├── css/style.css                   Màu sắc, bố cục, hiệu ứng (màu chính ở đầu file, trong :root)
-└── js/main.js                      Nền pixel, hiệu ứng, menu, chủ đề sáng/tối, đếm số, ước tính chi phí, sao chép liên hệ
+└── js/main.js                      Menu, chủ đề sáng/tối, đếm số, sao chép liên hệ
 ```
 
 ## Sửa nội dung
@@ -51,8 +51,8 @@ Vercel:
 
 ## Tính năng chính
 
-- Trang chủ: hero có khung workspace động, chữ gõ xoay vòng, số liệu đếm, phần "nhận / không nhận", công cụ ước tính chi phí (`#uoc-tinh`). Bảng giá dùng trong công cụ nằm ở đầu hàm trong `js/main.js` (biến `D`); khi đổi giá, sửa cả ở đó.
-- Trang liên hệ: form tạo email có sẵn tiêu đề và nội dung (không cần máy chủ). Địa chỉ nhận lấy từ liên kết `mailto:` trên trang.
+- Giao diện theo lưới cứng: khung viền ngoài, các hàng chia cột chung đường kẻ (bảng giá, phạm vi, quy trình, cam kết, hỏi đáp, liên hệ). Giá ghi ở trang chủ, `dich-vu.html` và các trang `dich-vu/*.html`; khi đổi giá phải sửa ở cả các nơi đó và trong JSON-LD.
+- Trang liên hệ: hai kênh email và điện thoại có nút sao chép, nút soạn email mở ứng dụng thư (`mailto:`), không có form.
 - Nút đổi giao diện sáng/tối lưu lựa chọn trong trình duyệt.
 - Mọi hiệu ứng chuyển động tắt khi người dùng bật "giảm chuyển động" trong hệ điều hành.
 
