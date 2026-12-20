@@ -39,3 +39,9 @@ GitHub Pages:
 Vercel:
 1. Đăng nhập vercel.com, chọn Add New > Project.
 2. Chọn repository ở trên (hoặc kéo thả thư mục này), Framework Preset để Other, bấm Deploy.
+
+## SEO
+
+- Mỗi trang có `title`, `description`, `canonical`, Open Graph, dữ liệu có cấu trúc JSON-LD (Organization, Service, BreadcrumbList, FAQPage) và `favicon.svg`.
+- `sitemap.xml`, `robots.txt` và các thẻ canonical/og đang dùng tên miền tạm `https://onni-s.example`. Khi có tên miền thật, tìm và thay chuỗi này trong toàn thư mục.
+- `og.svg` là ảnh chia sẻ; Facebook và Zalo chưa hiển thị SVG, nên nếu cần hãy xuất thành `og.png` (1200x630) rồi đổi đường dẫn trong thẻ `og:image`.
