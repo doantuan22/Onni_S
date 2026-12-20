@@ -2,6 +2,21 @@
   display: none !important;
 }
 
+html:not(.js) :is([data-run], .demo-tabs, .app-run, .app-tabs, [data-view-btn], .ui-states, .flow-board-hint) {
+  display: none;
+}
+
+/* Keep the four frames readable without a focusable button wrapper. */
+html:not(.js) .flow-node {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html:not(.js) .flow-node > * {
+  visibility: visible;
+  cursor: default;
+}
+
 .detail-stage-body {
   padding: 14px;
 }

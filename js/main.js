@@ -167,22 +167,23 @@
   if (sn && 'IntersectionObserver' in window) {
     const links = [...sn.querySelectorAll('a[href^="#"]')];
     const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const visible = new Set();
     const so = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        links.forEach(l => l.classList.remove('on'));
-        const a = map.get(entry.target.id);
-        if (a && a.parentElement) {
-          a.classList.add('on');
-          const nv = a.parentElement;
-          const ar = a.getBoundingClientRect();
-          const nr = nv.getBoundingClientRect();
-          nv.scrollTo({
-            left: nv.scrollLeft + ar.left - nr.left - (nv.clientWidth - ar.width) / 2,
-            behavior: RM.matches ? 'auto' : 'smooth'
-          });
-        }
+        const link = map.get(entry.target.id);
+        if (entry.isIntersecting) visible.add(link);
+        else visible.delete(link);
       }
+      const a = [...visible].pop();
+      links.forEach(l => l.classList.toggle('on', l === a));
+      if (!a) return;
+      const nv = a.parentElement;
+      const ar = a.getBoundingClientRect();
+      const nr = nv.getBoundingClientRect();
+      nv.scrollTo({
+        left: nv.scrollLeft + ar.left - nr.left - (nv.clientWidth - ar.width) / 2,
+        behavior: RM.matches ? 'auto' : 'smooth'
+      });
     }, { rootMargin: '-40% 0px -55% 0px' });
     map.forEach((_, id) => {
       const target = document.getElementById(id);
@@ -429,11 +430,11 @@
       const children = [...el.childNodes];
       for (const node of children) {
         if (node.nodeType === Node.TEXT_NODE) {
-          const parts = node.textContent.split(/(\s+)/);
+          const parts = node.textContent.split(/([ \t\n\r]+)/);
           const frag = document.createDocumentFragment();
           for (const part of parts) {
             if (!part) continue;
-            if (/^\s+$/.test(part)) {
+            if (/^[ \t\n\r]+$/.test(part)) {
               frag.appendChild(document.createTextNode(part));
             } else {
               const mask = document.createElement('span');
