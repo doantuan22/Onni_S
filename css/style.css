@@ -433,8 +433,8 @@ footer{padding:2rem 0 2.5rem;color:var(--mute);font-size:.9375rem}
 .totop svg{width:1.1875rem;height:1.1875rem}
 
 /* Minimal neutral aliases for untouched subpages until rewritten */
-.subnav{border-block:var(--rule);background:var(--bg)}
-.subnav nav{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem 0}
+.subnav{background:var(--bg)}
+.subnav nav{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem var(--pad)}
 .subnav a{flex:none;white-space:nowrap;min-height:2.75rem;display:inline-flex;align-items:center;padding:.375rem .875rem;border:1px solid var(--line-strong);font-size:.9375rem;font-weight:600}
 .subnav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
