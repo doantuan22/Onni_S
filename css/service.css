@@ -759,14 +759,17 @@ html:not(.js) .cmp-nojs-link {
 }
 
 .cmp-key-hint {
+  display: none;
   margin-top: 12px;
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--ink-2);
 }
 
-html:not(.js) .cmp-key-hint {
-  display: none;
+@media (hover: hover) and (pointer: fine) {
+  .js .cmp-key-hint {
+    display: block;
+  }
 }
 
 @media (max-width: 1020px) {
@@ -841,9 +844,30 @@ html:not(.js) .cmp-key-hint {
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 360px) {
   .finder-bar {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .svc-hero {
+    padding-block: 22px 32px;
+  }
+  .finder-chip {
+    padding: 10px 11px;
+  }
+  .finder-tag {
+    font-size: 16px;
+  }
+  .inputs-list {
+    gap: 12px;
+  }
+  .input-card {
+    padding: 14px 16px;
+  }
+  .receipt-group {
+    padding-block: 12px;
   }
 }
 
@@ -907,6 +931,82 @@ html:not(.js) .cmp-key-hint {
   font-size: 15px;
   line-height: 1.55;
   box-shadow: var(--shadow);
+}
+
+.scope-details {
+  border: 2px solid var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow-lg);
+}
+
+.scope-details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.scope-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.scope-details summary::after {
+  content: "+";
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  border: 2px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.scope-details[open] summary {
+  border-bottom: 2px solid var(--line);
+  background: var(--blue);
+  color: #fff;
+}
+
+.scope-details[open] summary::after {
+  content: "-";
+  background: var(--spark);
+  color: var(--ink);
+}
+
+.scope-details-meta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.scope-details-body {
+  background: var(--paper);
+}
+
+.scope-details .scope-note {
+  margin: 0;
+  border: 0;
+  border-top: 2px solid var(--line);
+  box-shadow: none;
 }
 
 @media (max-width: 960px) {
