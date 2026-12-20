@@ -706,7 +706,10 @@ blockquote {
   }
 
   .nav > a,
-  .dd > a {
+  .nav > a:not(.nav-cta),
+  .nav > a:not(.nav-cta):visited,
+  .dd > a,
+  .dd > a:visited {
     width: 100%;
     font-family: var(--font-disp);
     font-size: 28px;
@@ -722,6 +725,7 @@ blockquote {
   .nav > a[aria-current="page"],
   .dd > a[aria-current="page"],
   .nav > a:hover,
+  .nav > a:not(.nav-cta):hover,
   .dd > a:hover {
     background: var(--ink);
     border-color: #fff;
