@@ -82,4 +82,10 @@ if(est){
   if(!R){P.classList.remove('pop');void P.offsetWidth;P.classList.add('pop')}};
  est.addEventListener('input',upd);upd();
 }
+
+/* thanh điều hướng trong trang: đánh dấu mục đang xem */
+const sn=$('subnav');
+if(sn){const links=[...sn.querySelectorAll('a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+ const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map.get(e.target.id);if(a){a.classList.add('on');a.scrollIntoView({inline:'center',block:'nearest',behavior:R?'auto':'smooth'})}}},{rootMargin:'-40% 0px -55% 0px'});
+ map.forEach((a,id)=>{const t=document.getElementById(id);if(t)so.observe(t)})}
 }
