@@ -318,6 +318,59 @@ blockquote {
   color: #fff;
 }
 
+/* Shared pixel ornaments: stage dots, spec numbers, pixel numbers, literal prices */
+.stage-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.stage-dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #fff;
+  background: var(--sky);
+}
+
+.stage-dots i:nth-child(2) {
+  background: var(--blue);
+}
+
+.stage-dots i:nth-child(3) {
+  background: var(--spark);
+}
+
+.spec-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font-family: var(--font-px);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 8px;
+  background: var(--spark);
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+.px-num {
+  font-family: var(--font-px);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.price-keep {
+  text-transform: none;
+}
+
 /* Buttons (Hard pixel rectangle, 2px border, 4px 4px 0 hard shadow)
    ========================================================================== */
 .btn {

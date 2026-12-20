@@ -110,7 +110,7 @@
             </div>
 
             <div class="err-canvas-box">
-              <canvas id="err-canvas" class="err-canvas" width="520" height="440" role="img" aria-label="Logo pixel Onni_S 8x8 gồm 41 ô bị vỡ rơi xuống đáy khung, bấm hoặc kéo để ráp lại"></canvas>
+              <canvas id="err-canvas" class="err-canvas" width="520" height="440" role="img" aria-label="Logo pixel Onni_S 8x8 gồm 41 ô bị vỡ rơi thành đống ở đáy khung; dùng nút Ráp lại hoặc Thả rơi để điều khiển"></canvas>
               <div class="err-canvas-fallback" aria-hidden="true">
                 <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
                   <rect x="8" y="0" width="4" height="4" fill="#38bdf8"/><rect x="12" y="0" width="4" height="4" fill="#38bdf8"/><rect x="16" y="0" width="4" height="4" fill="#2563eb"/><rect x="20" y="0" width="4" height="4" fill="#2563eb"/><rect x="28" y="0" width="4" height="4" fill="#f59e0b"/>
@@ -143,6 +143,7 @@
 <footer class="ftr" id="ftr">
   <div class="wrap">
     <div class="ftr-wm" aria-hidden="true">Onni<b>_</b>S</div>
+    <h2 class="visually-hidden">Liên kết nhanh</h2>
     <div class="fgrid">
       <div class="fb">
         <a class="mark" href="/" aria-label="Onni_S, trang chủ">
@@ -266,6 +267,8 @@
     vy: 0,
     tx: 0,
     ty: 0,
+    slotX: 0,
+    slotY: 0,
     state: 'snapped',
     snapAt: 0
   }));
@@ -291,14 +294,32 @@
     originX = Math.round((width - gridW) / 2);
     originY = Math.round((height - gridW) * 0.24);
 
+    /* Đống ô rơi: chia nhiều cột, xếp nhiều hàng từ đáy lên, mỗi ô một chỗ không chồng nhau */
+    const pileGap = Math.max(2, Math.round(cell * 0.1));
+    const cols = Math.min(
+      pieces.length,
+      Math.max(1, Math.floor((width - 16 + pileGap) / (cell + pileGap)))
+    );
+    const pileW = cols * cell + (cols - 1) * pileGap;
+    const pileStartX = Math.round((width - pileW) / 2);
+    const pileBaseY = height - 10 - cell;
+    const pileStepY = cell + pileGap;
+
     for (let i = 0; i < pieces.length; i++) {
       const p = pieces[i];
       p.tx = originX + p.gx * cell;
       p.ty = originY + p.gy * cell;
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      p.slotX = pileStartX + col * (cell + pileGap);
+      p.slotY = pileBaseY - row * pileStepY;
       if (p.state === 'snapped') {
         p.x = p.tx;
         p.y = p.ty;
-      } else {
+      } else if (p.state === 'rest') {
+        p.x = p.slotX;
+        p.y = p.slotY;
+      } else if (p.state !== 'dragging') {
         const maxX = Math.max(8, width - cell - 8);
         const maxY = Math.max(8, height - cell - 10);
         p.x = Math.min(maxX, Math.max(8, p.x));
@@ -322,8 +343,6 @@
       return;
     }
 
-    const usableW = Math.max(120, width - cell - 24);
-    const floorTop = height - 10 - cell;
     for (let i = 0; i < pieces.length; i++) {
       const p = pieces[i];
       if (fromBlueprint) {
@@ -333,13 +352,9 @@
         p.vy = -1.5 - ((i * 19) % 5) * 0.7;
         p.state = 'falling';
       } else {
-        /* Khởi tạo đã rơi sẵn thành đống ở đáy khung để hiển thị tức thì */
-        const col = i % 14;
-        const row = Math.floor(i / 14);
-        const jitterX = ((i * 23) % 15) - 7;
-        const jitterY = ((i * 17) % 9) - 4;
-        p.x = Math.min(width - cell - 10, Math.max(10, 14 + (col / 13) * (usableW - 8) + jitterX));
-        p.y = Math.min(floorTop, Math.max(originY + cell * 8 + 12, floorTop - row * (cell * 0.72) + jitterY));
+        /* Khởi tạo đã rơi sẵn thành đống nhiều hàng ở đáy khung để hiển thị tức thì */
+        p.x = p.slotX;
+        p.y = p.slotY;
         p.vx = 0;
         p.vy = 0;
         p.state = 'rest';
@@ -448,7 +463,6 @@
     rafId = 0;
     if (!isVisible || document.hidden || RM.matches) return;
 
-    const floorTop = height - 10 - cell;
     const rightMax = width - cell - 6;
     let needsMore = Boolean(dragPiece);
     let snappedChanged = false;
@@ -460,6 +474,8 @@
         p.vx *= 0.992;
         p.x += p.vx;
         p.y += p.vy;
+        /* Hút ngang về cột của ô trong đống để ô nghỉ đúng chỗ, không chồng nhau */
+        p.x += (p.slotX - p.x) * 0.16;
 
         if (p.x < 6) {
           p.x = 6;
@@ -469,17 +485,15 @@
           p.vx = -Math.abs(p.vx) * 0.65;
         }
 
-        if (p.y >= floorTop) {
-          p.y = floorTop;
-          p.vy = -p.vy * 0.34;
-          p.vx *= 0.82;
-          if (Math.abs(p.vy) < 0.7 && Math.abs(p.vx) < 0.25) {
-            p.vy = 0;
-            p.vx = 0;
-            p.state = 'rest';
-          }
+        if (p.y >= p.slotY) {
+          p.x = p.slotX;
+          p.y = p.slotY;
+          p.vx = 0;
+          p.vy = 0;
+          p.state = 'rest';
+        } else {
+          needsMore = true;
         }
-        if (p.state === 'falling') needsMore = true;
       } else if (p.state === 'snapping') {
         needsMore = true;
         if (now < p.snapAt) continue;
@@ -520,14 +534,20 @@
   };
 
   const hitLoosePiece = (x, y) => {
+    let best = null;
+    let bestDist = Infinity;
     for (let i = pieces.length - 1; i >= 0; i--) {
       const p = pieces[i];
       if (p.state === 'snapped') continue;
-      if (x >= p.x - 4 && x <= p.x + cell + 4 && y >= p.y - 4 && y <= p.y + cell + 4) {
-        return p;
+      if (x >= p.x - 3 && x <= p.x + cell + 3 && y >= p.y - 3 && y <= p.y + cell + 3) {
+        const d = Math.hypot(x - (p.x + cell / 2), y - (p.y + cell / 2));
+        if (d < bestDist) {
+          bestDist = d;
+          best = p;
+        }
       }
     }
-    return null;
+    return best;
   };
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -635,7 +655,7 @@
     document.documentElement.classList.toggle("err-static", st);
     canvas.setAttribute("aria-label", st
       ? "Logo pixel Onni_S 8x8 gồm 41 ô, hiển thị nguyên vẹn"
-      : "Logo pixel Onni_S 8x8 gồm 41 ô bị vỡ rơi xuống đáy khung, bấm hoặc kéo để ráp lại");
+      : "Logo pixel Onni_S 8x8 gồm 41 ô bị vỡ rơi thành đống ở đáy khung; dùng nút Ráp lại hoặc Thả rơi để điều khiển");
   };
   RM.addEventListener("change", syncStatic);
   syncStatic();
