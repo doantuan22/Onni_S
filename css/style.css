@@ -344,6 +344,8 @@ blockquote {
 
 .spec-no {
   display: inline-flex;
+  justify-self: start;
+  align-self: start;
   align-items: center;
   justify-content: center;
   flex: none;
