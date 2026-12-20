@@ -13,9 +13,10 @@ Onni_S/
 │   ├── tieu-luan-bao-cao.html      Viết tiểu luận và chỉnh sửa báo cáo đồ án
 │   ├── web-phan-mem-tool.html      Làm Web, Phần mềm và Tool
 │   └── thiet-ke-giao-dien.html     Thiết kế giao diện
-├── lien-he.html                    Email, số điện thoại và những gì nên gửi kèm
+├── lien-he.html                    Email, số điện thoại, form soạn email (điền sẵn từ công cụ ước tính)
+├── 404.html                        Trang báo lỗi (hosting tự dùng)
 ├── css/style.css                   Màu sắc, bố cục, hiệu ứng (màu chính ở đầu file, trong :root)
-└── js/main.js                      Nền pixel, hiệu ứng hiện dần, menu, nút sao chép, chuyển trang mượt
+└── js/main.js                      Nền pixel, hiệu ứng, menu, chủ đề sáng/tối, đếm số, ước tính chi phí, form liên hệ
 ```
 
 ## Sửa nội dung
@@ -45,3 +46,10 @@ Vercel:
 - Mỗi trang có `title`, `description`, `canonical`, Open Graph, dữ liệu có cấu trúc JSON-LD (Organization, Service, BreadcrumbList, FAQPage) và `favicon.svg`.
 - `sitemap.xml`, `robots.txt` và các thẻ canonical/og đang dùng tên miền tạm `https://onni-s.example`. Khi có tên miền thật, tìm và thay chuỗi này trong toàn thư mục.
 - `og.svg` là ảnh chia sẻ; Facebook và Zalo chưa hiển thị SVG, nên nếu cần hãy xuất thành `og.png` (1200x630) rồi đổi đường dẫn trong thẻ `og:image`.
+
+## Tính năng chính
+
+- Trang chủ: hero có khung workspace động, chữ gõ xoay vòng, số liệu đếm, phần "nhận / không nhận", công cụ ước tính chi phí (`#uoc-tinh`). Bảng giá dùng trong công cụ nằm ở đầu hàm trong `js/main.js` (biến `D`); khi đổi giá, sửa cả ở đó.
+- Trang liên hệ: form tạo email có sẵn tiêu đề và nội dung (không cần máy chủ). Địa chỉ nhận lấy từ liên kết `mailto:` trên trang.
+- Nút đổi giao diện sáng/tối lưu lựa chọn trong trình duyệt.
+- Mọi hiệu ứng chuyển động tắt khi người dùng bật "giảm chuyển động" trong hệ điều hành.
