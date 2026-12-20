@@ -196,137 +196,139 @@
     </div>
   </section>
 
-  <!-- 3. PHẠM VI 3 HẠNG MỤC -->
+  <!-- 3. PHẠM VI 3 LỚP GIAO DIỆN (BLUEPRINT STACK) -->
   <section class="sec" id="thiet-ke-giao-dien" aria-labelledby="pv-ui-h">
     <div class="wrap">
-      <div class="sec-head-split">
-        <div class="col-l">
+      <div class="sec-bar">
+        <div class="sec-bar-copy">
           <span class="kicker">Hạng mục thiết kế</span>
           <h2 class="h-l" id="pv-ui-h" data-split>Dựng thủ công<br>ba lớp giao diện.</h2>
         </div>
-        <div class="col-r">
-          <p class="lead">Từng màn hình được sắp xếp tay từ cấu trúc thông tin đến trạng thái tương tác thực tế.</p>
-          <a class="btn btn--ghost" href="../dich-vu.html#bang-gia">Xem bảng giá dịch vụ →</a>
-        </div>
+        <a class="btn btn--ghost" href="../dich-vu.html#bang-gia">Xem bảng giá dịch vụ →</a>
       </div>
 
-      <ol class="spec-list" data-rv="pixel" style="--mask-bg: var(--paper);">
-        <li class="spec-row">
-          <span class="spec-no">01</span>
-          <h3 class="spec-title">Bố cục từng màn hình</h3>
-          <div class="spec-body">
+      <ol class="layer-stack" data-rv="pixel" style="--mask-bg: var(--paper);">
+        <li class="layer-row">
+          <span class="layer-tag">LỚP 01 · BỐ CỤC</span>
+          <h3>Bố cục từng màn hình</h3>
+          <div class="layer-body">
             <p>Sắp xếp thứ tự thông tin, vùng nội dung chính, khoảng cách và tỷ lệ chữ cho website hoặc phần mềm sao cho mạch lạc khi đọc và thao tác.</p>
             <span class="spec-note">Không dùng AI tạo sinh để sinh hình hay bố cục</span>
           </div>
         </li>
-        <li class="spec-row">
-          <span class="spec-no">02</span>
-          <h3 class="spec-title">Luồng điều hướng</h3>
-          <div class="spec-body">
+        <li class="layer-row">
+          <span class="layer-tag">LỚP 02 · LUỒNG</span>
+          <h3>Luồng điều hướng</h3>
+          <div class="layer-body">
             <p>Thiết kế thanh menu, đường dẫn chuyển trang, nút hành động và liên kết giữa các màn hình theo đúng trình tự sử dụng thực tế.</p>
             <span class="spec-note">Rõ điểm bắt đầu, bước kế tiếp và lối quay lại</span>
           </div>
         </li>
-        <li class="spec-row">
-          <span class="spec-no">03</span>
-          <h3 class="spec-title">Trạng thái hiển thị</h3>
-          <div class="spec-body">
-            <p>Thể hiện đủ trạng thái của thành phần và màn hình khi trống dữ liệu, đang tải, báo lỗi, hoàn tất hoặc thu gọn trên màn hình nhỏ.</p>
-            <span class="spec-note">Phí thiết kế chưa gồm lập trình thành mã chạy được</span>
+        <li class="layer-row">
+          <span class="layer-tag">LỚP 03 · TRẠNG THÁI</span>
+          <h3>Trạng thái hiển thị</h3>
+          <div class="layer-body">
+            <p>Thể hiện đủ trạng thái của thành phần và màn hình trong quá trình dùng thực tế; phí thiết kế chưa gồm lập trình thành mã chạy được.</p>
+            <div class="state-chips" aria-label="Các trạng thái giao diện được dựng">
+              <span class="state-chip">TRỐNG DỮ LIỆU</span>
+              <span class="state-chip state-chip--load">ĐANG TẢI</span>
+              <span class="state-chip state-chip--err">BÁO LỖI</span>
+              <span class="state-chip state-chip--ok">HOÀN TẤT</span>
+            </div>
           </div>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 4. ĐẦU VÀO CẦN GỬI (CHECKLIST) -->
-  <section class="sec input-sec" id="dau-vao" aria-labelledby="dv-gui-h">
+  <!-- 4. BÀN CHUẨN BỊ TÀI LIỆU (#dau-vao + #pham-vi HỢP NHẤT — FLIPPED) -->
+  <section class="sec prep-sec" id="dau-vao" aria-labelledby="dv-gui-h">
     <div class="wrap">
-      <div class="input-layout">
-        <div class="input-side">
-          <span class="kicker">Chuẩn bị trước khi gửi</span>
-          <h2 class="h-l" id="dv-gui-h" data-split>Đầu vào<br>cần gửi.</h2>
-          <p class="lead">Chuẩn bị sẵn bốn thông tin bên cạnh để hai bên chốt nhanh số màn hình cần dựng và chi phí.</p>
+      <div class="prep-top">
+        <div class="prep-top-copy">
+          <span class="kicker">Bàn chuẩn bị tài liệu</span>
+          <h2 class="h-l" id="dv-gui-h" data-split>Chốt danh sách màn hình<br>&amp; phạm vi thiết kế.</h2>
+          <p class="lead">Gửi các thông tin sau để hai bên chốt nhanh số màn hình cần dựng và chi phí.</p>
+        </div>
+        <div class="prep-status-wrap">
+          <div class="prep-counter" id="prep-counter" data-total="4" role="status" aria-live="polite">Còn thiếu 4 / 4 mục</div>
+        </div>
+      </div>
+
+      <div class="prep-grid prep-grid--flipped">
+        <div class="prep-docs">
+          <ul class="checklist" data-checklist data-rv>
+            <li class="chk-item">
+              <label class="chk-label">
+                <input class="chk-input" type="checkbox">
+                <span class="chk-box" aria-hidden="true"></span>
+                <span class="chk-text">
+                  <strong>Loại sản phẩm và mục đích dùng</strong>
+                  <span>Nêu rõ bản thiết kế dành cho website hay phần mềm máy tính, cùng nhóm người dùng chính.</span>
+                  <span class="chk-excl">Loại trừ: Phí thiết kế chưa gồm lập trình hay đưa lên máy chủ</span>
+                </span>
+                <span class="chk-num">01</span>
+              </label>
+            </li>
+            <li class="chk-item">
+              <label class="chk-label">
+                <input class="chk-input" type="checkbox">
+                <span class="chk-box" aria-hidden="true"></span>
+                <span class="chk-text">
+                  <strong>Danh sách màn hình và luồng thao tác</strong>
+                  <span>Liệt kê các trang hoặc cửa sổ cần có (như trang chủ, bảng điều khiển, biểu mẫu nhập liệu, trang chi tiết).</span>
+                  <span class="chk-excl">Loại trừ: Màn hình thêm ngoài danh sách chốt báo phí riêng</span>
+                </span>
+                <span class="chk-num">02</span>
+              </label>
+            </li>
+            <li class="chk-item">
+              <label class="chk-label">
+                <input class="chk-input" type="checkbox">
+                <span class="chk-box" aria-hidden="true"></span>
+                <span class="chk-text">
+                  <strong>Nội dung chữ thật và kích thước khung</strong>
+                  <span>Gửi phần chữ dự kiến hiển thị (nếu có) và kích thước màn hình mục tiêu (máy tính, điện thoại hay cả hai).</span>
+                  <span class="chk-excl">Loại trừ: Không dùng AI tạo sinh cho hình ảnh hay bố cục</span>
+                </span>
+                <span class="chk-num">03</span>
+              </label>
+            </li>
+            <li class="chk-item">
+              <label class="chk-label">
+                <input class="chk-input" type="checkbox">
+                <span class="chk-box" aria-hidden="true"></span>
+                <span class="chk-text">
+                  <strong>Hạn mong muốn</strong>
+                  <span>Cho biết ngày bạn cần nhận bản thiết kế để Onni_S sắp lịch và báo chi phí thương lượng.</span>
+                  <span class="chk-excl chk-excl--note">Lưu ý: Nếu cần code sau thiết kế, đặt riêng mục Web, phần mềm &amp; công cụ</span>
+                </span>
+                <span class="chk-num">04</span>
+              </label>
+            </li>
+          </ul>
+
           <div class="input-tip">
             <strong>Cần lập trình sau thiết kế?</strong>
             Sau khi chốt bản thiết kế, bạn có thể đặt riêng dịch vụ <a href="web-phan-mem-tool.html">Làm web, phần mềm và công cụ</a>.
           </div>
         </div>
 
-        <ul class="checklist" data-rv>
-          <li class="chk-item">
-            <label class="chk-label">
-              <input class="chk-input" type="checkbox">
-              <span class="chk-box" aria-hidden="true"></span>
-              <span class="chk-text">
-                <strong>Loại sản phẩm và mục đích dùng</strong>
-                <span>Nêu rõ bản thiết kế dành cho website hay phần mềm máy tính, cùng nhóm người dùng chính.</span>
-              </span>
-              <span class="chk-num">01</span>
-            </label>
-          </li>
-          <li class="chk-item">
-            <label class="chk-label">
-              <input class="chk-input" type="checkbox">
-              <span class="chk-box" aria-hidden="true"></span>
-              <span class="chk-text">
-                <strong>Danh sách màn hình và luồng thao tác</strong>
-                <span>Liệt kê các trang hoặc cửa sổ cần có (như trang chủ, bảng điều khiển, biểu mẫu nhập liệu, trang chi tiết).</span>
-              </span>
-              <span class="chk-num">02</span>
-            </label>
-          </li>
-          <li class="chk-item">
-            <label class="chk-label">
-              <input class="chk-input" type="checkbox">
-              <span class="chk-box" aria-hidden="true"></span>
-              <span class="chk-text">
-                <strong>Nội dung chữ thật và kích thước khung</strong>
-                <span>Gửi phần chữ dự kiến hiển thị (nếu có) và kích thước màn hình mục tiêu (máy tính, điện thoại hay cả hai).</span>
-              </span>
-              <span class="chk-num">03</span>
-            </label>
-          </li>
-          <li class="chk-item">
-            <label class="chk-label">
-              <input class="chk-input" type="checkbox">
-              <span class="chk-box" aria-hidden="true"></span>
-              <span class="chk-text">
-                <strong>Hạn mong muốn</strong>
-                <span>Cho biết ngày bạn cần nhận bản thiết kế để Onni_S sắp lịch và báo chi phí thương lượng.</span>
-              </span>
-              <span class="chk-num">04</span>
-            </label>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. NHẬN / KHÔNG NHẬN (DÙNG LẠI .yesno) -->
-  <section class="sec yesno-sec" id="pham-vi" aria-labelledby="phamvi-h">
-    <div class="wrap">
-      <div class="yesno-grid">
-        <div class="yesno-ctrl">
-          <span class="kicker">Ranh giới thiết kế</span>
-          <h2 class="h-l" id="phamvi-h" data-split>Phần nhận làm<br>và phần từ chối.</h2>
-          <p class="lead" style="margin-top: 16px;">Bấm công tắc để xem rõ những gì nằm trong gói thiết kế và phần tách riêng.</p>
+        <div class="prep-scope" id="pham-vi" aria-labelledby="phamvi-h">
+          <h3 class="prep-subhead" id="phamvi-h">Ranh giới thiết kế</h3>
+          <p class="yesno-rule">Phí thiết kế <strong>chưa gồm lập trình</strong>; mọi màn hình đều làm thủ công và <strong>không dùng AI tạo sinh</strong>.</p>
 
           <div class="yesno-switch" role="group" aria-label="Chọn danh sách Nhận hoặc Không nhận">
             <button class="yesno-btn" type="button" data-mode="yes" aria-pressed="true">Onni_S nhận (04)</button>
             <button class="yesno-btn" type="button" data-mode="no" aria-pressed="false">Không nhận (04)</button>
           </div>
 
-          <p class="yesno-rule">Phí thiết kế <strong>chưa gồm lập trình</strong>; mọi màn hình đều làm thủ công và <strong>không dùng AI tạo sinh</strong>.</p>
-        </div>
-
-        <div class="yesno-board" data-rv="pixel" style="--mask-bg: var(--paper-2);">
-          <div class="yesno" id="yesno-panel">
-            <div class="yesno-head">
-              <span id="yesno-title">DANH SÁCH CÔNG VIỆC ONNI_S NHẬN</span>
-              <span class="px-num" id="yesno-count">04 MỤC</span>
-            </div>
-            <ul class="yesno-list" id="yesno-list">
+          <section class="yesno" data-group="yes">
+            <h3 class="yesno-head">
+              <span>Onni_S nhận</span>
+              <span>04 mục</span>
+            </h3>
+            <ul class="yesno-list">
               <li class="yesno-item" data-kind="yes">
                 <span class="yesno-mark" aria-hidden="true">+</span>
                 <div>
@@ -355,7 +357,15 @@
                   <span>Giao đúng số lượng màn hình và quy chuẩn đã chốt ban đầu.</span>
                 </div>
               </li>
+            </ul>
+          </section>
 
+          <section class="yesno" data-group="no">
+            <h3 class="yesno-head">
+              <span>Onni_S không nhận</span>
+              <span>04 mục</span>
+            </h3>
+            <ul class="yesno-list">
               <li class="yesno-item" data-kind="no">
                 <span class="yesno-mark" aria-hidden="true">×</span>
                 <div>
@@ -385,118 +395,107 @@
                 </div>
               </li>
             </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MỐC ĐẶC TRƯNG 04: DUYỆT LUỒNG MÀN HÌNH -->
+  <section class="sec steps-sec" id="quy-trinh" aria-labelledby="qt-h">
+    <div class="wrap">
+      <div class="sec-bar">
+        <div class="sec-bar-copy">
+          <span class="kicker">Mốc chốt dịch vụ 04</span>
+          <h2 class="h-l" id="qt-h" data-split>Duyệt luồng màn hình.</h2>
+        </div>
+        <p class="lead">Chốt danh sách màn hình và luồng đi giữa các trang trước khi đi vào dựng chi tiết trạng thái từng màn.</p>
+      </div>
+
+      <div class="flow-rail" id="flow-rail">
+        <button type="button" class="flow-node" data-flow-note="Chốt loại sản phẩm (web hay phần mềm), số lượng màn hình và hạn bàn giao." aria-pressed="false">
+          <span class="flow-step-tag">CHẶNG 01</span>
+          <h3>Khóa danh sách màn hình</h3>
+          <p>Gửi loại sản phẩm, danh sách trang/cửa sổ và nội dung chữ thật để chốt phí.</p>
+        </button>
+
+        <button type="button" class="flow-node flow-node--gate" data-flow-note="Mốc quyết định: hai bên duyệt luồng điều hướng (trang chủ → chi tiết → biểu mẫu → quay lại) trước khi dựng chi tiết." aria-pressed="true">
+          <span class="flow-step-tag">MỐC DUYỆT · LUỒNG</span>
+          <h3>Duyệt luồng màn hình</h3>
+          <p>Xác nhận đường đi thao tác giữa các màn hình rồi mới dựng đầy đủ giao diện.</p>
+        </button>
+
+        <button type="button" class="flow-node" data-flow-note="Dựng thủ công bố cục và đủ trạng thái trống, đang tải, báo lỗi, hoàn tất — không dùng AI tạo sinh." aria-pressed="false">
+          <span class="flow-step-tag">CHẶNG 03</span>
+          <h3>Dựng thủ công từng trạng thái</h3>
+          <p>Hoàn thiện từng màn hình trên lưới rõ ràng, không dùng AI tạo sinh.</p>
+        </button>
+
+        <button type="button" class="flow-node" data-flow-note="Rà soát góp ý trong đúng số màn hình đã chốt và giao bản thiết kế (chưa gồm lập trình)." aria-pressed="false">
+          <span class="flow-step-tag">CHẶNG 04</span>
+          <h3>Rà soát &amp; giao bản thiết kế</h3>
+          <p>Chỉnh theo góp ý trong phạm vi chốt và bàn giao bản thiết kế hoàn chỉnh.</p>
+        </button>
+      </div>
+
+      <div class="flow-detail-bar" id="flow-detail-bar" aria-live="polite">
+        <strong>Trọng tâm mốc duyệt:</strong>
+        <span id="flow-detail-text">Mốc quyết định: hai bên duyệt luồng điều hướng (trang chủ → chi tiết → biểu mẫu → quay lại) trước khi dựng chi tiết.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PHIẾU BÀN GIAO (#cam-ket) -->
+  <section class="sec slip-sec" id="cam-ket" aria-labelledby="ck-h">
+    <div class="wrap">
+      <div class="slip" data-rv="pixel" style="--mask-bg: var(--paper-2);">
+        <div class="slip-head">
+          <div class="slip-title-wrap">
+            <span class="slip-code">PHIẾU BÀN GIAO · DỊCH VỤ 04</span>
+            <h2 id="ck-h">Quy cách bàn giao bản thiết kế UI/UX</h2>
           </div>
+          <span class="slip-stamp">THỦ CÔNG 100% · KHÔNG AI</span>
+        </div>
+
+        <dl class="slip-rows">
+          <div class="slip-row">
+            <dt class="slip-key">Phương pháp dựng</dt>
+            <dd class="slip-val">Dựng thủ công toàn bộ bố cục, điều hướng và trạng thái từng màn hình; không dùng AI tạo sinh cho hình ảnh hay bố cục.</dd>
+          </div>
+          <div class="slip-row">
+            <dt class="slip-key">Phạm vi bàn giao</dt>
+            <dd class="slip-val">Giao bản thiết kế hoàn chỉnh đúng số lượng màn hình đã chốt. <strong>Phí thiết kế chưa gồm lập trình</strong>; nếu cần chuyển sang mã nguồn chạy được, đặt riêng dịch vụ lập trình.</dd>
+          </div>
+          <div class="slip-row">
+            <dt class="slip-key">Chỉnh theo góp ý</dt>
+            <dd class="slip-val">Hỗ trợ rà soát, chỉnh chi tiết trong số màn hình và bố cục đã thống nhất; màn hình phát sinh mới được báo phí bổ sung.</dd>
+          </div>
+          <div class="slip-row">
+            <dt class="slip-key">Bảo mật tài liệu</dt>
+            <dd class="slip-val">Onni_S giữ kín mô tả sản phẩm, tài liệu nội bộ và bản thiết kế bạn đặt thực hiện.</dd>
+          </div>
+        </dl>
+
+        <div class="slip-foot">
+          <span>Thương lượng theo số màn hình · Chưa gồm lập trình</span>
+          <span>Email: tuan0947881956@gmail.com · 0947 881 956</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. QUY TRÌNH 4 BƯỚC -->
-  <section class="sec steps steps-sec" id="quy-trinh" aria-labelledby="qt-h">
-    <div class="wrap">
-      <div class="sec-head-split" style="margin-bottom: 24px;">
-        <div class="col-l">
-          <span class="kicker">Trình tự thực hiện</span>
-          <h2 class="h-l" id="qt-h" data-split>Quy trình bốn bước.</h2>
-        </div>
-        <div class="col-r">
-          <p class="lead">Chốt danh sách màn hình, chi phí và ngày giao trước khi bắt tay vào dựng bản thiết kế.</p>
-        </div>
-      </div>
-
-      <div class="steps-rail-wrap" id="steps-wrap">
-        <div class="steps-rail" aria-hidden="true">
-          <div class="steps-fill" id="steps-fill"></div>
-          <div class="steps-runner" id="steps-runner"></div>
-        </div>
-
-        <ol class="steps-grid">
-          <li class="step-card" data-rv="pixel" style="--mask-bg: var(--paper);">
-            <span class="step-num">01</span>
-            <h3>Gửi danh sách màn hình</h3>
-            <p>Bạn gửi loại sản phẩm, các màn hình cần dựng, luồng thao tác và hạn mong muốn.</p>
-          </li>
-          <li class="step-card" data-rv="pixel" style="--mask-bg: var(--paper);">
-            <span class="step-num">02</span>
-            <h3>Chốt phí và lịch</h3>
-            <p>Onni_S xem yêu cầu rồi thống nhất số màn hình, chi phí thương lượng và ngày giao.</p>
-          </li>
-          <li class="step-card" data-rv="pixel" style="--mask-bg: var(--paper);">
-            <span class="step-num">03</span>
-            <h3>Thiết kế thủ công</h3>
-            <p>Onni_S dựng từng màn hình về bố cục, điều hướng và trạng thái, không dùng AI tạo sinh.</p>
-          </li>
-          <li class="step-card" data-rv="pixel" style="--mask-bg: var(--paper);">
-            <span class="step-num">04</span>
-            <h3>Rà soát và bàn giao</h3>
-            <p>Onni_S chỉnh theo góp ý trong phạm vi số màn hình đã chốt rồi giao bản thiết kế.</p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. CAM KẾT -->
-  <section class="sec pledges-sec" id="cam-ket" aria-labelledby="ck-h">
-    <div class="wrap">
-      <div class="pledges-layout">
-        <div class="pledges-intro" data-rv>
-          <span class="kicker">Phương pháp &amp; phạm vi</span>
-          <h2 class="h-l" id="ck-h" data-split>Bốn cam kết<br>khi thiết kế UI/UX.</h2>
-          <p class="lead">Rõ ràng về cách dựng thủ công và ranh giới giữa bản thiết kế với phần lập trình.</p>
-        </div>
-
-        <ul class="pledges-list pledges-list--2">
-          <li class="pledge-card" data-rv="pixel" style="--mask-bg: var(--svc-pledge-bg);">
-            <div class="pledge-top">
-              <span class="pledge-no">01</span>
-              <span class="pledge-tag">THỦ CÔNG 100%</span>
-            </div>
-            <h3>Không dùng AI tạo sinh</h3>
-            <p>Onni_S dựng thủ công toàn bộ bố cục, điều hướng và trạng thái từng màn hình; không dùng công cụ AI tạo sinh cho hình ảnh hay bố cục.</p>
-          </li>
-          <li class="pledge-card" data-rv="pixel" style="--mask-bg: var(--svc-pledge-bg);">
-            <div class="pledge-top">
-              <span class="pledge-no">02</span>
-              <span class="pledge-tag">TÁCH RÕ PHẠM VI</span>
-            </div>
-            <h3>Giao bản thiết kế</h3>
-            <p>Phí thiết kế chưa gồm lập trình; khi cần chuyển bản thiết kế thành mã nguồn chạy được, bạn đặt riêng dịch vụ lập trình.</p>
-          </li>
-          <li class="pledge-card" data-rv="pixel" style="--mask-bg: var(--svc-pledge-bg);">
-            <div class="pledge-top">
-              <span class="pledge-no">03</span>
-              <span class="pledge-tag">AN TOÀN TÀI LIỆU</span>
-            </div>
-            <h3>Bảo mật nội dung</h3>
-            <p>Onni_S giữ kín mô tả sản phẩm, tài liệu nội bộ và bản thiết kế mà bạn đặt thực hiện.</p>
-          </li>
-          <li class="pledge-card" data-rv="pixel" style="--mask-bg: var(--svc-pledge-bg);">
-            <div class="pledge-top">
-              <span class="pledge-no">04</span>
-              <span class="pledge-tag">RÀ SOÁT GÓP Ý</span>
-            </div>
-            <h3>Chỉnh theo phạm vi chốt</h3>
-            <p>Hỗ trợ chỉnh sửa chi tiết trong số màn hình và bố cục đã thống nhất; màn hình phát sinh mới được báo phí bổ sung.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. FAQ (5 CÂU KHỚP TỪNG CHỮ VỚI JSON-LD) -->
-  <section class="sec sec--sky" id="faq" aria-labelledby="faq-h">
+  <!-- 7. FAQ (CÂU QUYẾT ĐỊNH ĐẦU TIÊN, KHỚP TỪNG CHỮ VỚI JSON-LD) -->
+  <section class="sec faq-sec--paper" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="faq-layout">
         <div class="faq-side">
           <span class="kicker">Giải đáp dịch vụ 04</span>
-          <h2 class="h-l" id="faq-h" data-split>Năm câu hỏi<br>về thiết kế UI/UX.</h2>
-          <p class="lead">Cần xem hỏi đáp cho các dịch vụ khác? Mở trang tổng hợp.</p>
-          <a class="btn btn--ghost" href="../dich-vu.html#faq">Xem tất cả câu hỏi →</a>
+          <h2 class="h-l" id="faq-h" data-split>Làm rõ trước khi<br>chốt màn hình.</h2>
+          <a class="btn btn--ghost" href="../dich-vu.html#faq">Bảng hỏi đáp tất cả dịch vụ →</a>
         </div>
 
         <div class="faq">
-          <details>
+          <details open>
             <summary>Phí thiết kế giao diện đã gồm lập trình chưa?</summary>
             <p>Chưa. Phí thiết kế chưa gồm lập trình; Onni_S chỉ bàn giao bản thiết kế. Nếu cần lập trình thành sản phẩm chạy được, bạn đặt riêng mục Làm web, phần mềm và công cụ.</p>
           </details>
@@ -638,5 +637,34 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 <script src="../js/main.js"></script>
+<script>
+(() => {
+  const counter = document.getElementById('prep-counter');
+  const inputs = [...document.querySelectorAll('[data-checklist] .chk-input')];
+  if (counter && inputs.length) {
+    const sync = () => {
+      const done = inputs.filter(i => i.checked).length;
+      const missing = inputs.length - done;
+      counter.textContent = missing === 0
+        ? `Đủ ${inputs.length} / ${inputs.length} mục — sẵn sàng gửi`
+        : `Còn thiếu ${missing} / ${inputs.length} mục`;
+      counter.classList.toggle('is-ready', missing === 0);
+    };
+    inputs.forEach(i => i.addEventListener('change', sync));
+    sync();
+  }
+
+  const nodes = [...document.querySelectorAll('.flow-node[data-flow-note]')];
+  const detailText = document.getElementById('flow-detail-text');
+  if (nodes.length && detailText) {
+    nodes.forEach(node => {
+      node.addEventListener('click', () => {
+        nodes.forEach(n => n.setAttribute('aria-pressed', String(n === node)));
+        detailText.textContent = node.dataset.flowNote || '';
+      });
+    });
+  }
+})();
+</script>
 </body>
 </html>
