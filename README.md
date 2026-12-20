@@ -53,3 +53,7 @@ Vercel:
 - Trang liên hệ: form tạo email có sẵn tiêu đề và nội dung (không cần máy chủ). Địa chỉ nhận lấy từ liên kết `mailto:` trên trang.
 - Nút đổi giao diện sáng/tối lưu lựa chọn trong trình duyệt.
 - Mọi hiệu ứng chuyển động tắt khi người dùng bật "giảm chuyển động" trong hệ điều hành.
+
+## Đổi tên miền
+
+`https://onni-s.example` chỉ là tên miền tạm (placeholder), đang dùng trong thẻ canonical, Open Graph, JSON-LD, `sitemap.xml` và `robots.txt`. Khi có tên miền thật, dùng Tìm và thay thế trong toàn thư mục (VS Code: Ctrl+Shift+H) để đổi `https://onni-s.example` thành tên miền của bạn.
