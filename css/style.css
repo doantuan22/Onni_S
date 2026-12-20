@@ -348,7 +348,7 @@ body.leaving main,body.leaving footer{opacity:0;transform:translateY(-8px);trans
 /* dich-vu.html */
 .subnav{position:sticky;top:calc(var(--hd-h) + 1px);z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:top .28s var(--ease)}
 .subnav nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.subnav nav::-webkit-scrollbar{display:none}
-.subnav a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute);border:1px solid var(--line);background:var(--card);transition:color .2s,border-color .2s,background-color .2s,transform .2s var(--ease)}
+.subnav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute);border:1px solid var(--line);background:var(--card);transition:color .2s,border-color .2s,background-color .2s,transform .2s var(--ease)}
 .subnav a:hover{color:var(--ink);border-color:var(--blue)}
 .subnav a.on{background:var(--blue);border-color:var(--blue);color:#fff}
 
