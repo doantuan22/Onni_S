@@ -97,3 +97,10 @@ Hiệu năng: chỉ transform/opacity, rAF gom sự kiện, IntersectionObserver
 - Điểm A+: dùng tên nhóm "Môn nền tảng" (DSA, OOP, RAC) và "Môn có đồ án" (Lập trình Web, Công nghệ phần mềm, Lập trình Windows, Trí tuệ nhân tạo) ở mọi nơi.
 - theme-color đã là #2563eb. Trong head index.html: giữ dòng 4–32 và link style.css; thay link font; xoá script theme.
 - Chụp toàn trang: --window-size=1440,4000 (Chrome chụp theo khung cửa sổ). Git Bash: gọi chrome qua đường dẫn "/c/Program Files/Google/Chrome/Application/chrome.exe", screenshot dạng /d/..., URL dạng file:///D:/...
+
+## 12. Trang con (sau kiểm tra S/C)
+- Tên lớp cũ KHÔNG giữ (dựng lại). Thành phần riêng trang con do S định nghĩa trong css/service.css: breadcrumb `.crumb`, dải thông số `.facts` (Chi phí / Thời gian / Điều kiện hoặc Bàn giao), subnav dính `.subnav` (dich-vu.html; dùng ô vàng đánh dấu mục đang xem), khối phạm vi, đầu vào cần gửi (checklist), bảng giá đầy đủ (kiểu biên lai dài, dùng lại `.price-row`), cam kết, điều hướng dịch vụ trước/sau `.pn`. Nếu cần sửa style.css/main.js thì KHÔNG sửa — ghi đề xuất vào notes; manager hợp nhất.
+- FAQ: JSON-LD FAQPage phải khớp chữ hiển thị từng câu (dich-vu 8 câu, mỗi trang con 5 câu). Sửa câu chữ FAQ thì sửa cả JSON-LD.
+- Điểm A+ hiện ở ho-tro-do-an (7 môn) và web-phan-mem-tool; dùng lại `.grades` của style.css.
+- 404.html: giữ đường dẫn tuyệt đối từ gốc (/css, /js, /favicon.svg, link /...) vì hosting phục vụ 404 ở mọi độ sâu; thêm script inline nhỏ trong head: nếu location.protocol === 'file:' thì đổi tiền tố tài nguyên/link về đường dẫn tương đối theo thư mục file. Bỏ canonical/OG trên 404, giữ noindex.
+- lien-he.html: không form; hai kênh email/SĐT có nút sao chép (dùng cơ chế `[data-copy]` của main.js), nút mailto, giữ JSON-LD ContactPage + Breadcrumb.
