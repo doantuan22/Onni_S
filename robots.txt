@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onni-s.example/sitemap.xml
