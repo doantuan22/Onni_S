@@ -27,191 +27,830 @@
 <meta name="twitter:description" content="Onni_S nhận sửa đồ án môn học, viết hoặc sửa tiểu luận và báo cáo, lập trình website, phần mềm Windows, công cụ tự động hóa và thiết kế giao diện UI/UX.">
 <meta name="twitter:image" content="https://onni-s.example/og.png">
 <meta name="twitter:image:alt" content="Onni_S — dịch vụ sửa đồ án, viết tiểu luận, lập trình web, phần mềm Windows, công cụ tự động hóa và thiết kế giao diện UI/UX">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://onni-s.example/#org","name":"Onni_S","url":"https://onni-s.example/","logo":{"@type":"ImageObject","url":"https://onni-s.example/apple-touch-icon.png","width":180,"height":180},"telephone":"+84947881956","email":"tuan0947881956@gmail.com","areaServed":"VN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://onni-s.example/"},{"@type":"ListItem","position":2,"name":"Dịch vụ","item":"https://onni-s.example/dich-vu.html"}]},{"@type":"FAQPage","@id":"https://onni-s.example/dich-vu.html#faq","mainEntity":[{"@type":"Question","name":"Có nhận làm đồ án từ đầu không?","acceptedAnswer":{"@type":"Answer","text":"Không. Onni_S chỉ nhận sửa lỗi, tối ưu backend và frontend trên khung hoặc mã nguồn sẵn có, kèm hỗ trợ cấu trúc và chạy thử."}},{"@type":"Question","name":"Sửa đồ án mất bao lâu?","acceptedAnswer":{"@type":"Answer","text":"Từ 2 đến 5 ngày, tùy khối lượng cần sửa. Bạn gửi khung hoặc mã nguồn để Onni_S xem và chốt lịch."}},{"@type":"Question","name":"Có nhận viết mới báo cáo đồ án không?","acceptedAnswer":{"@type":"Answer","text":"Không. Với báo cáo đồ án, Onni_S chỉ chỉnh sửa câu chữ và bố cục từ bản thảo bạn gửi; phần sửa báo cáo tính riêng (70.000–120.000đ)."}},{"@type":"Question","name":"Tiểu luận có bị đạo văn không?","acceptedAnswer":{"@type":"Answer","text":"Không. Onni_S chốt dàn ý với bạn trước khi viết, trích dẫn nguồn rõ ràng và không đạo văn."}},{"@type":"Question","name":"Onni_S có đưa website lên máy chủ giúp không?","acceptedAnswer":{"@type":"Answer","text":"Không. Bạn nhận đủ mã nguồn khi đặt lập trình để tự triển khai lên máy chủ."}},{"@type":"Question","name":"Website và phần mềm có được bảo hành không?","acceptedAnswer":{"@type":"Answer","text":"Có. Khi bạn đặt lập trình website, phần mềm Windows hoặc công cụ tự động hóa, Onni_S kiểm thử, giao đủ mã nguồn, bảo mật thông tin và bảo hành sau giao."}},{"@type":"Question","name":"Thiết kế giao diện có dùng AI tạo sinh không?","acceptedAnswer":{"@type":"Answer","text":"Không. Onni_S thiết kế thủ công từng màn hình về bố cục, điều hướng và trạng thái, không dùng AI tạo sinh cho hình ảnh hay bố cục. Nếu cần lập trình, bạn đặt riêng."}},{"@type":"Question","name":"Khi nào tôi biết chi phí và lịch giao cụ thể?","acceptedAnswer":{"@type":"Answer","text":"Bạn gửi đề bài, bản thảo, mã nguồn hoặc mô tả tính năng kèm hạn mong muốn; Onni_S xem tài liệu rồi chốt phí và lịch giao với bạn trước khi làm."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://onni-s.example/#org","name":"Onni_S","url":"https://onni-s.example/","logo":{"@type":"ImageObject","url":"https://onni-s.example/apple-touch-icon.png","width":180,"height":180},"telephone":"+84947881956","email":"tuan0947881956@gmail.com","areaServed":"VN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://onni-s.example/"},{"@type":"ListItem","position":2,"name":"Dịch vụ","item":"https://onni-s.example/dich-vu.html"}]},{"@type":"FAQPage","@id":"https://onni-s.example/dich-vu.html#faq","mainEntity":[{"@type":"Question","name":"Có nhận làm đồ án từ đầu không?","acceptedAnswer":{"@type":"Answer","text":"Không. Onni_S chỉ nhận sửa lỗi, tối ưu backend và frontend trên khung hoặc mã nguồn sẵn có, kèm hỗ trợ cấu trúc và chạy thử."}},{"@type":"Question","name":"Sửa đồ án mất bao lâu?","acceptedAnswer":{"@type":"Answer","text":"Từ 2 đến 5 ngày, tùy khối lượng cần sửa. Bạn gửi khung hoặc mã nguồn để Onni_S xem và chốt lịch."}},{"@type":"Question","name":"Có nhận viết mới báo cáo đồ án không?","acceptedAnswer":{"@type":"Answer","text":"Không. Với báo cáo đồ án, Onni_S chỉ chỉnh sửa câu chữ và bố cục từ bản thảo bạn gửi; phần sửa báo cáo tính riêng, theo mức sửa bài 70.000–120.000đ."}},{"@type":"Question","name":"Tiểu luận có bị đạo văn không?","acceptedAnswer":{"@type":"Answer","text":"Không. Onni_S chốt dàn ý với bạn trước khi viết, trích dẫn nguồn rõ ràng và không đạo văn."}},{"@type":"Question","name":"Onni_S có đưa website lên máy chủ giúp không?","acceptedAnswer":{"@type":"Answer","text":"Không. Bạn nhận đủ mã nguồn khi đặt lập trình để tự triển khai lên máy chủ."}},{"@type":"Question","name":"Website và phần mềm có được bảo hành không?","acceptedAnswer":{"@type":"Answer","text":"Có. Onni_S kiểm thử trong môi trường phát triển, giao đủ mã nguồn và bảo hành sau giao cho lỗi thuộc phạm vi đã thống nhất, chỉ khi mã bàn giao chưa bị chỉnh sửa ngoài phạm vi; không áp dụng cho tính năng thêm mới hay lỗi từ máy chủ khách tự triển khai, và chưa gồm cài lên máy chủ."}},{"@type":"Question","name":"Thiết kế giao diện có dùng AI tạo sinh không?","acceptedAnswer":{"@type":"Answer","text":"Không. Onni_S thiết kế thủ công từng màn hình về bố cục, điều hướng và trạng thái, không dùng AI tạo sinh cho hình ảnh hay bố cục. Nếu cần lập trình, bạn đặt riêng."}},{"@type":"Question","name":"Khi nào tôi biết chi phí và lịch giao cụ thể?","acceptedAnswer":{"@type":"Answer","text":"Bạn gửi đề bài, bản thảo, mã nguồn hoặc mô tả tính năng kèm hạn mong muốn; Onni_S xem tài liệu rồi chốt phí và lịch giao với bạn trước khi làm."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/service.css">
 </head>
 <body id="dau">
 <a class="skip" href="#main">Bỏ qua, tới nội dung chính</a>
-<header id="hdr"><div class="wrap hd">
-<a class="mark" href="index.html" aria-label="Onni_S, trang chủ"><svg class="pxl" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="4" height="4" fill="#38bdf8"/><rect x="12" y="0" width="4" height="4" fill="#38bdf8"/><rect x="16" y="0" width="4" height="4" fill="#2563eb"/><rect x="20" y="0" width="4" height="4" fill="#2563eb"/><rect class="spark" x="28" y="0" width="4" height="4" fill="#f59e0b"/><rect x="4" y="4" width="4" height="4" fill="#38bdf8"/><rect x="8" y="4" width="4" height="4" fill="#38bdf8"/><rect x="12" y="4" width="4" height="4" fill="#2563eb"/><rect x="16" y="4" width="4" height="4" fill="#2563eb"/><rect x="20" y="4" width="4" height="4" fill="#2563eb"/><rect x="24" y="4" width="4" height="4" fill="#2563eb"/><rect x="0" y="8" width="4" height="4" fill="#38bdf8"/><rect x="4" y="8" width="4" height="4" fill="#38bdf8"/><rect x="8" y="8" width="4" height="4" fill="#2563eb"/><rect x="20" y="8" width="4" height="4" fill="#2563eb"/><rect x="24" y="8" width="4" height="4" fill="#2563eb"/><rect x="28" y="8" width="4" height="4" fill="#2563eb"/><rect x="0" y="12" width="4" height="4" fill="#38bdf8"/><rect x="4" y="12" width="4" height="4" fill="#2563eb"/><rect x="24" y="12" width="4" height="4" fill="#2563eb"/><rect x="28" y="12" width="4" height="4" fill="#2563eb"/><rect x="0" y="16" width="4" height="4" fill="#2563eb"/><rect x="4" y="16" width="4" height="4" fill="#2563eb"/><rect x="24" y="16" width="4" height="4" fill="#1d4ed8"/><rect x="28" y="16" width="4" height="4" fill="#1d4ed8"/><rect x="0" y="20" width="4" height="4" fill="#2563eb"/><rect x="4" y="20" width="4" height="4" fill="#2563eb"/><rect x="8" y="20" width="4" height="4" fill="#2563eb"/><rect x="20" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="24" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="28" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="4" y="24" width="4" height="4" fill="#2563eb"/><rect x="8" y="24" width="4" height="4" fill="#2563eb"/><rect x="12" y="24" width="4" height="4" fill="#2563eb"/><rect x="16" y="24" width="4" height="4" fill="#2563eb"/><rect x="20" y="24" width="4" height="4" fill="#1d4ed8"/><rect x="24" y="24" width="4" height="4" fill="#1d4ed8"/><rect x="8" y="28" width="4" height="4" fill="#2563eb"/><rect x="12" y="28" width="4" height="4" fill="#2563eb"/><rect x="16" y="28" width="4" height="4" fill="#2563eb"/><rect x="20" y="28" width="4" height="4" fill="#1d4ed8"/></svg><span class="wm">Onni<b>_</b><i>S</i></span></a>
-<nav class="nav" id="nav" aria-label="Chính">
-<a href="index.html">Trang chủ</a>
-<div class="dd"><a href="dich-vu.html" aria-current="page">Dịch vụ<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="sub"><a href="dich-vu/ho-tro-do-an.html">Hỗ trợ đồ án môn học</a><a href="dich-vu/tieu-luan-bao-cao.html">Viết tiểu luận và sửa báo cáo đồ án</a><a href="dich-vu/web-phan-mem-tool.html">Làm web, phần mềm và công cụ</a><a href="dich-vu/thiet-ke-giao-dien.html">Thiết kế giao diện</a></div></div>
-<a href="lien-he.html">Liên hệ</a>
-<a class="btn pri nav-cta" href="lien-he.html">Gửi yêu cầu <span aria-hidden="true">↘</span></a>
-</nav>
-<div class="hd-act">
-<a class="btn pri" href="lien-he.html">Gửi yêu cầu <span aria-hidden="true">↘</span></a>
-<button class="tg" id="tg" type="button" aria-label="Đổi giao diện sáng hoặc tối"><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
-<button class="mb" id="mb" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-</div>
-</div></header>
 
-<main class="frame" id="main">
-<section class="subhero" aria-labelledby="page-h">
-<div class="subhero-copy">
-<nav class="crumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span>Dịch vụ</span></nav>
-<h1 id="page-h">Dịch vụ và bảng giá tham khảo</h1>
-<p class="lead">Bạn gửi đề bài, bản thảo, mã nguồn hoặc mô tả tính năng kèm hạn mong muốn. Onni_S xem tài liệu rồi chốt phí và lịch giao trước khi làm.</p>
-</div>
-<div class="subhero-facts">
-<div class="subhero-fact"><small>Nhóm dịch vụ</small><strong>4 nhóm công việc</strong></div>
-<div class="subhero-fact"><small>Hình thức làm việc</small><strong>Trực tuyến</strong></div>
-<div class="subhero-fact"><small>Chốt chi phí &amp; lịch</small><strong>Trước khi thực hiện</strong></div>
-</div>
-</section>
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="wrap hd">
+    <a class="mark" href="index.html" aria-label="Onni_S, trang chủ">
+      <svg class="pxl" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="8" y="0" width="4" height="4" fill="#38bdf8"/><rect x="12" y="0" width="4" height="4" fill="#38bdf8"/><rect x="16" y="0" width="4" height="4" fill="#2563eb"/><rect x="20" y="0" width="4" height="4" fill="#2563eb"/><rect class="spark" x="28" y="0" width="4" height="4" fill="#f59e0b"/>
+        <rect x="4" y="4" width="4" height="4" fill="#38bdf8"/><rect x="8" y="4" width="4" height="4" fill="#38bdf8"/><rect x="12" y="4" width="4" height="4" fill="#2563eb"/><rect x="16" y="4" width="4" height="4" fill="#2563eb"/><rect x="20" y="4" width="4" height="4" fill="#2563eb"/><rect x="24" y="4" width="4" height="4" fill="#2563eb"/>
+        <rect x="0" y="8" width="4" height="4" fill="#38bdf8"/><rect x="4" y="8" width="4" height="4" fill="#38bdf8"/><rect x="8" y="8" width="4" height="4" fill="#2563eb"/><rect x="20" y="8" width="4" height="4" fill="#2563eb"/><rect x="24" y="8" width="4" height="4" fill="#2563eb"/><rect x="28" y="8" width="4" height="4" fill="#2563eb"/>
+        <rect x="0" y="12" width="4" height="4" fill="#38bdf8"/><rect x="4" y="12" width="4" height="4" fill="#2563eb"/><rect x="24" y="12" width="4" height="4" fill="#2563eb"/><rect x="28" y="12" width="4" height="4" fill="#2563eb"/>
+        <rect x="0" y="16" width="4" height="4" fill="#2563eb"/><rect x="4" y="16" width="4" height="4" fill="#2563eb"/><rect x="24" y="16" width="4" height="4" fill="#1d4ed8"/><rect x="28" y="16" width="4" height="4" fill="#1d4ed8"/>
+        <rect x="0" y="20" width="4" height="4" fill="#2563eb"/><rect x="4" y="20" width="4" height="4" fill="#2563eb"/><rect x="8" y="20" width="4" height="4" fill="#2563eb"/><rect x="20" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="24" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="28" y="20" width="4" height="4" fill="#1d4ed8"/>
+        <rect x="4" y="24" width="4" height="4" fill="#2563eb"/><rect x="8" y="24" width="4" height="4" fill="#2563eb"/><rect x="12" y="24" width="4" height="4" fill="#2563eb"/><rect x="16" y="24" width="4" height="4" fill="#2563eb"/><rect x="20" y="24" width="4" height="4" fill="#1d4ed8"/><rect x="24" y="24" width="4" height="4" fill="#1d4ed8"/>
+        <rect x="8" y="28" width="4" height="4" fill="#2563eb"/><rect x="12" y="28" width="4" height="4" fill="#2563eb"/><rect x="16" y="28" width="4" height="4" fill="#2563eb"/><rect x="20" y="28" width="4" height="4" fill="#1d4ed8"/>
+      </svg>
+      <span class="wm">Onni<b>_</b><i>S</i></span>
+    </a>
 
-<div class="subnav" id="subnav"><div class="wrap"><nav aria-label="Trong trang"><a href="#ho-tro-do-an">Đồ án</a><a href="#tieu-luan-bao-cao">Tiểu luận &amp; báo cáo</a><a href="#web-phan-mem-tool">Lập trình</a><a href="#thiet-ke-giao-dien">Thiết kế UI/UX</a><a href="#pham-vi">Nhận &amp; không nhận</a><a href="#bang-gia">Bảng giá</a><a href="#faq">Hỏi đáp</a></nav></div></div>
+    <nav class="nav" id="nav" aria-label="Chính">
+      <a href="index.html">Trang chủ</a>
+      <div class="dd">
+        <a href="dich-vu.html" aria-current="page">Dịch vụ<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="sub">
+          <a href="dich-vu/ho-tro-do-an.html">01 · Hỗ trợ đồ án môn học</a>
+          <a href="dich-vu/tieu-luan-bao-cao.html">02 · Viết tiểu luận &amp; sửa báo cáo</a>
+          <a href="dich-vu/web-phan-mem-tool.html">03 · Web, phần mềm &amp; công cụ</a>
+          <a href="dich-vu/thiet-ke-giao-dien.html">04 · Thiết kế giao diện UI/UX</a>
+        </div>
+      </div>
+      <a href="dich-vu.html#bang-gia">Bảng giá</a>
+      <a href="lien-he.html">Liên hệ</a>
+      <a class="btn btn--pri nav-cta" href="lien-he.html">Gửi yêu cầu <span aria-hidden="true">↘</span></a>
+    </nav>
 
-<section class="spread" id="dich-vu" aria-labelledby="dv-h">
-<div class="spread-head">
-<h2 id="dv-h">4 nhóm dịch vụ</h2>
-<p class="mute">Mỗi mục nêu phần việc Onni_S nhận, đầu vào bạn cần gửi và phần không nhận.</p>
-<div class="spread-links">
-<a href="#bang-gia">Xem bảng giá ↓</a>
-<a href="#pham-vi">Xem nhận &amp; không nhận ↓</a>
-</div>
-</div>
-<ol class="svc-list">
-<li id="ho-tro-do-an">
-<span class="svc-num">01</span>
-<h3 class="svc-title"><a href="dich-vu/ho-tro-do-an.html">Hỗ trợ đồ án môn học</a></h3>
-<div class="svc-desc">
-<p>Onni_S nhận sửa lỗi, tối ưu phần xử lý phía máy chủ (backend) và giao diện người dùng (frontend) cho đồ án web hoặc phần mềm. Bạn gửi khung hoặc mã nguồn sẵn có kèm mô tả lỗi; Onni_S hỗ trợ sắp xếp cấu trúc và chạy thử trong 2–5 ngày.</p>
-<span class="svc-note">150.000–300.000đ · Không làm từ đầu · Báo cáo đồ án tính riêng</span>
-</div>
-</li>
-<li id="tieu-luan-bao-cao">
-<span class="svc-num">02</span>
-<h3 class="svc-title"><a href="dich-vu/tieu-luan-bao-cao.html">Viết tiểu luận &amp; sửa báo cáo</a></h3>
-<div class="svc-desc">
-<p>Onni_S nhận chỉnh sửa tiểu luận, báo cáo đồ án từ bản thảo bạn gửi hoặc viết tiểu luận môn học (kể cả môn chính trị). Khi viết mới, Onni_S chốt dàn ý với bạn, trích dẫn nguồn và không đạo văn.</p>
-<span class="svc-note">Sửa từ bản thảo: 70.000–120.000đ · Viết tiểu luận: 400.000–700.000đ · Không viết mới báo cáo đồ án</span>
-</div>
-</li>
-<li id="web-phan-mem-tool">
-<span class="svc-num">03</span>
-<h3 class="svc-title"><a href="dich-vu/web-phan-mem-tool.html">Làm web, phần mềm &amp; công cụ</a></h3>
-<div class="svc-desc">
-<p>Onni_S nhận lập trình website tĩnh hoặc động, phần mềm Windows và công cụ tự động hóa theo yêu cầu bạn gửi. Onni_S kiểm thử, giữ kín thông tin, giao đủ mã nguồn và bảo hành sau giao.</p>
-<span class="svc-note">Giá và lịch thương lượng theo tính năng · Bạn tự đưa lên máy chủ</span>
-</div>
-</li>
-<li id="thiet-ke-giao-dien">
-<span class="svc-num">04</span>
-<h3 class="svc-title"><a href="dich-vu/thiet-ke-giao-dien.html">Thiết kế giao diện UI/UX</a></h3>
-<div class="svc-desc">
-<p>Onni_S thiết kế thủ công bố cục, điều hướng và trạng thái của từng màn hình theo yêu cầu bạn gửi, không dùng AI tạo sinh cho hình ảnh hay bố cục.</p>
-<span class="svc-note">Giá thương lượng · Giao bản thiết kế · Lập trình đặt riêng</span>
-</div>
-</li>
-</ol>
-</section>
+    <div class="hd-act">
+      <a class="btn btn--pri btn--sm magnet" href="lien-he.html">Gửi yêu cầu <span aria-hidden="true">↘</span></a>
+      <button class="mb" id="mb" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hdr-progress" id="hdr-progress" aria-hidden="true"></div>
+  <div class="mob-tiles" id="mob-tiles" aria-hidden="true"></div>
+</header>
 
-<div class="scope" id="pham-vi">
-<section aria-labelledby="nhan-h">
-<h2 id="nhan-h">Onni_S nhận</h2>
-<ul>
-<li>Sửa lỗi, tối ưu backend/frontend và hỗ trợ cấu trúc cho đồ án đã có khung hoặc mã nguồn.</li>
-<li>Chỉnh sửa tiểu luận và báo cáo đồ án từ bản thảo bạn gửi.</li>
-<li>Viết mới tiểu luận (kể cả môn chính trị), chốt dàn ý, trích nguồn và không đạo văn.</li>
-<li>Lập trình website tĩnh hoặc động, phần mềm Windows và công cụ tự động hóa.</li>
-<li>Thiết kế giao diện UI/UX thủ công từng màn hình, không dùng AI tạo sinh.</li>
-</ul>
-</section>
-<section aria-labelledby="khong-nhan-h">
-<h2 id="khong-nhan-h">Không nhận</h2>
-<ul>
-<li>Làm đồ án môn học từ đầu khi chưa có khung hoặc mã nguồn sẵn.</li>
-<li>Viết mới báo cáo đồ án.</li>
-<li>Đưa website hoặc phần mềm lên máy chủ (bạn nhận đủ mã nguồn để tự triển khai).</li>
-</ul>
-<p class="scope-note">Nếu đồ án cần sửa thêm báo cáo, phần sửa báo cáo được tính riêng theo mức 70.000–120.000đ.</p>
-</section>
-</div>
+<main id="main">
+  <!-- 1. SUBHERO + FACTS -->
+  <section class="svc-hero" aria-labelledby="page-h">
+    <div class="wrap">
+      <div class="svc-hero-grid">
+        <div class="svc-hero-copy">
+          <nav class="crumb" aria-label="Đường dẫn">
+            <a href="index.html">Trang chủ</a>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <span>Dịch vụ &amp; bảng giá</span>
+          </nav>
+          <span class="kicker">Xưởng dịch vụ · Báo phí trước khi làm</span>
+          <h1 class="h-xl svc-hero-title" id="page-h" data-split="immediate">Dịch vụ &amp;<br><span class="hi">bảng giá.</span></h1>
+          <p class="lead">Bạn gửi đề bài, bản thảo, mã nguồn hoặc mô tả tính năng kèm hạn nộp. Onni_S xem kỹ tài liệu, xác nhận phần nhận và chốt phí, lịch giao trước khi thực hiện.</p>
+          <div class="svc-hero-act">
+            <a class="btn btn--pri btn--lg magnet" href="#bang-gia">Xem bảng giá ↓</a>
+            <a class="btn btn--ghost btn--lg" href="lien-he.html">Gửi yêu cầu ↘</a>
+          </div>
+        </div>
 
-<section class="spread" id="bang-gia" aria-labelledby="gia-title">
-<div class="spread-head inverse">
-<h2 id="gia-title">Bảng giá</h2>
-<p class="mute">Phí sửa đồ án, tiểu luận và báo cáo tùy khối lượng cần làm. Báo cáo đồ án tính riêng.</p>
-</div>
-<div class="tbl-wrap">
-<table class="ledger-table" aria-labelledby="gia-title">
-<thead><tr><th scope="col">Công việc và phạm vi</th><th scope="col">Mức phí</th></tr></thead>
-<tbody>
-<tr><th scope="row">Sửa đồ án môn học (2–5 ngày)<br><span class="svc-note">Cần khung hoặc mã sẵn · Báo cáo đồ án tính riêng</span></th><td>150.000–300.000đ</td></tr>
-<tr><th scope="row">Sửa tiểu luận hoặc báo cáo đồ án<br><span class="svc-note">Từ bản thảo bạn gửi · Tùy khối lượng cần sửa</span></th><td>70.000–120.000đ</td></tr>
-<tr><th scope="row">Viết tiểu luận (kể cả môn chính trị)<br><span class="svc-note">Chốt dàn ý · Trích nguồn · Không đạo văn</span></th><td>400.000–700.000đ</td></tr>
-<tr><th scope="row">Lập trình web, phần mềm Windows, công cụ<br><span class="svc-note">Kiểm thử · Đủ mã nguồn · Bảo hành · Khách tự triển khai</span></th><td>Thương lượng</td></tr>
-<tr><th scope="row">Thiết kế giao diện UI/UX<br><span class="svc-note">Làm thủ công · Không AI tạo sinh · Lập trình đặt riêng</span></th><td>Thương lượng</td></tr>
-</tbody>
-</table>
-</div>
-</section>
+        <div class="svc-hero-side">
+          <div class="facts" aria-label="Thông số dịch vụ">
+            <div class="fact">
+              <span class="fact-num">04</span>
+              <div class="fact-body">
+                <small>Nhóm dịch vụ</small>
+                <strong>Đồ án, tiểu luận, lập trình, UI/UX</strong>
+              </div>
+            </div>
+            <div class="fact fact--sky">
+              <span class="fact-num">WEB</span>
+              <div class="fact-body">
+                <small>Hình thức làm việc</small>
+                <strong>Làm việc trực tuyến toàn quốc</strong>
+              </div>
+            </div>
+            <div class="fact fact--ink">
+              <span class="fact-num">OK</span>
+              <div class="fact-body">
+                <small>Chốt chi phí &amp; lịch</small>
+                <strong>Báo phí rõ trước khi bắt đầu</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="spread" id="can-gui" aria-labelledby="gui-h">
-<div class="spread-head">
-<h2 id="gui-h">Đầu vào cần gửi</h2>
-<p class="mute">Gửi đủ bốn mục bên cạnh để Onni_S xem tài liệu, chốt phí và lịch giao.</p>
-<a href="lien-he.html">Tới trang liên hệ →</a>
-</div>
-<div>
-<ul class="check-list">
-<li>Tên môn học hoặc loại sản phẩm bạn cần làm.</li>
-<li>Đề bài, bản thảo hoặc khung/mã nguồn hiện có.</li>
-<li>Phần cần sửa, dàn ý hoặc mô tả các tính năng mong muốn.</li>
-<li>Thời hạn bạn mong muốn nhận kết quả.</li>
-</ul>
-<p class="note-box">Kênh nhận tài liệu trực tiếp: <strong>tuan0947881956@gmail.com</strong> hoặc <strong>0947 881 956</strong> (làm việc trực tuyến).</p>
-</div>
-</section>
+  <!-- 2. STICKY SUBNAV (ô vàng đánh dấu mục đang xem qua class .on) -->
+  <div class="subnav" id="subnav">
+    <div class="wrap">
+      <nav aria-label="Điều hướng trong trang">
+        <a class="on" href="#ho-tro-do-an">01 · Đồ án</a>
+        <a href="#tieu-luan-bao-cao">02 · Tiểu luận &amp; báo cáo</a>
+        <a href="#web-phan-mem-tool">03 · Web &amp; công cụ</a>
+        <a href="#thiet-ke-giao-dien">04 · Thiết kế UI/UX</a>
+        <a href="#pham-vi">Nhận &amp; không nhận</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#can-gui">Đầu vào</a>
+        <a href="#faq">Hỏi đáp</a>
+      </nav>
+    </div>
+  </div>
 
-<section class="spread" id="faq" aria-labelledby="faq-h">
-<div class="spread-head">
-<h2 id="faq-h">Hỏi đáp</h2>
-<p class="mute">Cần hỏi thêm về yêu cầu của bạn? Hãy liên hệ Onni_S qua email hoặc điện thoại.</p>
-<a href="lien-he.html">Liên hệ Onni_S →</a>
-</div>
-<div class="faq">
-<details><summary>Có nhận làm đồ án từ đầu không?</summary><p>Không. Onni_S chỉ nhận sửa lỗi, tối ưu backend và frontend trên khung hoặc mã nguồn sẵn có, kèm hỗ trợ cấu trúc và chạy thử.</p></details>
-<details><summary>Sửa đồ án mất bao lâu?</summary><p>Từ 2 đến 5 ngày, tùy khối lượng cần sửa. Bạn gửi khung hoặc mã nguồn để Onni_S xem và chốt lịch.</p></details>
-<details><summary>Có nhận viết mới báo cáo đồ án không?</summary><p>Không. Với báo cáo đồ án, Onni_S chỉ chỉnh sửa câu chữ và bố cục từ bản thảo bạn gửi; phần sửa báo cáo tính riêng (70.000–120.000đ).</p></details>
-<details><summary>Tiểu luận có bị đạo văn không?</summary><p>Không. Onni_S chốt dàn ý với bạn trước khi viết, trích dẫn nguồn rõ ràng và không đạo văn.</p></details>
-<details><summary>Onni_S có đưa website lên máy chủ giúp không?</summary><p>Không. Bạn nhận đủ mã nguồn khi đặt lập trình để tự triển khai lên máy chủ.</p></details>
-<details><summary>Website và phần mềm có được bảo hành không?</summary><p>Có. Khi bạn đặt lập trình website, phần mềm Windows hoặc công cụ tự động hóa, Onni_S kiểm thử, giao đủ mã nguồn, bảo mật thông tin và bảo hành sau giao.</p></details>
-<details><summary>Thiết kế giao diện có dùng AI tạo sinh không?</summary><p>Không. Onni_S thiết kế thủ công từng màn hình về bố cục, điều hướng và trạng thái, không dùng AI tạo sinh cho hình ảnh hay bố cục. Nếu cần lập trình, bạn đặt riêng.</p></details>
-<details><summary>Khi nào tôi biết chi phí và lịch giao cụ thể?</summary><p>Bạn gửi đề bài, bản thảo, mã nguồn hoặc mô tả tính năng kèm hạn mong muốn; Onni_S xem tài liệu rồi chốt phí và lịch giao với bạn trước khi làm.</p></details>
-</div>
-</section>
+  <!-- 3. TỔNG QUAN 4 DỊCH VỤ (4 KHỐI LỚN BẤT ĐỐI XỨNG + MINH HỌA PIXEL) -->
+  <section class="sec" id="dich-vu" aria-labelledby="dv-h">
+    <div class="wrap">
+      <div class="sec-head-split">
+        <div class="col-l">
+          <span class="kicker">01–04 · Tổng quan dịch vụ</span>
+          <h2 class="h-l" id="dv-h" data-split>Bốn nhóm việc.<br>Rõ phạm vi, rõ giới hạn.</h2>
+        </div>
+        <div class="col-r">
+          <p class="lead">Mỗi nhóm nêu thẳng phần Onni_S nhận, đầu vào bạn cần gửi và phần không nhận để bạn đối chiếu trước khi gửi bài.</p>
+          <div class="svc-head-links">
+            <a class="btn btn--ghost btn--sm" href="#bang-gia">Xem bảng giá ↓</a>
+            <a class="btn btn--ghost btn--sm" href="#pham-vi">Xem nhận &amp; không nhận ↓</a>
+          </div>
+        </div>
+      </div>
 
-<section class="cta-band spot" aria-labelledby="cta-h">
-<div>
-<h2 id="cta-h">Bạn đã có đề bài, bản thảo hoặc mã nguồn?</h2>
-<p>Gửi yêu cầu và hạn mong muốn tại trang liên hệ để Onni_S xem và chốt phí trước khi làm.</p>
-</div>
-<a class="btn pri" href="lien-he.html">Tới trang liên hệ <span aria-hidden="true">↘</span></a>
-</section>
+      <ol class="svc-catalog">
+        <!-- 01. Hỗ trợ đồ án -->
+        <li class="svc-feature svc-feature--paper" id="ho-tro-do-an" data-rv>
+          <div class="svc-feature-body">
+            <div class="svc-feature-top">
+              <span class="svc-no">01</span>
+              <span class="tag tag--spark">150.000–300.000đ · 2–5 ngày</span>
+            </div>
+            <h3 class="svc-feature-title"><a href="dich-vu/ho-tro-do-an.html">Hỗ trợ đồ án môn học</a></h3>
+            <p class="svc-feature-desc">Sửa lỗi và tối ưu backend, frontend cho đồ án web hoặc phần mềm đã có khung hoặc mã nguồn sẵn. Onni_S sắp xếp lại cấu trúc, xử lý lỗi tồn đọng và chạy thử trước khi bàn giao.</p>
+            <div class="svc-spec-grid">
+              <div class="svc-spec">
+                <small>Đầu vào bắt buộc</small>
+                <p>Khung hoặc mã nguồn hiện có, đề bài môn học và mô tả lỗi cần sửa.</p>
+              </div>
+              <div class="svc-spec">
+                <small>Giới hạn &amp; báo cáo</small>
+                <p>Không làm từ đầu. Báo cáo đồ án tính riêng, theo mức sửa bài 70.000–120.000đ.</p>
+              </div>
+            </div>
+            <div class="svc-feature-act">
+              <a class="btn btn--pri magnet" href="dich-vu/ho-tro-do-an.html">Xem trang Hỗ trợ đồ án →</a>
+              <a class="btn btn--ghost btn--sm" href="#bang-gia">Xem mục giá</a>
+            </div>
+          </div>
+
+          <div class="svc-feature-art" aria-hidden="true">
+            <svg class="px-art px-art-bug" viewBox="0 0 280 188" shape-rendering="crispEdges">
+              <rect x="0" y="0" width="280" height="188" fill="#eaf2ff"/>
+              <rect x="10" y="10" width="260" height="168" fill="#ffffff" stroke="#0b1638" stroke-width="2"/>
+              <rect x="10" y="10" width="260" height="26" fill="#0b1638"/>
+              <rect x="20" y="19" width="8" height="8" fill="#38bdf8"/>
+              <rect x="34" y="19" width="8" height="8" fill="#2563eb"/>
+              <rect x="48" y="19" width="8" height="8" fill="#f59e0b"/>
+              <rect x="194" y="19" width="64" height="8" fill="#38bdf8"/>
+              <rect x="20" y="48" width="16" height="8" fill="#c9d7f0"/>
+              <rect x="44" y="48" width="144" height="8" fill="#0b1638"/>
+              <rect x="20" y="64" width="16" height="8" fill="#c9d7f0"/>
+              <rect class="bug-r" x="44" y="64" width="160" height="8" fill="#dc2626"/>
+              <rect class="bug-r" x="212" y="64" width="32" height="8" fill="#dc2626"/>
+              <rect class="bug-g" x="44" y="64" width="128" height="8" fill="#16a34a"/>
+              <rect class="bug-g" x="180" y="64" width="64" height="8" fill="#2563eb"/>
+              <rect x="20" y="80" width="16" height="8" fill="#c9d7f0"/>
+              <rect x="44" y="80" width="112" height="8" fill="#3b4a6b"/>
+              <rect x="20" y="96" width="16" height="8" fill="#c9d7f0"/>
+              <rect class="bug-r" x="44" y="96" width="136" height="8" fill="#dc2626"/>
+              <rect class="bug-g" x="44" y="96" width="152" height="8" fill="#16a34a"/>
+              <rect class="bug-scan" x="18" y="46" width="244" height="14" fill="#38bdf8" fill-opacity="0.26"/>
+              <rect x="20" y="124" width="240" height="42" fill="#0b1638"/>
+              <rect class="bug-r" x="30" y="138" width="76" height="8" fill="#ef4444"/>
+              <rect class="bug-g" x="30" y="138" width="112" height="8" fill="#22c55e"/>
+              <rect x="204" y="136" width="44" height="14" fill="#f59e0b"/>
+            </svg>
+            <div class="svc-art-caption">
+              <span>DEBUG + TEST RUN</span>
+              <span>2–5 NGÀY</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 02. Tiểu luận & báo cáo (flip layout) -->
+        <li class="svc-feature svc-feature--sky svc-feature--flip" id="tieu-luan-bao-cao" data-rv>
+          <div class="svc-feature-body">
+            <div class="svc-feature-top">
+              <span class="svc-no">02</span>
+              <span class="tag">Sửa 70.000–120.000đ · Viết 400.000–700.000đ</span>
+            </div>
+            <h3 class="svc-feature-title"><a href="dich-vu/tieu-luan-bao-cao.html">Viết tiểu luận &amp; sửa báo cáo</a></h3>
+            <p class="svc-feature-desc">Chỉnh sửa câu chữ, lập luận và bố cục tiểu luận hoặc báo cáo đồ án từ bản thảo bạn gửi. Nhận viết mới tiểu luận môn học (kể cả môn chính trị), chốt dàn ý trước khi viết, trích dẫn nguồn rõ ràng và không đạo văn.</p>
+            <div class="svc-spec-grid">
+              <div class="svc-spec">
+                <small>Khi viết mới</small>
+                <p>Thống nhất dàn ý trước với bạn, trích nguồn rõ và không sao chép nguyên văn.</p>
+              </div>
+              <div class="svc-spec">
+                <small>Giới hạn phạm vi</small>
+                <p>Không viết mới báo cáo đồ án; không làm đồ án hay viết mã trong mục này.</p>
+              </div>
+            </div>
+            <div class="svc-feature-act">
+              <a class="btn btn--pri magnet" href="dich-vu/tieu-luan-bao-cao.html">Xem trang Tiểu luận &amp; báo cáo →</a>
+              <a class="btn btn--ghost btn--sm" href="#bang-gia">Xem mục giá</a>
+            </div>
+          </div>
+
+          <div class="svc-feature-art" aria-hidden="true">
+            <svg class="px-art px-art-doc" viewBox="0 0 280 188" shape-rendering="crispEdges">
+              <rect x="0" y="0" width="280" height="188" fill="#e0f4fe"/>
+              <rect x="16" y="12" width="64" height="164" fill="#eaf2ff" stroke="#0b1638" stroke-width="2"/>
+              <rect x="24" y="24" width="48" height="8" fill="#2563eb"/>
+              <rect x="24" y="42" width="40" height="8" fill="#0b1638"/>
+              <rect x="24" y="58" width="48" height="8" fill="#0b1638"/>
+              <rect x="24" y="74" width="36" height="8" fill="#3b4a6b"/>
+              <rect x="24" y="148" width="48" height="16" fill="#f59e0b" stroke="#0b1638" stroke-width="2"/>
+              <rect x="92" y="12" width="172" height="164" fill="#ffffff" stroke="#0b1638" stroke-width="2"/>
+              <rect x="108" y="28" width="84" height="12" fill="#2563eb"/>
+              <rect x="108" y="54" width="138" height="8" fill="#0b1638"/>
+              <rect x="108" y="72" width="124" height="8" fill="#c9d7f0"/>
+              <rect class="doc-strike" x="108" y="75" width="124" height="3" fill="#dc2626"/>
+              <rect x="108" y="92" width="138" height="8" fill="#0b1638"/>
+              <rect x="108" y="110" width="96" height="8" fill="#3b4a6b"/>
+              <g class="doc-cite">
+                <rect x="214" y="106" width="32" height="16" fill="#f59e0b" stroke="#0b1638" stroke-width="2"/>
+                <rect x="222" y="112" width="4" height="4" fill="#0b1638"/>
+                <rect x="228" y="112" width="4" height="4" fill="#0b1638"/>
+                <rect x="234" y="112" width="4" height="4" fill="#0b1638"/>
+              </g>
+              <rect x="108" y="138" width="138" height="22" fill="#eaf2ff" stroke="#0b1638" stroke-width="2"/>
+              <rect x="116" y="146" width="88" height="6" fill="#2563eb"/>
+            </svg>
+            <div class="svc-art-caption">
+              <span>DÀN Ý + TRÍCH NGUỒN</span>
+              <span>KHÔNG ĐẠO VĂN</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 03. Làm web, phần mềm Windows & công cụ -->
+        <li class="svc-feature svc-feature--blue" id="web-phan-mem-tool" data-rv>
+          <div class="svc-feature-body">
+            <div class="svc-feature-top">
+              <span class="svc-no">03</span>
+              <span class="tag tag--spark">Giá &amp; lịch thương lượng theo tính năng</span>
+            </div>
+            <h3 class="svc-feature-title"><a href="dich-vu/web-phan-mem-tool.html">Làm web, phần mềm &amp; công cụ</a></h3>
+            <p class="svc-feature-desc">Lập trình website tĩnh hoặc động, phần mềm Windows và công cụ tự động hóa theo mô tả tính năng và dữ liệu mẫu của bạn. Kiểm thử trong môi trường phát triển, giữ kín thông tin, giao đủ mã nguồn và bảo hành sau giao.</p>
+            <div class="svc-spec-grid">
+              <div class="svc-spec">
+                <small>Bàn giao &amp; triển khai</small>
+                <p>Giao đủ mã nguồn để bạn tự đưa lên máy chủ; chưa gồm cài lên máy chủ.</p>
+              </div>
+              <div class="svc-spec">
+                <small>Điều kiện bảo hành</small>
+                <p>Chỉ khi mã bàn giao chưa sửa ngoài phạm vi; không gồm tính năng mới hay lỗi máy chủ tự triển khai.</p>
+              </div>
+            </div>
+            <div class="svc-feature-act">
+              <a class="btn btn--white magnet" href="dich-vu/web-phan-mem-tool.html">Xem trang Web &amp; công cụ →</a>
+              <a class="btn btn--ink btn--sm" href="#bang-gia">Xem mục giá</a>
+            </div>
+          </div>
+
+          <div class="svc-feature-art" aria-hidden="true">
+            <svg class="px-art px-art-app px-art-tool" viewBox="0 0 280 188" shape-rendering="crispEdges">
+              <rect x="0" y="0" width="280" height="188" fill="#eaf2ff"/>
+              <rect x="14" y="12" width="252" height="164" fill="#ffffff" stroke="#0b1638" stroke-width="2"/>
+              <rect x="14" y="12" width="252" height="24" fill="#0b1638"/>
+              <rect x="24" y="20" width="56" height="8" fill="#38bdf8"/>
+              <rect x="234" y="20" width="22" height="8" fill="#f59e0b"/>
+              <rect class="app-b1" x="24" y="48" width="60" height="114" fill="#e0f4fe" stroke="#0b1638" stroke-width="2"/>
+              <rect class="app-b1" x="34" y="60" width="40" height="8" fill="#2563eb"/>
+              <rect class="app-b1" x="34" y="76" width="40" height="8" fill="#0b1638"/>
+              <rect class="app-b1" x="34" y="92" width="40" height="8" fill="#0b1638"/>
+              <rect class="app-b2" x="96" y="48" width="158" height="50" fill="#2563eb" stroke="#0b1638" stroke-width="2"/>
+              <rect class="app-b2" x="108" y="62" width="84" height="8" fill="#ffffff"/>
+              <rect class="app-b2" x="108" y="78" width="56" height="6" fill="#38bdf8"/>
+              <rect class="app-b3" x="96" y="110" width="74" height="52" fill="#fff4dc" stroke="#0b1638" stroke-width="2"/>
+              <rect class="app-b3" x="180" y="110" width="74" height="52" fill="#0b1638" stroke="#0b1638" stroke-width="2"/>
+              <rect class="tool-step-1" x="108" y="124" width="24" height="12" fill="#f59e0b"/>
+              <rect class="tool-step-2" x="136" y="124" width="24" height="12" fill="#0b1638"/>
+              <rect class="tool-step-3" x="192" y="124" width="50" height="8" fill="#22c55e"/>
+              <rect x="192" y="138" width="34" height="8" fill="#38bdf8"/>
+            </svg>
+            <div class="svc-art-caption">
+              <span>MÃ NGUỒN ĐẦY ĐỦ</span>
+              <span>KIỂM THỬ DEV</span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 04. Thiết kế giao diện UI/UX (flip layout) -->
+        <li class="svc-feature svc-feature--ink svc-feature--flip" id="thiet-ke-giao-dien" data-rv>
+          <div class="svc-feature-body">
+            <div class="svc-feature-top">
+              <span class="svc-no">04</span>
+              <span class="tag tag--spark">Thương lượng · Chốt theo số màn hình</span>
+            </div>
+            <h3 class="svc-feature-title"><a href="dich-vu/thiet-ke-giao-dien.html">Thiết kế giao diện UI/UX</a></h3>
+            <p class="svc-feature-desc">Thiết kế thủ công từng màn hình về bố cục, luồng điều hướng và các trạng thái hiển thị theo yêu cầu. Không dùng AI tạo sinh cho hình ảnh hay bố cục.</p>
+            <div class="svc-spec-grid">
+              <div class="svc-spec">
+                <small>Sản phẩm bàn giao</small>
+                <p>Bản thiết kế hoàn chỉnh từng màn hình để bạn kiểm tra hoặc mang đi lập trình.</p>
+              </div>
+              <div class="svc-spec">
+                <small>Tách bạch lập trình</small>
+                <p>Chưa gồm lập trình giao diện; nếu cần xây dựng mã nguồn, bạn đặt riêng mục 03.</p>
+              </div>
+            </div>
+            <div class="svc-feature-act">
+              <a class="btn btn--white magnet" href="dich-vu/thiet-ke-giao-dien.html">Xem trang Thiết kế UI/UX →</a>
+              <a class="btn btn--pri btn--sm" href="#bang-gia">Xem mục giá</a>
+            </div>
+          </div>
+
+          <div class="svc-feature-art" aria-hidden="true">
+            <svg class="px-art px-art-ui" viewBox="0 0 280 188" shape-rendering="crispEdges">
+              <rect x="0" y="0" width="280" height="188" fill="#f7faff"/>
+              <g fill="#c9d7f0">
+                <rect x="20" y="20" width="4" height="4"/><rect x="60" y="20" width="4" height="4"/><rect x="100" y="20" width="4" height="4"/><rect x="140" y="20" width="4" height="4"/><rect x="180" y="20" width="4" height="4"/><rect x="220" y="20" width="4" height="4"/><rect x="260" y="20" width="4" height="4"/>
+                <rect x="20" y="60" width="4" height="4"/><rect x="60" y="60" width="4" height="4"/><rect x="100" y="60" width="4" height="4"/><rect x="140" y="60" width="4" height="4"/><rect x="180" y="60" width="4" height="4"/><rect x="220" y="60" width="4" height="4"/><rect x="260" y="60" width="4" height="4"/>
+                <rect x="20" y="100" width="4" height="4"/><rect x="60" y="100" width="4" height="4"/><rect x="100" y="100" width="4" height="4"/><rect x="140" y="100" width="4" height="4"/><rect x="180" y="100" width="4" height="4"/><rect x="220" y="100" width="4" height="4"/><rect x="260" y="100" width="4" height="4"/>
+                <rect x="20" y="140" width="4" height="4"/><rect x="60" y="140" width="4" height="4"/><rect x="100" y="140" width="4" height="4"/><rect x="140" y="140" width="4" height="4"/><rect x="180" y="140" width="4" height="4"/><rect x="220" y="140" width="4" height="4"/><rect x="260" y="140" width="4" height="4"/>
+              </g>
+              <rect class="ui-guide" x="28" y="10" width="2" height="168" fill="#f59e0b"/>
+              <rect class="ui-guide" x="10" y="28" width="260" height="2" fill="#f59e0b"/>
+              <rect x="28" y="28" width="224" height="28" fill="#0b1638"/>
+              <rect x="38" y="38" width="56" height="8" fill="#38bdf8"/>
+              <rect x="210" y="38" width="32" height="8" fill="#f59e0b"/>
+              <rect class="ui-box1" x="28" y="66" width="106" height="94" fill="#2563eb" stroke="#0b1638" stroke-width="2"/>
+              <rect class="ui-box2" x="146" y="66" width="106" height="44" fill="#38bdf8" stroke="#0b1638" stroke-width="2"/>
+              <rect class="ui-box2" x="146" y="118" width="106" height="42" fill="#fff4dc" stroke="#0b1638" stroke-width="2"/>
+            </svg>
+            <div class="svc-art-caption">
+              <span>100% THỦ CÔNG</span>
+              <span>THEO SỐ MÀN HÌNH</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. NHẬN / KHÔNG NHẬN (#pham-vi) -->
+  <section class="sec sec--sky scope-sec" id="pham-vi" aria-labelledby="phamvi-h">
+    <div class="wrap">
+      <div class="sec-head-split">
+        <div class="col-l">
+          <span class="kicker">Ranh giới công việc</span>
+          <h2 class="h-l" id="phamvi-h" data-split>Phần nhận làm.<br>Phần từ chối thẳng.</h2>
+        </div>
+        <div class="col-r">
+          <p class="lead">Onni_S chỉ nhận những đầu việc khớp đúng phạm vi bên dưới để giữ chất lượng và đúng hẹn bàn giao.</p>
+        </div>
+      </div>
+
+      <div class="scope-grid">
+        <section class="scope-col scope-col--yes" aria-labelledby="nhan-h" data-rv="pixel" style="--mask-bg: var(--sky-50);">
+          <div class="yesno">
+            <div class="yesno-head">
+              <h3 id="nhan-h">Onni_S nhận</h3>
+              <span><span class="px-num">05</span> MỤC</span>
+            </div>
+            <ul class="yesno-list">
+              <li class="yesno-item" data-kind="yes">
+                <span class="yesno-mark" aria-hidden="true">+</span>
+                <div>
+                  <strong>Sửa lỗi &amp; tối ưu đồ án đã có khung hoặc mã</strong>
+                  <span>Xử lý backend, frontend, hỗ trợ cấu trúc và chạy thử trước khi giao.</span>
+                </div>
+              </li>
+              <li class="yesno-item" data-kind="yes">
+                <span class="yesno-mark" aria-hidden="true">+</span>
+                <div>
+                  <strong>Chỉnh sửa tiểu luận và báo cáo đồ án từ bản thảo</strong>
+                  <span>Chỉnh câu chữ, lập luận, định dạng và bố cục từ bản thảo bạn gửi.</span>
+                </div>
+              </li>
+              <li class="yesno-item" data-kind="yes">
+                <span class="yesno-mark" aria-hidden="true">+</span>
+                <div>
+                  <strong>Viết mới tiểu luận (kể cả môn chính trị)</strong>
+                  <span>Chốt dàn ý trước khi viết, trích nguồn rõ ràng và không đạo văn.</span>
+                </div>
+              </li>
+              <li class="yesno-item" data-kind="yes">
+                <span class="yesno-mark" aria-hidden="true">+</span>
+                <div>
+                  <strong>Lập trình website tĩnh/động, phần mềm Windows &amp; công cụ</strong>
+                  <span>Kiểm thử trong môi trường phát triển, giao đủ mã nguồn và bảo hành.</span>
+                </div>
+              </li>
+              <li class="yesno-item" data-kind="yes">
+                <span class="yesno-mark" aria-hidden="true">+</span>
+                <div>
+                  <strong>Thiết kế giao diện UI/UX thủ công từng màn hình</strong>
+                  <span>Bố cục, điều hướng và trạng thái hoàn chỉnh; không dùng AI tạo sinh.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="scope-col scope-col--no" aria-labelledby="khong-nhan-h" data-rv="pixel" style="--mask-bg: var(--sky-50);">
+          <div class="yesno">
+            <div class="yesno-head yesno-head--no">
+              <h3 id="khong-nhan-h">Không nhận</h3>
+              <span><span class="px-num">04</span> MỤC</span>
+            </div>
+            <ul class="yesno-list">
+              <li class="yesno-item" data-kind="no">
+                <span class="yesno-mark" aria-hidden="true">×</span>
+                <div>
+                  <strong>Làm đồ án môn học từ đầu</strong>
+                  <span>Chưa có khung hoặc mã nguồn sẵn; không sửa đề bài hay đổi yêu cầu môn học.</span>
+                </div>
+              </li>
+              <li class="yesno-item" data-kind="no">
+                <span class="yesno-mark" aria-hidden="true">×</span>
+                <div>
+                  <strong>Viết mới báo cáo đồ án</strong>
+                  <span>Chỉ nhận sửa câu chữ và bố cục từ bản thảo báo cáo do bạn gửi.</span>
+                </div>
+              </li>
+              <li class="yesno-item" data-kind="no">
+                <span class="yesno-mark" aria-hidden="true">×</span>
+                <div>
+                  <strong>Đưa website hoặc phần mềm lên máy chủ</strong>
+                  <span>Bạn nhận đủ mã nguồn đã kiểm thử để tự triển khai lên máy chủ.</span>
+                </div>
+              </li>
+              <li class="yesno-item" data-kind="no">
+                <span class="yesno-mark" aria-hidden="true">×</span>
+                <div>
+                  <strong>Sao chép nguyên văn hoặc dùng AI tạo sinh UI/UX</strong>
+                  <span>Không viết bài không có nguồn tham khảo và không dùng AI dựng giao diện.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <p class="scope-note"><strong>Lưu ý báo cáo đồ án:</strong> Nếu đồ án cần sửa thêm báo cáo, phần sửa báo cáo được <strong>tính riêng, theo mức sửa bài 70.000–120.000đ</strong>.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BẢNG GIÁ ĐẦY ĐỦ KIỂU BIÊN LAI DÀI (#bang-gia) -->
+  <section class="sec sec--paper2 pricing-sec" id="bang-gia" aria-labelledby="gia-title">
+    <div class="wrap">
+      <div class="sec-head-split">
+        <div class="col-l">
+          <span class="kicker">Bảng giá đầy đủ · Chi tiết từng hạng mục</span>
+          <h2 class="h-l" id="gia-title" data-split>Biên lai mức phí<br>tham khảo đầy đủ.</h2>
+        </div>
+        <div class="col-r">
+          <p class="lead">Phí sửa đồ án, tiểu luận và báo cáo phụ thuộc khối lượng thực tế. Phần lập trình và UI/UX chốt theo tính năng hoặc số màn hình trước khi làm.</p>
+        </div>
+      </div>
+
+      <div class="receipt receipt-long" id="receipt" data-rv>
+        <div class="receipt-head">
+          <div>
+            <span class="px-num" style="font-size: 26px;">ONNI_S // 01–04</span>
+            <span class="mono" style="display: block; color: var(--ink-2); margin-top: 2px;">Bảng giá đầy đủ theo từng dịch vụ</span>
+          </div>
+          <span class="tag tag--spark">ĐƠN VỊ: VNĐ · BÁO PHÍ TRƯỚC</span>
+        </div>
+
+        <div class="receipt-group">
+          <div class="receipt-group-title">
+            <span>01 · Hỗ trợ đồ án môn học</span>
+            <span>Thời gian: 2–5 ngày</span>
+          </div>
+          <div class="price-row">
+            <div class="price-name">
+              Sửa lỗi, tối ưu backend/frontend, sắp cấu trúc &amp; chạy thử
+              <span class="price-sub">Áp dụng cho đồ án web hoặc phần mềm đã có khung hoặc mã nguồn sẵn</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val"><span data-count="150000">150.000</span>–<span data-count="300000">300.000</span>đ</span>
+          </div>
+          <div class="price-row">
+            <div class="price-name">
+              Sửa báo cáo đồ án đi kèm
+              <span class="price-sub">Tính riêng, theo mức sửa bài · Từ bản thảo bạn gửi</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val"><span data-count="70000">70.000</span>–<span data-count="120000">120.000</span>đ</span>
+          </div>
+          <div class="price-row price-row--muted">
+            <div class="price-name">
+              Làm đồ án mới từ đầu / đổi đề bài môn học
+              <span class="price-sub">Ngoài phạm vi hỗ trợ</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val">Không nhận</span>
+          </div>
+        </div>
+
+        <div class="receipt-group">
+          <div class="receipt-group-title">
+            <span>02 · Viết tiểu luận &amp; sửa báo cáo</span>
+            <span>Chốt dàn ý · Trích nguồn</span>
+          </div>
+          <div class="price-row">
+            <div class="price-name">
+              Sửa tiểu luận hoặc báo cáo đồ án từ bản thảo
+              <span class="price-sub">Chỉnh câu chữ, lập luận, định dạng và bố cục · Tùy khối lượng sửa</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val"><span data-count="70000">70.000</span>–<span data-count="120000">120.000</span>đ</span>
+          </div>
+          <div class="price-row">
+            <div class="price-name">
+              Viết mới tiểu luận (kể cả môn chính trị)
+              <span class="price-sub">Chốt dàn ý với bạn trước khi viết · Trích nguồn rõ · Không đạo văn</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val"><span data-count="400000">400.000</span>–<span data-count="700000">700.000</span>đ</span>
+          </div>
+          <div class="price-row price-row--muted">
+            <div class="price-name">
+              Viết mới báo cáo đồ án / làm bài không nguồn
+              <span class="price-sub">Chỉ nhận chỉnh sửa báo cáo từ bản thảo có sẵn</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val">Không nhận</span>
+          </div>
+        </div>
+
+        <div class="receipt-group">
+          <div class="receipt-group-title">
+            <span>03 · Làm web, phần mềm Windows &amp; công cụ tự động hóa</span>
+            <span>Giao đủ mã nguồn</span>
+          </div>
+          <div class="price-row">
+            <div class="price-name">
+              Website tĩnh hoặc website động theo yêu cầu
+              <span class="price-sub">Kiểm thử trong môi trường phát triển · Giữ kín thông tin · Khách tự đưa lên máy chủ</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val">Thương lượng</span>
+          </div>
+          <div class="price-row">
+            <div class="price-name">
+              Phần mềm Windows &amp; công cụ tự động hóa
+              <span class="price-sub">Chốt phí và lịch theo danh sách tính năng và dữ liệu mẫu đầu vào</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val">Thương lượng</span>
+          </div>
+          <div class="price-row">
+            <div class="price-name">
+              Bảo hành sau khi bàn giao lập trình
+              <span class="price-sub">Sửa lỗi trong phạm vi đã thống nhất (chưa nêu kỳ hạn cố định)</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val">Theo phạm vi</span>
+          </div>
+        </div>
+
+        <div class="receipt-group">
+          <div class="receipt-group-title">
+            <span>04 · Thiết kế giao diện UI/UX</span>
+            <span>100% thủ công</span>
+          </div>
+          <div class="price-row">
+            <div class="price-name">
+              Thiết kế giao diện UI/UX theo số màn hình
+              <span class="price-sub">Làm thủ công bố cục, điều hướng và trạng thái · Không dùng AI tạo sinh</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val">Thương lượng</span>
+          </div>
+          <div class="price-row">
+            <div class="price-name">
+              Lập trình thành website hoặc ứng dụng từ bản thiết kế
+              <span class="price-sub">Chưa gồm trong phí thiết kế UI/UX</span>
+            </div>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-val">Đặt riêng</span>
+          </div>
+        </div>
+
+        <div class="receipt-foot">
+          <span>LÀM VIỆC TRỰC TUYẾN · KHÔNG THU PHÍ TRƯỚC KHI CHỐT</span>
+          <a class="btn btn--pri btn--sm magnet" href="lien-he.html">Gửi yêu cầu để báo phí →</a>
+        </div>
+      </div>
+
+      <div class="price-rules">
+        <div class="price-rule-card price-rule-card--spark">
+          <strong>Quy tắc báo cáo đồ án</strong>
+          <p>Sửa đồ án không bao gồm viết hay sửa báo cáo. Phần sửa báo cáo đồ án được tính riêng, theo mức sửa bài <strong>70.000–120.000đ</strong> từ bản thảo bạn gửi.</p>
+        </div>
+        <div class="price-rule-card">
+          <strong>Điều kiện bảo hành lập trình (03)</strong>
+          <p>Bảo hành chỉ áp dụng khi mã bàn giao chưa bị chỉnh sửa ngoài phạm vi; không áp dụng cho tính năng thêm mới hay lỗi từ máy chủ khách tự triển khai; kiểm thử trong môi trường phát triển, chưa gồm cài lên máy chủ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ĐẦU VÀO CẦN GỬI (#can-gui) -->
+  <section class="sec inputs-sec" id="can-gui" aria-labelledby="gui-h">
+    <div class="wrap">
+      <div class="inputs-layout">
+        <div class="inputs-intro" data-rv>
+          <span class="kicker">Chuẩn bị trước khi gửi</span>
+          <h2 class="h-l" id="gui-h" data-split>Đầu vào cần gửi<br>để chốt phí nhanh.</h2>
+          <p class="lead">Gửi đủ bốn nhóm thông tin bên cạnh để Onni_S xem tài liệu, xác nhận phạm vi và báo phí, lịch giao ngay trong lượt trao đổi đầu.</p>
+          <div class="inputs-channel-box">
+            Kênh nhận tài liệu trực tiếp (làm việc trực tuyến, không qua form):<br>
+            <strong>tuan0947881956@gmail.com</strong> · <strong>0947 881 956</strong>
+          </div>
+          <div>
+            <a class="btn btn--pri magnet" href="lien-he.html">Mở trang liên hệ →</a>
+          </div>
+        </div>
+
+        <ol class="inputs-list">
+          <li class="input-card" data-rv="pixel" style="--mask-bg: var(--paper);">
+            <div class="input-card-top">
+              <span class="input-num">01</span>
+              <span class="input-mark" aria-hidden="true"></span>
+            </div>
+            <h3>Tên môn học hoặc loại sản phẩm</h3>
+            <p>Ghi rõ bạn cần sửa đồ án, viết/sửa tiểu luận, lập trình web/Windows/tool hay thiết kế giao diện.</p>
+          </li>
+          <li class="input-card" data-rv="pixel" style="--mask-bg: var(--paper);">
+            <div class="input-card-top">
+              <span class="input-num">02</span>
+              <span class="input-mark" aria-hidden="true"></span>
+            </div>
+            <h3>Đề bài, bản thảo hoặc khung/mã nguồn</h3>
+            <p>Đính kèm toàn bộ khung hoặc mã nguồn hiện có (với đồ án) hoặc bản thảo (khi cần sửa bài).</p>
+          </li>
+          <li class="input-card" data-rv="pixel" style="--mask-bg: var(--paper);">
+            <div class="input-card-top">
+              <span class="input-num">03</span>
+              <span class="input-mark" aria-hidden="true"></span>
+            </div>
+            <h3>Phần cần sửa, dàn ý hoặc tính năng</h3>
+            <p>Liệt kê lỗi gặp phải, yêu cầu giảng viên, dàn ý dự kiến hoặc các chức năng và dữ liệu mẫu.</p>
+          </li>
+          <li class="input-card" data-rv="pixel" style="--mask-bg: var(--paper);">
+            <div class="input-card-top">
+              <span class="input-num">04</span>
+              <span class="input-mark" aria-hidden="true"></span>
+            </div>
+            <h3>Thời hạn mong muốn nhận kết quả</h3>
+            <p>Nêu rõ ngày cần nhận để Onni_S kiểm tra khối lượng và chốt lịch giao khả thi trước khi làm.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. HỎI ĐÁP 8 CÂU (#faq) — KHỚP TỪNG CHỮ VỚI JSON-LD FAQPage -->
+  <section class="sec sec--sky" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="faq-layout">
+        <div class="faq-side">
+          <span class="kicker">8 câu hỏi thường gặp</span>
+          <h2 class="h-l" id="faq-h" data-split>Giải đáp trước khi<br>gửi tài liệu.</h2>
+          <p class="lead">Cần hỏi thêm về yêu cầu riêng của môn học hoặc tính năng? Liên hệ trực tiếp Onni_S qua email hoặc điện thoại.</p>
+          <a class="btn btn--ghost" href="lien-he.html">Tới trang liên hệ →</a>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Có nhận làm đồ án từ đầu không?</summary>
+            <p>Không. Onni_S chỉ nhận sửa lỗi, tối ưu backend và frontend trên khung hoặc mã nguồn sẵn có, kèm hỗ trợ cấu trúc và chạy thử.</p>
+          </details>
+          <details>
+            <summary>Sửa đồ án mất bao lâu?</summary>
+            <p>Từ 2 đến 5 ngày, tùy khối lượng cần sửa. Bạn gửi khung hoặc mã nguồn để Onni_S xem và chốt lịch.</p>
+          </details>
+          <details>
+            <summary>Có nhận viết mới báo cáo đồ án không?</summary>
+            <p>Không. Với báo cáo đồ án, Onni_S chỉ chỉnh sửa câu chữ và bố cục từ bản thảo bạn gửi; phần sửa báo cáo tính riêng, theo mức sửa bài 70.000–120.000đ.</p>
+          </details>
+          <details>
+            <summary>Tiểu luận có bị đạo văn không?</summary>
+            <p>Không. Onni_S chốt dàn ý với bạn trước khi viết, trích dẫn nguồn rõ ràng và không đạo văn.</p>
+          </details>
+          <details>
+            <summary>Onni_S có đưa website lên máy chủ giúp không?</summary>
+            <p>Không. Bạn nhận đủ mã nguồn khi đặt lập trình để tự triển khai lên máy chủ.</p>
+          </details>
+          <details>
+            <summary>Website và phần mềm có được bảo hành không?</summary>
+            <p>Có. Onni_S kiểm thử trong môi trường phát triển, giao đủ mã nguồn và bảo hành sau giao cho lỗi thuộc phạm vi đã thống nhất, chỉ khi mã bàn giao chưa bị chỉnh sửa ngoài phạm vi; không áp dụng cho tính năng thêm mới hay lỗi từ máy chủ khách tự triển khai, và chưa gồm cài lên máy chủ.</p>
+          </details>
+          <details>
+            <summary>Thiết kế giao diện có dùng AI tạo sinh không?</summary>
+            <p>Không. Onni_S thiết kế thủ công từng màn hình về bố cục, điều hướng và trạng thái, không dùng AI tạo sinh cho hình ảnh hay bố cục. Nếu cần lập trình, bạn đặt riêng.</p>
+          </details>
+          <details>
+            <summary>Khi nào tôi biết chi phí và lịch giao cụ thể?</summary>
+            <p>Bạn gửi đề bài, bản thảo, mã nguồn hoặc mô tả tính năng kèm hạn mong muốn; Onni_S xem tài liệu rồi chốt phí và lịch giao với bạn trước khi làm.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA LỚN NỀN XANH -->
+  <section class="sec sec--blue cta-big" id="lien-he" aria-labelledby="cta-h">
+    <div class="wrap">
+      <div class="cta-big-inner">
+        <div>
+          <span class="kicker">Sẵn sàng nhận tài liệu · Làm việc trực tuyến</span>
+          <h2 class="h-l" id="cta-h" data-split>Đã có đề bài, bản thảo<br>hoặc mã nguồn cần xử lý?</h2>
+        </div>
+
+        <div>
+          <a class="cta-email" href="mailto:tuan0947881956@gmail.com" data-scatter>tuan0947881956@gmail.com</a>
+        </div>
+
+        <div class="cta-channels">
+          <div class="cta-box">
+            <div>
+              <small>Email nhận tài liệu</small>
+              <a href="mailto:tuan0947881956@gmail.com">tuan0947881956@gmail.com</a>
+            </div>
+            <button type="button" class="copy-btn" data-copy="tuan0947881956@gmail.com">Sao chép</button>
+          </div>
+
+          <div class="cta-box">
+            <div>
+              <small>Điện thoại / Zalo trao đổi</small>
+              <a href="tel:0947881956">0947 881 956</a>
+            </div>
+            <button type="button" class="copy-btn" data-copy="0947881956">Sao chép</button>
+          </div>
+        </div>
+
+        <p class="copy-status" role="status" aria-live="polite"></p>
+
+        <div class="cta-actions">
+          <a class="btn btn--white btn--lg magnet" href="lien-he.html">Mở trang hướng dẫn gửi yêu cầu ↗</a>
+          <span class="mono">Báo phí &amp; lịch trước khi làm · Không thu qua form</span>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer id="ftr"><div class="wrap">
-<div class="fgrid">
-<div class="fb">
-<a class="mark" href="index.html" aria-label="Onni_S, trang chủ"><svg class="pxl" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="4" height="4" fill="#38bdf8"/><rect x="12" y="0" width="4" height="4" fill="#38bdf8"/><rect x="16" y="0" width="4" height="4" fill="#2563eb"/><rect x="20" y="0" width="4" height="4" fill="#2563eb"/><rect class="spark" x="28" y="0" width="4" height="4" fill="#f59e0b"/><rect x="4" y="4" width="4" height="4" fill="#38bdf8"/><rect x="8" y="4" width="4" height="4" fill="#38bdf8"/><rect x="12" y="4" width="4" height="4" fill="#2563eb"/><rect x="16" y="4" width="4" height="4" fill="#2563eb"/><rect x="20" y="4" width="4" height="4" fill="#2563eb"/><rect x="24" y="4" width="4" height="4" fill="#2563eb"/><rect x="0" y="8" width="4" height="4" fill="#38bdf8"/><rect x="4" y="8" width="4" height="4" fill="#38bdf8"/><rect x="8" y="8" width="4" height="4" fill="#2563eb"/><rect x="20" y="8" width="4" height="4" fill="#2563eb"/><rect x="24" y="8" width="4" height="4" fill="#2563eb"/><rect x="28" y="8" width="4" height="4" fill="#2563eb"/><rect x="0" y="12" width="4" height="4" fill="#38bdf8"/><rect x="4" y="12" width="4" height="4" fill="#2563eb"/><rect x="24" y="12" width="4" height="4" fill="#2563eb"/><rect x="28" y="12" width="4" height="4" fill="#2563eb"/><rect x="0" y="16" width="4" height="4" fill="#2563eb"/><rect x="4" y="16" width="4" height="4" fill="#2563eb"/><rect x="24" y="16" width="4" height="4" fill="#1d4ed8"/><rect x="28" y="16" width="4" height="4" fill="#1d4ed8"/><rect x="0" y="20" width="4" height="4" fill="#2563eb"/><rect x="4" y="20" width="4" height="4" fill="#2563eb"/><rect x="8" y="20" width="4" height="4" fill="#2563eb"/><rect x="20" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="24" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="28" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="4" y="24" width="4" height="4" fill="#2563eb"/><rect x="8" y="24" width="4" height="4" fill="#2563eb"/><rect x="12" y="24" width="4" height="4" fill="#2563eb"/><rect x="16" y="24" width="4" height="4" fill="#2563eb"/><rect x="20" y="24" width="4" height="4" fill="#1d4ed8"/><rect x="24" y="24" width="4" height="4" fill="#1d4ed8"/><rect x="8" y="28" width="4" height="4" fill="#2563eb"/><rect x="12" y="28" width="4" height="4" fill="#2563eb"/><rect x="16" y="28" width="4" height="4" fill="#2563eb"/><rect x="20" y="28" width="4" height="4" fill="#1d4ed8"/></svg><span class="wm">Onni<b>_</b><i>S</i></span></a>
-<p>Hỗ trợ đồ án môn học, tiểu luận, lập trình web, phần mềm, công cụ tự động hóa và thiết kế giao diện.</p>
-<a class="btn pri" href="lien-he.html">Gửi yêu cầu <span aria-hidden="true">↘</span></a>
-</div>
-<nav aria-label="Dịch vụ"><h3>Dịch vụ</h3><a href="dich-vu/ho-tro-do-an.html">Đồ án môn học</a><a href="dich-vu/tieu-luan-bao-cao.html">Tiểu luận và báo cáo</a><a href="dich-vu/web-phan-mem-tool.html">Web, phần mềm, công cụ</a><a href="dich-vu/thiet-ke-giao-dien.html">Thiết kế giao diện</a></nav>
-<nav aria-label="Thông tin"><h3>Thông tin</h3><a href="index.html">Trang chủ</a><a href="dich-vu.html">Tất cả dịch vụ</a><a href="dich-vu.html#bang-gia">Bảng giá tham khảo</a><a href="dich-vu.html#faq">Câu hỏi thường gặp</a><a href="lien-he.html">Liên hệ</a></nav>
-<div class="fc"><h3>Liên hệ</h3><a href="tel:0947881956">0947 881 956</a><a href="mailto:tuan0947881956@gmail.com">tuan0947881956@gmail.com</a><span>Làm việc trực tuyến</span></div>
-</div>
-<div class="fbot"><span>© 2026 Onni_S · Báo giá trước khi thực hiện</span><a href="#dau">Về đầu trang ↑</a></div>
-</div></footer>
+<!-- FOOTER -->
+<footer class="ftr" id="ftr">
+  <div class="wrap">
+    <div class="ftr-wm" aria-hidden="true">Onni<b>_</b>S</div>
+    <div class="fgrid">
+      <div class="fb">
+        <a class="mark" href="index.html" aria-label="Onni_S, trang chủ">
+          <svg class="pxl" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="0" width="4" height="4" fill="#38bdf8"/><rect x="12" y="0" width="4" height="4" fill="#38bdf8"/><rect x="16" y="0" width="4" height="4" fill="#2563eb"/><rect x="20" y="0" width="4" height="4" fill="#2563eb"/><rect class="spark" x="28" y="0" width="4" height="4" fill="#f59e0b"/>
+            <rect x="4" y="4" width="4" height="4" fill="#38bdf8"/><rect x="8" y="4" width="4" height="4" fill="#38bdf8"/><rect x="12" y="4" width="4" height="4" fill="#2563eb"/><rect x="16" y="4" width="4" height="4" fill="#2563eb"/><rect x="20" y="4" width="4" height="4" fill="#2563eb"/><rect x="24" y="4" width="4" height="4" fill="#2563eb"/>
+            <rect x="0" y="8" width="4" height="4" fill="#38bdf8"/><rect x="4" y="8" width="4" height="4" fill="#38bdf8"/><rect x="8" y="8" width="4" height="4" fill="#2563eb"/><rect x="20" y="8" width="4" height="4" fill="#2563eb"/><rect x="24" y="8" width="4" height="4" fill="#2563eb"/><rect x="28" y="8" width="4" height="4" fill="#2563eb"/>
+            <rect x="0" y="12" width="4" height="4" fill="#38bdf8"/><rect x="4" y="12" width="4" height="4" fill="#2563eb"/><rect x="24" y="12" width="4" height="4" fill="#2563eb"/><rect x="28" y="12" width="4" height="4" fill="#2563eb"/>
+            <rect x="0" y="16" width="4" height="4" fill="#2563eb"/><rect x="4" y="16" width="4" height="4" fill="#2563eb"/><rect x="24" y="16" width="4" height="4" fill="#1d4ed8"/><rect x="28" y="16" width="4" height="4" fill="#1d4ed8"/>
+            <rect x="0" y="20" width="4" height="4" fill="#2563eb"/><rect x="4" y="20" width="4" height="4" fill="#2563eb"/><rect x="8" y="20" width="4" height="4" fill="#2563eb"/><rect x="20" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="24" y="20" width="4" height="4" fill="#1d4ed8"/><rect x="28" y="20" width="4" height="4" fill="#1d4ed8"/>
+            <rect x="4" y="24" width="4" height="4" fill="#2563eb"/><rect x="8" y="24" width="4" height="4" fill="#2563eb"/><rect x="12" y="24" width="4" height="4" fill="#2563eb"/><rect x="16" y="24" width="4" height="4" fill="#2563eb"/><rect x="20" y="24" width="4" height="4" fill="#1d4ed8"/><rect x="24" y="24" width="4" height="4" fill="#1d4ed8"/>
+            <rect x="8" y="28" width="4" height="4" fill="#2563eb"/><rect x="12" y="28" width="4" height="4" fill="#2563eb"/><rect x="16" y="28" width="4" height="4" fill="#2563eb"/><rect x="20" y="28" width="4" height="4" fill="#1d4ed8"/>
+          </svg>
+          <span class="wm">Onni<b>_</b><i>S</i></span>
+        </a>
+        <p>Hỗ trợ đồ án môn học, tiểu luận, lập trình web, phần mềm Windows, công cụ tự động hóa và thiết kế giao diện UI/UX.</p>
+        <a class="btn btn--pri btn--sm" href="lien-he.html">Gửi yêu cầu <span aria-hidden="true">↘</span></a>
+      </div>
 
-<button class="totop" id="totop" type="button" aria-label="Lên đầu trang"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      <nav aria-label="Dịch vụ">
+        <h3>Dịch vụ</h3>
+        <a href="dich-vu/ho-tro-do-an.html">Đồ án môn học</a>
+        <a href="dich-vu/tieu-luan-bao-cao.html">Tiểu luận &amp; báo cáo</a>
+        <a href="dich-vu/web-phan-mem-tool.html">Web, phần mềm, công cụ</a>
+        <a href="dich-vu/thiet-ke-giao-dien.html">Thiết kế giao diện UI/UX</a>
+      </nav>
+
+      <nav aria-label="Thông tin">
+        <h3>Thông tin</h3>
+        <a href="index.html">Trang chủ</a>
+        <a href="dich-vu.html">Tất cả dịch vụ</a>
+        <a href="dich-vu.html#bang-gia">Bảng giá tham khảo</a>
+        <a href="dich-vu.html#faq">Câu hỏi thường gặp</a>
+        <a href="lien-he.html">Liên hệ</a>
+      </nav>
+
+      <div class="fc">
+        <h3>Liên hệ</h3>
+        <a href="tel:0947881956">0947 881 956</a>
+        <a href="mailto:tuan0947881956@gmail.com">tuan0947881956@gmail.com</a>
+        <span>Làm việc trực tuyến</span>
+      </div>
+    </div>
+
+    <div class="fbot">
+      <span>© 2026 Onni_S · Báo phí và lịch trước khi thực hiện</span>
+      <a href="#dau">Về đầu trang ↑</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Lên đầu trang">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
 <script src="js/main.js"></script>
 </body>
 </html>
