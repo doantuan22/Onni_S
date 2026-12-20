@@ -749,3 +749,8 @@
 #faq {
   scroll-margin-top: calc(var(--hdr-h) + 68px);
 }
+
+/* FAQ: chừa chỗ cho subnav dính */
+@media (min-width: 961px) {
+  #faq .faq-side { top: 168px; }
+}
