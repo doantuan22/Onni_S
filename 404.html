@@ -96,7 +96,7 @@ if (location.protocol === 'file:') {
             <div class="err-code" aria-hidden="true">4<b>0</b>4</div>
           </div>
           <h1 class="h-l err-h1" id="error-h" data-split="immediate">Không tìm thấy<br><span class="hi">trang bạn cần mở.</span></h1>
-          <p class="lead err-lead">Liên kết này không tồn tại hoặc đã đổi vị trí. Thử bấm hay kéo các ô màu bên cạnh để ráp lại logo 8×8, hoặc chọn một lối quay về bên dưới.</p>
+          <p class="lead err-lead">Liên kết này không tồn tại hoặc đã đổi vị trí. <span class="err-invite">Thử bấm hay kéo các ô màu để ráp lại logo, </span>hoặc chọn một lối quay về.</p>
 
           <div class="err-actions">
             <a class="btn btn--pri btn--lg magnet" href="/">Về trang chủ ↘</a>
@@ -620,7 +620,28 @@ if (location.protocol === 'file:') {
     }
   });
 
+  const syncStatic = () => {
+    const st = RM.matches;
+    document.documentElement.classList.toggle("err-static", st);
+    canvas.setAttribute("aria-label", st
+      ? "Logo pixel Onni_S 8x8 gồm 41 ô, hiển thị nguyên vẹn"
+      : "Logo pixel Onni_S 8x8 gồm 41 ô bị vỡ rơi xuống đáy khung, bấm hoặc kéo để ráp lại");
+  };
+  RM.addEventListener("change", syncStatic);
+  syncStatic();
+
   resize(true);
+  /* Mở màn: logo nguyên vẹn rồi vỡ rơi một lần khi khung hiện ra */
+  if (!RM.matches) {
+    pieces.forEach(p => { p.x = p.tx; p.y = p.ty; p.vx = 0; p.vy = 0; p.state = "snapped"; });
+    updateCounter(); draw();
+    let fell = false;
+    const fallOnce = () => { if (fell || RM.matches) return; fell = true; scatterPieces(true); };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(fallOnce, 450); } }, { threshold: 0.3 });
+      io.observe(canvas);
+    } else setTimeout(fallOnce, 450);
+  }
 })();
 </script>
 </body>

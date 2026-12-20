@@ -803,3 +803,8 @@ html:not(.js) .err-stage-ctrl {
     cursor: default;
   }
 }
+
+/* Chế độ giảm chuyển động: logo tĩnh, ẩn lời mời và nút tương tác */
+.err-static .err-tip,
+.err-static .err-stage-ctrl,
+.err-static .err-invite { display: none; }
