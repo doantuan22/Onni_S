@@ -237,8 +237,9 @@ blockquote {
   text-transform: uppercase;
 }
 
-.px-num {
-  font-family: var(--font-px);
+.receipt-title {
+  font-family: var(--font-mono);
+  font-size: clamp(16px, 3vw, 24px);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -513,7 +514,7 @@ blockquote {
 
 .sub {
   position: absolute;
-  top: calc(100% + 6px);
+  top: 100%;
   left: 0;
   min-width: 300px;
   padding: 8px;
@@ -643,7 +644,7 @@ blockquote {
     z-index: 505;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 10px;
     padding: 96px 24px 40px;
     background: var(--blue);
@@ -653,6 +654,10 @@ blockquote {
     pointer-events: none;
     overflow-y: auto;
     transition: opacity 0.16s linear 0.14s, visibility 0s linear 0.3s;
+  }
+
+  .nav > * {
+    flex-shrink: 0;
   }
 
   .hdr.open .nav {
@@ -770,6 +775,7 @@ blockquote {
 }
 
 .hero-h {
+  line-height: 1.1;
   margin-bottom: 24px;
   color: var(--ink);
 }
@@ -874,8 +880,11 @@ blockquote {
   left: 0;
   width: 100%;
   height: calc(100% - 36px);
-  cursor: crosshair;
   touch-action: pan-y;
+}
+
+.hero-canvas.is-interactive {
+  cursor: crosshair;
 }
 
 .hero-canvas-fallback {
@@ -893,11 +902,15 @@ blockquote {
   bottom: 10px;
   left: 12px;
   right: 12px;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   pointer-events: none;
+}
+
+.hero-canvas.is-interactive ~ .hero-stage-foot {
+  display: flex;
 }
 
 .hero-stage-foot span {
@@ -1204,6 +1217,7 @@ blockquote {
 }
 
 .svc-card-title {
+  text-wrap: balance;
   font-family: var(--font-disp);
   font-variation-settings: "opsz" 72;
   font-weight: 800;
@@ -1376,6 +1390,14 @@ blockquote {
   grid-column: 6 / 13;
 }
 
+html:not(.js) .yesno-switch {
+  display: none;
+}
+
+html:not(.js) .yesno + .yesno {
+  margin-top: 24px;
+}
+
 .yesno-switch {
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
@@ -1464,7 +1486,7 @@ blockquote {
   height: 32px;
   display: grid;
   place-items: center;
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-size: 20px;
   font-weight: 700;
   border: 2px solid var(--line);
@@ -1489,10 +1511,6 @@ blockquote {
 .yesno-item span {
   font-size: 15px;
   color: var(--ink-2);
-}
-
-.js .yesno-item.is-hidden {
-  display: none;
 }
 
 .js .yesno-item.is-flipping {
@@ -1951,7 +1969,7 @@ blockquote {
   flex: none;
   display: grid;
   place-items: center;
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-size: 22px;
   font-weight: 700;
   line-height: 1;
@@ -2258,7 +2276,7 @@ blockquote {
   display: block;
   background: var(--blue);
   transform: scale(0);
-  transition: transform 0.22s steps(2) var(--td, 0ms);
+  transition: transform 0.2s steps(2) var(--td, 0ms);
 }
 
 .px-curtain i:nth-child(5n) {
@@ -2434,9 +2452,20 @@ blockquote {
   }
   .marquee-track {
     animation: none;
-    flex-wrap: wrap;
     width: auto;
   }
+  .marquee-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 24px;
+    padding-inline: 16px;
+  }
+  .marquee-item {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .marquee-sep,
   .marquee-group[aria-hidden="true"] {
     display: none;
   }

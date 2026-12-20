@@ -180,15 +180,17 @@
     ];
 
     const particles = [];
-    let width = 440;
-    let height = 440;
+    let width = 0;
+    let height = 0;
+    let pixelRatio = 0;
     let cellSize = 8;
     let isCanvasVisible = true;
     let rafId = 0;
     const pointer = { x: -9999, y: -9999, active: false };
 
-    const initParticles = (scatter) => {
-      particles.length = 0;
+    const layoutParticles = () => {
+      const scatter = !RM.matches;
+      let index = 0;
       const logoSpan = Math.min(width, height) * 0.64;
       const subStep = logoSpan / 32; // 8 cells * 4 sub-cells = 32
       cellSize = Math.max(3, Math.ceil(subStep - 1));
@@ -201,7 +203,13 @@
           for (let sx = 0; sx < 4; sx++) {
             const tx = offsetX + (gx * 4 + sx) * subStep;
             const ty = offsetY + (gy * 4 + sy) * subStep;
-            const idx = particles.length;
+            const idx = index++;
+            const particle = particles[idx];
+            if (particle) {
+              particle.tx = tx;
+              particle.ty = ty;
+              continue;
+            }
             const angle = (idx * 2.39996) % (Math.PI * 2);
             const dist = scatter ? (90 + ((idx * 37) % 140)) : 0;
             particles.push({
@@ -224,12 +232,14 @@
       const rect = heroCanvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (rect.width === width && rect.height === height && dpr === pixelRatio) return;
+      pixelRatio = dpr;
       width = rect.width;
       height = rect.height;
       heroCanvas.width = Math.round(width * dpr);
       heroCanvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initParticles(!RM.matches && particles.length === 0);
+      layoutParticles();
       if (RM.matches) drawStatic();
     };
 
@@ -353,8 +363,17 @@
     }
 
     resizeCanvas();
-    if (!RM.matches) startCanvasLoop();
-    else drawStatic();
+    const syncMotion = () => {
+      heroCanvas.classList.toggle('is-interactive', !RM.matches);
+      if (RM.matches) {
+        stopCanvasLoop();
+        drawStatic();
+      } else {
+        startCanvasLoop();
+      }
+    };
+    syncMotion();
+    RM.addEventListener('change', syncMotion);
   }
 
   /* ------------------------------------------------------------------------
@@ -377,7 +396,7 @@
               mask.className = 'w-mask';
               const inner = document.createElement('span');
               inner.className = 'w-inner';
-              inner.style.setProperty('--d', `${Math.min(counter.i * 22, 150)}ms`);
+              inner.style.setProperty('--d', `${Math.min(counter.i * 40, 600)}ms`);
               inner.textContent = part;
               counter.i += 1;
               mask.appendChild(inner);
@@ -536,39 +555,22 @@
   /* ------------------------------------------------------------------------
      6. HIỆU ỨNG 6 — CÔNG TẮC NHẬN / KHÔNG NHẬN (LẬT Ô PIXEL)
      ------------------------------------------------------------------------ */
-  const yesnoPanel = $('yesno-panel');
+  const groups = document.querySelectorAll('.yesno[data-group]');
   const yesnoBtns = [...document.querySelectorAll('.yesno-btn[data-mode]')];
-  if (yesnoPanel && yesnoBtns.length) {
-    const titleEl = $('yesno-title');
-    const countEl = $('yesno-count');
-    const items = [...yesnoPanel.querySelectorAll('.yesno-item[data-kind]')];
+  if (groups.length && yesnoBtns.length) {
 
     const applyMode = (mode, animate) => {
       yesnoBtns.forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
       });
-      let visibleIndex = 0;
-      items.forEach(item => {
-        const match = item.dataset.kind === mode;
-        item.classList.toggle('is-hidden', !match);
-        item.classList.remove('is-flipping');
-        if (match && animate && !RM.matches) {
-          void item.offsetWidth;
-          item.style.setProperty('--fd', `${visibleIndex * 45}ms`);
+      groups.forEach(group => {
+        group.hidden = group.dataset.group !== mode;
+        if (group.hidden || !animate || RM.matches) return;
+        group.querySelectorAll('.yesno-item').forEach((item, i) => {
+          item.style.setProperty('--fd', `${i * 45}ms`);
           item.classList.add('is-flipping');
-          visibleIndex += 1;
-        } else if (match) {
-          visibleIndex += 1;
-        }
+        });
       });
-      if (titleEl) {
-        titleEl.textContent = mode === 'yes'
-          ? 'DANH SÁCH CÔNG VIỆC ONNI_S NHẬN'
-          : 'DANH SÁCH MỤC ONNI_S KHÔNG NHẬN';
-      }
-      if (countEl) {
-        countEl.textContent = `0${visibleIndex} MỤC`;
-      }
     };
 
     applyMode('yes', false);
@@ -763,7 +765,7 @@
         const tile = document.createElement('i');
         const col = i % 10;
         const row = Math.floor(i / 10);
-        tile.style.setProperty('--td', `${(col + row) * 14}ms`);
+        tile.style.setProperty('--td', `${(col + row) * 10}ms`);
         frag.appendChild(tile);
       }
       c.appendChild(frag);
@@ -807,9 +809,16 @@
       const curtain = buildCurtain(false);
       void curtain.offsetWidth;
       curtain.classList.add('cover');
-      setTimeout(() => {
+      let pending = true;
+      const navigate = () => {
+        if (!pending) return;
+        pending = false;
+        clearTimeout(deadline);
         window.location.href = dest.href;
-      }, 310);
+      };
+      const deadline = setTimeout(navigate, 450);
+      const lastTile = curtain.lastElementChild;
+      lastTile.getAnimations?.()[0]?.finished.then(navigate, () => {});
     });
   }
 

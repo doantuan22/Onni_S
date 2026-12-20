@@ -347,7 +347,6 @@
         <div class="yesno-ctrl">
           <span class="kicker">Ranh giới công việc</span>
           <h2 class="h-l" id="phamvi-h" data-split>Nói rõ phần nhận<br>và phần từ chối.</h2>
-          <p class="lead" style="margin-top: 16px;">Bấm công tắc để xem nhanh điều kiện nhận việc và những mục Onni_S không làm.</p>
 
           <div class="yesno-switch" role="group" aria-label="Chọn danh sách Nhận hoặc Không nhận">
             <button class="yesno-btn" type="button" data-mode="yes" aria-pressed="true">Onni_S nhận (05)</button>
@@ -358,11 +357,11 @@
         </div>
 
         <div class="yesno-board" data-rv="pixel" style="--mask-bg: var(--sky-50);">
-          <div class="yesno" id="yesno-panel">
-            <div class="yesno-head">
-              <span id="yesno-title">DANH SÁCH CÔNG VIỆC ONNI_S NHẬN</span>
-              <span class="px-num" id="yesno-count">05 MỤC</span>
-            </div>
+          <section class="yesno" id="yesno-panel" data-group="yes">
+            <h3 class="yesno-head">
+              <span>Onni_S nhận</span>
+              <span>05 mục</span>
+            </h3>
             <ul class="yesno-list" id="yesno-list">
               <li class="yesno-item" data-kind="yes">
                 <span class="yesno-mark" aria-hidden="true">+</span>
@@ -400,6 +399,14 @@
                 </div>
               </li>
 
+            </ul>
+          </section>
+          <section class="yesno" data-group="no">
+            <h3 class="yesno-head">
+              <span>Onni_S không nhận</span>
+              <span>04 mục</span>
+            </h3>
+            <ul class="yesno-list">
               <li class="yesno-item" data-kind="no">
                 <span class="yesno-mark" aria-hidden="true">×</span>
                 <div>
@@ -429,7 +436,7 @@
                 </div>
               </li>
             </ul>
-          </div>
+          </section>
         </div>
       </div>
     </div>
@@ -442,7 +449,6 @@
         <div class="grades-intro" data-rv>
           <span class="kicker">Nền tảng học phần</span>
           <h2 class="h-l" id="grades-h" data-split>Kết quả học phần<br>đạt điểm A+.</h2>
-          <p class="lead" style="margin-top: 16px;">Chỉ ghi đúng hai nhóm môn nền tảng và môn có đồ án đã đạt A+. Không dùng số liệu khách hàng ảo.</p>
         </div>
 
         <div class="grades-wrap">
@@ -464,7 +470,7 @@
               </li>
               <li class="grade-row">
                 <span class="grade-code">NỀN TẢNG</span>
-                <span class="grade-name">RAC — Kiến trúc &amp; tư duy thuật toán</span>
+                <span class="grade-name">RAC</span>
                 <span class="grade-stamp">A+</span>
               </li>
             </ul>
@@ -567,7 +573,7 @@
         <div class="receipt-wrap">
           <div class="receipt" id="receipt" data-rv>
             <div class="receipt-head">
-              <span class="px-num" style="font-size: 24px;">ONNI_S // BIÊN LAI PHÍ</span>
+              <span class="receipt-title">ONNI_S // BIÊN LAI PHÍ</span>
               <span class="tag tag--spark">ĐƠN VỊ: VNĐ</span>
             </div>
 
@@ -693,7 +699,7 @@
 
           <div class="cta-box">
             <div>
-              <small>Điện thoại / Zalo trao đổi</small>
+              <small>Điện thoại</small>
               <a href="tel:0947881956">0947 881 956</a>
             </div>
             <button type="button" class="copy-btn" data-copy="0947881956">Sao chép</button>
