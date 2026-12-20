@@ -1,9 +1,9 @@
 # Brief chung (tạm thời, xóa trước khi merge vào main)
 
-Site tĩnh tiếng Việt "Onni_S" (hỗ trợ đồ án, viết/chỉnh tiểu luận, làm web/phần mềm, thiết kế giao diện). index.html, css/style.css, js/main.js vừa được thiết kế lại: hệ khối phẳng (.ledger, .rlist, .split-sec, .pillars, .scope-pair/.scope-do/.scope-dont, .callout, .steps, .band, data-tone="do-an|tieu-luan|lap-trinh|giao-dien", nút .btn/.pri/.ghost). Chủ site đánh giá bản cũ "kiểu AI": box na ná, cấu trúc bất ổn, câu chữ chung chung. Đưa trang của bạn lên CÙNG tiêu chuẩn với index.html: đọc index.html, css/style.css, js/main.js trước; dựng lại cấu trúc, chọn đúng kiểu khối cho từng loại nội dung (không biến mọi thứ thành thẻ viền giống nhau), viết lại toàn bộ câu chữ.
+Site tĩnh tiếng Việt "Onni_S". Chủ site đã CHỌN hướng thiết kế B (lưới cứng) và đã áp dụng cho css/style.css và index.html (đọc kỹ cả hai, và samples/b-luoi-cung/ làm tham chiếu). Các trang còn lại phải dựng lại theo ĐÚNG hệ đó, dùng lại các class đã có trong css/style.css (khung .frame, dải .spread, ledger-table, .scope, .steps, .pledges, FAQ details, .channels, .cta-end…); không tự chế kiểu khối mới. CẤM: border-left/right/top màu làm nhấn, icon trong ô tô nhạt, thẻ bo góc viền đồng loạt, gradient, bóng, hover nâng, nhãn chữ hoa nhỏ màu, emoji. Màu và phông giữ như site.
 
 ## Ràng buộc
-- KHÔNG sửa css/style.css, js/main.js (người khác sở hữu). Thiếu class: dùng khối gần nhất và nêu đề xuất trong báo cáo. Không <style> nội tuyến, không inline style màu.
+- KHÔNG sửa css/style.css, js/main.js. Thiếu class: dùng khối gần nhất và nêu đề xuất trong báo cáo. Class cũ (svc, sc, card, rlist, callout, kick, phx, facts, mini, aside…) KHÔNG dùng nữa. Không <style> nội tuyến, không inline style màu.
 - Header và footer sao chép Y HỆT từ index.html (trong dich-vu/ thêm tiền tố ../ cho href/src; aria-current đúng trang; đồng bộ link CSS/JS/favicon/font/theme init).
 - Không còn link index.html#uoc-tinh (mục đã bỏ; dùng dich-vu.html#bang-gia). Không dùng ?dv=... (lien-he không đọc tham số).
 - SEO: title/description riêng, ngắn; canonical; og; JSON-LD cập nhật khớp nội dung mới, FAQ JSON-LD khớp FAQ hiển thị; một H1, heading không nhảy cấp; alt; aria-hidden cho SVG trang trí.
