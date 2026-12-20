@@ -104,7 +104,7 @@ header.open .nav{opacity:1;visibility:visible;transform:none;pointer-events:auto
 .nav a[aria-current]{color:var(--deep);background:var(--tint);font-weight:600}
 .nav a:active{background:color-mix(in srgb,var(--tint) 80%,var(--line))}
 .dd{display:block}.dd>a svg{display:none}
-.dd .sub{position:static;width:auto;transform:none;opacity:1;pointer-events:auto;box-shadow:none;border:0;padding:0 0 4px 12px;background:none}
+.dd .sub{position:static;width:auto;transform:none;opacity:1;pointer-events:inherit;box-shadow:none;border:0;padding:0 0 4px 12px;background:none}
 .nav .sub a{min-height:44px;padding:10px 14px}
 .mb{display:grid}.hd>.pri{display:none}}
 
