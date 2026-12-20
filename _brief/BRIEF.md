@@ -104,3 +104,7 @@ Hiệu năng: chỉ transform/opacity, rAF gom sự kiện, IntersectionObserver
 - Điểm A+ hiện ở ho-tro-do-an (7 môn) và web-phan-mem-tool; dùng lại `.grades` của style.css.
 - 404.html: giữ đường dẫn tuyệt đối từ gốc (/css, /js, /favicon.svg, link /...) vì hosting phục vụ 404 ở mọi độ sâu; thêm script inline nhỏ trong head: nếu location.protocol === 'file:' thì đổi tiền tố tài nguyên/link về đường dẫn tương đối theo thư mục file. Bỏ canonical/OG trên 404, giữ noindex.
 - lien-he.html: không form; hai kênh email/SĐT có nút sao chép (dùng cơ chế `[data-copy]` của main.js), nút mailto, giữ JSON-LD ContactPage + Breadcrumb.
+
+## 13. Vòng sửa 1 (theo review V — đọc ONNI_TREE_DIR/units/1614c97e/notes.md, mục A/B/C)
+Nguyên tắc chung: mỗi trang phải có nhân dạng riêng, không lặp khuôn "kicker + H2 2 dòng + đoạn bên phải" ở mọi section; không đếm mục kiểu "Năm câu hỏi..."; không câu dẫn kiểu "Mỗi cam kết gắn với...". Chữ nhãn tối thiểu 13px. Không viết "bên cạnh/bên phải" vì mobile xếp dọc.
+Cấu trúc .yesno chuẩn (main.js cần): hai `<section class="yesno" data-group="yes|no">` mỗi cái có `<h3 class="yesno-head">` riêng — xem index.html.
