@@ -336,6 +336,8 @@
 
 @media (max-width: 1024px) {
   .contact-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
     grid-template-rows: auto;
   }
   .contact-head,
@@ -393,6 +395,25 @@
   }
   .contact-lead {
     margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 374px) {
+  .biz-val--email {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+  .biz-actions {
+    grid-template-columns: 1fr;
+  }
+  .biz-actions .btn {
+    white-space: normal;
+  }
+  .biz-bar > :last-child:not(:first-child) {
+    display: none;
+  }
+  .biz-bar, .biz-bar * {
+    white-space: normal;
   }
 }
 
@@ -899,3 +920,12 @@ html:not(.js) .err-stage-ctrl {
 .err-static .err-tip,
 .err-static .err-stage-ctrl,
 .err-static .err-invite { display: none; }
+
+/* Khung danh thiếp không được rộng hơn cột chứa */
+.biz-wrap, .biz-board { min-width: 0; max-width: 100%; }
+
+/* Màn rất hẹp: lưới 12 cột về một cột để khoảng cách cột không đẩy tràn */
+@media (max-width: 1024px) {
+  .prep-layout, .err-grid { grid-template-columns: minmax(0, 1fr); }
+  .prep-layout > *, .err-grid > * { grid-column: 1 / -1; }
+}

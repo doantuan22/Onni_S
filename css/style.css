@@ -2770,3 +2770,8 @@ html:not(.js) [data-copy] { display: none; }
   }
   .process .steps-runner { display: none; }
 }
+
+/* Màn rất hẹp (<375px): nút được xuống dòng thay vì tràn */
+@media (max-width: 374px) {
+  .btn { white-space: normal; text-align: center; }
+}
