@@ -38,7 +38,7 @@
   border: 2px solid var(--line);
   background: var(--paper-2);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -96,10 +96,11 @@
   border: 2px solid var(--line);
   background: var(--sky-50);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--ink);
+  max-width: 100%;
 }
 
 .contact-meta .dot {
@@ -134,7 +135,7 @@
   color: #fff;
   border-bottom: 2px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -191,7 +192,7 @@
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -314,7 +315,7 @@
 
 .biz-foot-tag {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -366,7 +367,7 @@
   margin-bottom: 10px;
   border-bottom: 2px dashed var(--line);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -375,7 +376,7 @@
   display: grid;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -546,7 +547,7 @@
   align-items: flex-start;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.45;
   color: var(--ink);
@@ -565,7 +566,7 @@
 
 .prep-link {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   text-decoration: none;
@@ -587,6 +588,14 @@
   .prep-list {
     grid-column: 1 / -1;
   }
+}
+
+.contact-qt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
 }
 
 /* ==========================================================================
@@ -664,10 +673,11 @@
   border: 2px solid var(--line);
   background: var(--sky-50);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--ink);
+  max-width: 100%;
 }
 
 .err-tip .dot {
@@ -704,7 +714,7 @@
   color: #fff;
   border-bottom: 2px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -764,7 +774,7 @@ html:not(.js) .err-stage-ctrl {
 
 .err-counter {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--ink);

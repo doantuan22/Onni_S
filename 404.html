@@ -7,37 +7,29 @@
 <meta name="description" content="Trang không tồn tại. Quay về trang chủ, xem dịch vụ hoặc liên hệ Onni_S.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#2563eb">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/contact.css">
 <script>
-if (location.protocol === 'file:') {
-  var toRel = function (u) {
-    if (!u || u.charAt(0) !== '/' || u.charAt(1) === '/') return u;
-    if (u === '/') return 'index.html';
-    if (u.indexOf('/#') === 0) return 'index.html' + u.slice(1);
-    return u.slice(1);
-  };
-  document.querySelectorAll('head link[href^="/"]').forEach(function (el) {
-    el.setAttribute('href', toRel(el.getAttribute('href')));
-  });
-  document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('a[href^="/"]').forEach(function (el) {
-      el.setAttribute('href', toRel(el.getAttribute('href')));
-    });
-    if (!document.documentElement.classList.contains('js')) {
-      var s = document.createElement('script');
-      s.src = 'js/main.js';
-      document.body.appendChild(s);
-    }
-  });
-}
+(function () {
+  var isFile = location.protocol === 'file:';
+  var p = isFile ? '' : '/';
+  document.write(
+    '<link rel="icon" href="' + p + 'favicon.svg" type="image/svg+xml">' +
+    '<link rel="apple-touch-icon" sizes="180x180" href="' + p + 'apple-touch-icon.png">' +
+    (isFile ? '' : '<link rel="manifest" href="/site.webmanifest">') +
+    '<link rel="stylesheet" href="' + p + 'css/style.css">' +
+    '<link rel="stylesheet" href="' + p + 'css/contact.css">'
+  );
+})();
 </script>
+<noscript>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/contact.css">
+</noscript>
 </head>
 <body id="dau">
 <a class="skip" href="#main">Bỏ qua, tới nội dung chính</a>
@@ -202,7 +194,22 @@ if (location.protocol === 'file:') {
 <button class="totop" id="totop" type="button" aria-label="Lên đầu trang">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
-<script src="/js/main.js"></script>
+<script>
+(function () {
+  var isFile = location.protocol === 'file:';
+  if (isFile) {
+    document.querySelectorAll('a[href^="/"]').forEach(function (el) {
+      var u = el.getAttribute('href');
+      if (!u || u.charAt(1) === '/') return;
+      if (u === '/') el.setAttribute('href', 'index.html');
+      else if (u.indexOf('/#') === 0) el.setAttribute('href', 'index.html' + u.slice(1));
+      else el.setAttribute('href', u.slice(1));
+    });
+  }
+  document.write('<script src="' + (isFile ? '' : '/') + 'js/main.js"><\/script>');
+})();
+</script>
+<noscript><script src="/js/main.js"></script></noscript>
 <script>
 (() => {
   'use strict';

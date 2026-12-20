@@ -351,7 +351,9 @@ blockquote {
 }
 
 .btn--pri,
-.btn.pri {
+.btn--pri:visited,
+.btn.pri,
+.btn.pri:visited {
   background: var(--blue);
   color: #fff;
 }
@@ -359,6 +361,7 @@ blockquote {
 .btn--pri:hover,
 .btn.pri:hover {
   background: var(--deep);
+  color: #fff;
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--line);
 }
@@ -370,7 +373,9 @@ blockquote {
 }
 
 .btn--ghost,
-.btn.ghost {
+.btn--ghost:visited,
+.btn.ghost,
+.btn.ghost:visited {
   background: var(--paper);
   color: var(--ink);
 }
@@ -378,6 +383,7 @@ blockquote {
 .btn--ghost:hover,
 .btn.ghost:hover {
   background: var(--sky-50);
+  color: var(--ink);
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--line);
 }
@@ -388,7 +394,8 @@ blockquote {
   box-shadow: 2px 2px 0 var(--line);
 }
 
-.btn--ink {
+.btn--ink,
+.btn--ink:visited {
   background: var(--ink);
   color: #fff;
   border-color: var(--ink);
@@ -397,11 +404,13 @@ blockquote {
 
 .btn--ink:hover {
   background: #132354;
+  color: #fff;
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 #fff;
 }
 
-.btn--white {
+.btn--white,
+.btn--white:visited {
   background: #fff;
   color: var(--ink);
   border-color: var(--line);
@@ -483,8 +492,10 @@ blockquote {
   gap: 4px;
 }
 
-.nav > a,
-.dd > a {
+.nav > a:not(.nav-cta),
+.nav > a:not(.nav-cta):visited,
+.dd > a,
+.dd > a:visited {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -500,7 +511,7 @@ blockquote {
   transition: background-color 0.12s steps(2), border-color 0.12s steps(2);
 }
 
-.nav > a:hover,
+.nav > a:not(.nav-cta):hover,
 .dd > a:hover,
 .nav > a[aria-current="page"],
 .dd > a[aria-current="page"] {
@@ -1536,6 +1547,17 @@ html:not(.js) .yesno + .yesno {
 
 .grades-intro {
   grid-column: 1 / 5;
+  position: sticky;
+  top: calc(var(--hdr-h) + 24px);
+  align-self: start;
+  display: grid;
+  gap: 16px;
+}
+
+.grades-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .grades-wrap {
@@ -1544,39 +1566,101 @@ html:not(.js) .yesno + .yesno {
   gap: 28px;
 }
 
-.grades.grade-feature {
+.grades--project {
+  box-shadow: var(--shadow-lg);
+  background: #fff;
+}
+
+.grades--project .grades-cap {
+  background: var(--ink);
+  color: #fff;
+}
+
+.grades--project .grades-cap span:last-child {
+  color: var(--spark);
+}
+
+.grades-project-grid {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px clamp(16px, 3vw, 32px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grade-card {
+  display: flex;
   align-items: center;
-  border: none;
-  box-shadow: none;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px;
 }
 
-.grade-feature strong {
-  font: 800 clamp(22px, 3vw, 42px)/1.15 var(--font-disp);
-  align-self: end;
+.grade-card-meta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
 }
 
-.grade-feature .mono { align-self: start; }
+.grade-card--project {
+  background: var(--spark-50);
+  border-right: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+}
 
-.grade-feature .grade-stamp {
-  grid-row: span 2;
-  font-size: clamp(48px, 7vw, 96px);
-  padding: 8px 16px;
+.grade-card--project:nth-child(2n) {
+  border-right: 0;
+  background: #fff;
+}
+
+.grade-card--project:nth-child(n+3) {
+  border-bottom: 0;
+}
+
+.grade-card--project:nth-child(3) {
+  background: #fff;
+}
+
+.grade-card--project:nth-child(4) {
+  background: var(--spark-50);
+}
+
+.grade-card--project .grade-name {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.2;
+}
+
+.grade-card--project .grade-stamp {
+  font-size: 28px;
+  min-width: 64px;
+  padding: 6px 12px;
   background: var(--spark);
-  box-shadow: var(--shadow);
+  box-shadow: 4px 4px 0 var(--line);
 }
 
-.grade-more summary {
-  cursor: pointer;
-  padding-block: 14px;
-  border-block: 2px solid var(--ink);
-  font-weight: 600;
+.grades--foundation {
+  margin-left: clamp(0px, 4vw, 56px);
+  background: var(--paper);
 }
 
-.grade-more .grades { margin-top: 20px; }
-.grade-more .grade-row { grid-template-columns: 1fr auto; }
+.grades-foundation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grade-card--foundation {
+  border-right: 1px solid var(--hair);
+  padding: 16px 18px;
+}
+
+.grade-card--foundation:last-child {
+  border-right: 0;
+}
+
+.grade-card--foundation .grade-name {
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: 20px;
+}
 
 .grades {
   border: 2px solid var(--line);
@@ -1655,6 +1739,31 @@ html:not(.js) .yesno + .yesno {
   .grades-intro,
   .grades-wrap {
     grid-column: 1 / -1;
+    position: static;
+  }
+  .grades--foundation {
+    margin-left: 0;
+  }
+  .grades-project-grid,
+  .grades-foundation-grid {
+    grid-template-columns: 1fr;
+  }
+  .grade-card--project {
+    border-right: 0;
+    border-bottom: 2px solid var(--line);
+  }
+  .grade-card--project:nth-child(n+3) {
+    border-bottom: 2px solid var(--line);
+  }
+  .grade-card--project:last-child {
+    border-bottom: 0;
+  }
+  .grade-card--foundation {
+    border-right: 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .grade-card--foundation:last-child {
+    border-bottom: 0;
   }
   .grade-row {
     grid-template-columns: 1fr auto;

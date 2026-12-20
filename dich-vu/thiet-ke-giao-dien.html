@@ -401,7 +401,7 @@
     </div>
   </section>
 
-  <!-- 5. MỐC ĐẶC TRƯNG 04: DUYỆT LUỒNG MÀN HÌNH -->
+  <!-- 5. MỐC ĐẶC TRƯNG 04: SƠ ĐỒ LUỒNG MÀN HÌNH -->
   <section class="sec steps-sec" id="quy-trinh" aria-labelledby="qt-h">
     <div class="wrap">
       <div class="sec-bar">
@@ -412,30 +412,114 @@
         <p class="lead">Chốt danh sách màn hình và luồng đi giữa các trang trước khi đi vào dựng chi tiết trạng thái từng màn.</p>
       </div>
 
-      <div class="flow-rail" id="flow-rail">
-        <button type="button" class="flow-node" data-flow-note="Chốt loại sản phẩm (web hay phần mềm), số lượng màn hình và hạn bàn giao." aria-pressed="false">
-          <span class="flow-step-tag">CHẶNG 01</span>
-          <h3>Khóa danh sách màn hình</h3>
-          <p>Gửi loại sản phẩm, danh sách trang/cửa sổ và nội dung chữ thật để chốt phí.</p>
-        </button>
+      <div class="flow-board">
+        <div class="flow-board-bar">
+          <span>FLOW.PX // SƠ ĐỒ LUỒNG MÀN HÌNH · 04 CHẶNG</span>
+          <span class="flow-board-hint">Bấm từng khung để xem ghi chú</span>
+        </div>
 
-        <button type="button" class="flow-node flow-node--gate" data-flow-note="Mốc quyết định: hai bên duyệt luồng điều hướng (trang chủ → chi tiết → biểu mẫu → quay lại) trước khi dựng chi tiết." aria-pressed="true">
-          <span class="flow-step-tag">MỐC DUYỆT · LUỒNG</span>
-          <h3>Duyệt luồng màn hình</h3>
-          <p>Xác nhận đường đi thao tác giữa các màn hình rồi mới dựng đầy đủ giao diện.</p>
-        </button>
+        <div class="flow-rail" id="flow-rail">
+          <button type="button" class="flow-node flow-node--list" data-flow-note="Chốt loại sản phẩm (web hay phần mềm), số lượng màn hình và hạn bàn giao." aria-pressed="false">
+            <span class="flow-frame-bar">
+              <span class="flow-step-tag">01 · DANH MỤC</span>
+              <span class="flow-status">CHỜ CHỐT</span>
+            </span>
+            <span class="flow-wire flow-wire--list" aria-hidden="true">
+              <span class="fw-row"><i class="fw-dot"></i><i class="fw-bar fw-bar--lg"></i></span>
+              <span class="fw-row"><i class="fw-dot"></i><i class="fw-bar fw-bar--md"></i></span>
+              <span class="fw-row"><i class="fw-dot fw-dot--spark"></i><i class="fw-bar fw-bar--sm"></i></span>
+            </span>
+            <span class="flow-node-body">
+              <h3>Khóa danh sách</h3>
+              <p>Chốt số màn hình và chữ thật.</p>
+            </span>
+          </button>
 
-        <button type="button" class="flow-node" data-flow-note="Dựng thủ công bố cục và đủ trạng thái trống, đang tải, báo lỗi, hoàn tất — không dùng AI tạo sinh." aria-pressed="false">
-          <span class="flow-step-tag">CHẶNG 03</span>
-          <h3>Dựng thủ công từng trạng thái</h3>
-          <p>Hoàn thiện từng màn hình trên lưới rõ ràng, không dùng AI tạo sinh.</p>
-        </button>
+          <div class="flow-conn" aria-hidden="true">
+            <span class="flow-conn-line"></span>
+            <span class="flow-conn-px"></span>
+            <span class="flow-conn-arrow"></span>
+          </div>
 
-        <button type="button" class="flow-node" data-flow-note="Rà soát góp ý trong đúng số màn hình đã chốt và giao bản thiết kế (chưa gồm lập trình)." aria-pressed="false">
-          <span class="flow-step-tag">CHẶNG 04</span>
-          <h3>Rà soát &amp; giao bản thiết kế</h3>
-          <p>Chỉnh theo góp ý trong phạm vi chốt và bàn giao bản thiết kế hoàn chỉnh.</p>
-        </button>
+          <button type="button" class="flow-node flow-node--gate" data-flow-note="Mốc quyết định: hai bên duyệt luồng điều hướng (trang chủ → chi tiết → biểu mẫu → quay lại) trước khi dựng chi tiết." aria-pressed="true">
+            <span class="flow-frame-bar">
+              <span class="flow-step-tag">02 · MỐC DUYỆT</span>
+              <span class="flow-status flow-status--active">ĐANG DUYỆT</span>
+            </span>
+            <span class="flow-wire flow-wire--map" aria-hidden="true">
+              <span class="fw-mini-scr">
+                <i class="fw-scr-top"></i>
+                <i class="fw-scr-box"></i>
+              </span>
+              <span class="fw-mini-arrow">→</span>
+              <span class="fw-mini-scr fw-mini-scr--focus">
+                <i class="fw-scr-top"></i>
+                <i class="fw-scr-box"></i>
+              </span>
+              <span class="fw-mini-arrow">→</span>
+              <span class="fw-mini-scr">
+                <i class="fw-scr-top"></i>
+                <i class="fw-scr-box"></i>
+              </span>
+              <span class="fw-branch">↩ QUAY LẠI</span>
+            </span>
+            <span class="flow-node-body">
+              <h3>Duyệt luồng màn hình</h3>
+              <p>Xác nhận đường đi thao tác giữa các trang rồi mới dựng chi tiết.</p>
+            </span>
+          </button>
+
+          <div class="flow-conn flow-conn--step" aria-hidden="true">
+            <span class="flow-conn-line"></span>
+            <span class="flow-conn-px"></span>
+            <span class="flow-conn-arrow"></span>
+          </div>
+
+          <button type="button" class="flow-node flow-node--states" data-flow-note="Dựng thủ công bố cục và đủ trạng thái trống, đang tải, báo lỗi, hoàn tất — không dùng AI tạo sinh." aria-pressed="false">
+            <span class="flow-frame-bar">
+              <span class="flow-step-tag">03 · TRẠNG THÁI</span>
+              <span class="flow-status">4 MẪU</span>
+            </span>
+            <span class="flow-wire flow-wire--states" aria-hidden="true">
+              <span class="fw-state-pill">TRỐNG</span>
+              <span class="fw-state-pill">TẢI</span>
+              <span class="fw-state-pill fw-state-pill--err">LỖI</span>
+              <span class="fw-state-pill fw-state-pill--ok">XONG</span>
+              <span class="fw-canvas-blocks">
+                <i class="fw-blk fw-blk--wide"></i>
+                <i class="fw-blk"></i>
+                <i class="fw-blk"></i>
+              </span>
+            </span>
+            <span class="flow-node-body">
+              <h3>Dựng từng trạng thái</h3>
+              <p>Thủ công từng màn trên lưới rõ ràng, không AI.</p>
+            </span>
+          </button>
+
+          <div class="flow-conn" aria-hidden="true">
+            <span class="flow-conn-line"></span>
+            <span class="flow-conn-px"></span>
+            <span class="flow-conn-arrow"></span>
+          </div>
+
+          <button type="button" class="flow-node flow-node--handoff" data-flow-note="Rà soát góp ý trong đúng số màn hình đã chốt và giao bản thiết kế (chưa gồm lập trình)." aria-pressed="false">
+            <span class="flow-frame-bar">
+              <span class="flow-step-tag">04 · BÀN GIAO</span>
+              <span class="flow-status">CHƯA CODE</span>
+            </span>
+            <span class="flow-wire flow-wire--handoff" aria-hidden="true">
+              <span class="fw-check-grid">
+                <i></i><i></i><i></i><i></i>
+              </span>
+              <span class="fw-done-badge">OK</span>
+            </span>
+            <span class="flow-node-body">
+              <h3>Rà soát &amp; bàn giao</h3>
+              <p>Chỉnh theo góp ý, giao bản thiết kế (chưa gồm lập trình).</p>
+            </span>
+          </button>
+        </div>
       </div>
 
       <div class="flow-detail-bar" id="flow-detail-bar" aria-live="polite">
