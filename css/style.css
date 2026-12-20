@@ -64,8 +64,8 @@ header.open .nav{opacity:1;transform:none;pointer-events:auto}
 main{min-height:70vh;animation:enter .5s var(--ease)}
 body.leaving main,body.leaving footer{opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .22s}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
-.pad{padding:clamp(56px,8vw,96px) 0}
-.ph{padding:clamp(56px,8vw,96px) 0 clamp(36px,5vw,56px);border-bottom:1px solid var(--line)}
+.pad{padding-block:clamp(56px,8vw,96px)}
+.ph{padding-block:clamp(56px,8vw,96px) clamp(36px,5vw,56px);border-bottom:1px solid var(--line)}
 .ph h1{font-size:clamp(36px,5vw,56px);max-width:760px}
 .ph .lead{margin-top:18px}
 
@@ -264,3 +264,44 @@ footer{padding:40px 0 48px;font-size:15px;color:var(--mute)}
 /* bỏ qua tới nội dung */
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--blue);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;transition:top .2s}
 .skip:focus{top:12px}
+
+/* ===== v3: icon + hiệu ứng ===== */
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:linear-gradient(90deg,var(--sky),var(--blue),var(--amber));transform:scaleX(0);transform-origin:left;pointer-events:none}
+.totop{position:fixed;right:18px;bottom:18px;z-index:45;width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--deep);display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 28px -16px rgb(15 23 42/.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease),background-color .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:var(--tint)}
+.totop svg{width:20px;height:20px}
+/* hero vào cảnh lần lượt */
+.hl>*{animation:rise .8s var(--ease) both}.hl>:nth-child(2){animation-delay:.08s}.hl>:nth-child(3){animation-delay:.16s}.hl>:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.hr .mock{transition:transform .25s ease-out;transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.mk .t{background-image:linear-gradient(90deg,#0f172a,#334155,#0f172a);background-size:200% 100%;animation:shine 3.5s linear infinite}
+.mk .b{position:relative;overflow:hidden}.mk .b::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.5),transparent 70%);transform:translateX(-100%);animation:sweep 3s ease-in-out infinite}
+.mk .g div{animation:pulse 3s ease-in-out infinite}.mk .g div:nth-child(2){animation-delay:.4s}.mk .g div:nth-child(3){animation-delay:.8s}
+@keyframes shine{to{background-position:-200% 0}}@keyframes sweep{60%,100%{transform:translateX(100%)}}@keyframes pulse{50%{transform:translateY(-4px);filter:brightness(.97)}}
+/* nút */
+.pri{position:relative;overflow:hidden;box-shadow:0 10px 22px -12px rgb(37 99 235/.7);transition:background-color .2s,transform .25s var(--ease),box-shadow .25s}
+.pri:hover{transform:translateY(-2px);box-shadow:0 16px 28px -14px rgb(37 99 235/.8)}.pri:active{transform:none}
+.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgb(255 255 255/.28),transparent 65%);transform:translateX(-120%);transition:transform .6s var(--ease)}
+.pri:hover::after{transform:translateX(120%)}
+.ghost{transition:background-color .2s,border-color .2s,color .2s,transform .25s var(--ease)}.ghost:hover{transform:translateY(-2px)}
+/* bước quy trình */
+.step .when .ic{width:38px;height:38px;padding:8px;border-radius:11px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);flex:none;align-self:center;transition:transform .4s var(--ease)}
+.step:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.step .when{align-items:center}
+.step{transition:background-color .3s}.step:hover{background:color-mix(in srgb,var(--tint) 45%,transparent)}
+/* thành tích */
+.awards h3{display:flex;align-items:center;gap:8px}.awards h3 svg{width:18px;height:18px;color:var(--deep);flex:none}
+/* FAQ */
+.faq summary{transition:color .2s}.faq summary:hover{color:var(--deep)}
+.faq details[open] summary span{background:var(--blue);color:#fff}
+.faq details[open] p{animation:rise .35s var(--ease)}
+/* chân trang */
+.ft nav a{display:inline-flex;align-items:center;gap:6px}.ft nav a svg{width:16px;height:16px}
+footer{border-top:1px solid var(--line)}
+/* chip */
+.chip{transition:transform .25s var(--ease)}.chip:hover{transform:translateY(-2px)}
+.inc li svg{transition:transform .3s var(--ease)}.inc li:hover svg{transform:scale(1.2)}
+@media(max-width:520px){.fl{font-size:12px;padding:7px 10px}.totop{right:12px;bottom:12px}.hd{height:64px}.nav{top:64px}h1{font-size:clamp(32px,9vw,40px)}}
+@media(prefers-reduced-motion:reduce){.hl>*,.mk .t,.mk .b::after,.mk .g div{animation:none!important}.prog{display:none}}
+.js .hr .mock.rv.in{transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .25s ease-out,opacity .7s var(--ease)}
+.dt .awards{gap:22px}

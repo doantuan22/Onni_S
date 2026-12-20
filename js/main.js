@@ -41,4 +41,16 @@ if(!R)document.addEventListener('click',e=>{
  e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=u.href,200);
 });
 addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
+
+/* thanh tiến độ cuộn + nút lên đầu */
+const prog=$('prog'),top=$('totop');
+const onScroll=()=>{const h=root.scrollHeight-innerHeight;if(prog)prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;if(top)top.classList.toggle('on',scrollY>600)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(top)top.addEventListener('click',()=>scrollTo({top:0,behavior:R?'auto':'smooth'}));
+
+/* nghiêng nhẹ khung mô phỏng ở hero theo chuột */
+const mock=document.querySelector('.hr .mock');
+if(mock&&!R&&matchMedia('(hover:hover)').matches){const hr2=mock.closest('.hr');
+ hr2.addEventListener('pointermove',e=>{const r=hr2.getBoundingClientRect();mock.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');mock.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*8+'deg')});
+ hr2.addEventListener('pointerleave',()=>{mock.style.setProperty('--ry','0deg');mock.style.setProperty('--rx','0deg')})}
 }
