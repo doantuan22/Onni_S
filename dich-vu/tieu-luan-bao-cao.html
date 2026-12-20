@@ -249,7 +249,7 @@
           <h2 class="h-l" id="dv-h" data-split>Chuẩn bị đầu vào<br>&amp; giới hạn nhận bài.</h2>
           <p class="lead">Gửi các thông tin sau để Onni_S chốt dàn ý, báo phí và sắp lịch kịp hạn nộp.</p>
         </div>
-        <div class="prep-status-wrap">
+        <div class="prep-status-wrap js-only">
           <div class="prep-counter" id="prep-counter" data-total="4" role="status" aria-live="polite">Còn thiếu 4 / 4 mục</div>
         </div>
       </div>
@@ -419,7 +419,7 @@
               <span>DUYỆT XONG DÀN Ý MỚI VIẾT ĐẦY ĐỦ</span>
             </div>
           </div>
-          <div class="outline-body" id="outline-body-edit" hidden>
+          <div class="outline-body" id="outline-body-edit">
             <div class="outline-node">
               <strong>01. Rà bản thảo bạn gửi</strong>
               <span>GIỮ Ý CHUYÊN MÔN · ĐỌC MỤC ƯU TIÊN</span>
@@ -667,6 +667,7 @@
   const bodyEdit = document.getElementById('outline-body-edit');
   const stamp = document.getElementById('outline-stamp');
   if (tabs.length && bodyNew && bodyEdit) {
+    bodyEdit.hidden = true;
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const mode = tab.dataset.outline;
