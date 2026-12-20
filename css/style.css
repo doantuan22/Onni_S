@@ -456,7 +456,6 @@ footer{border-top:1px solid var(--line);padding:clamp(2.75rem,6vw,4.5rem) 0 1.75
 @media(max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 
 /* scroll progress + back to top */
-.prog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:linear-gradient(90deg,var(--sky),var(--blue),var(--amber));transform:scaleX(0);transform-origin:left;pointer-events:none}
 .totop{position:fixed;right:1.125rem;bottom:1.125rem;z-index:45;width:2.875rem;height:2.875rem;border-radius:.875rem;border:1.5px solid var(--line);background:var(--card);color:var(--deep);display:grid;place-items:center;cursor:pointer;box-shadow:0 .875rem 1.75rem -1rem rgb(15 23 42/.4);opacity:0;transform:translateY(.75rem);pointer-events:none;transition:opacity .3s,transform .3s var(--ease),background-color .2s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:var(--tint)}
 .totop svg{width:1.25rem;height:1.25rem}
@@ -478,10 +477,90 @@ html{scroll-behavior:auto}
 *,*::before,*::after{animation:none!important;transition:none!important}
 .js .rv{opacity:1;translate:none;scale:1}
 .hl>*{animation:none!important}
-.prog{display:none}
 .card:hover,.pro:hover,.cbox:hover,.svc:hover,.mini li:hover,.pn a:hover,.sc:hover,.grade span:hover,.facts div:hover,.pri:hover,.ghost:hover,.chip:hover,.copy:hover{transform:none}
 .code p,.chk li,.ws-bar span,.ring .fg{opacity:1}
 .ring .fg{stroke-dashoffset:0}
 .ws-bar span{transform:none}
 .chk li::before{background-color:#14b8a6;border-color:#14b8a6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 }
+
+/* ===== Thiết kế lại: phẳng, tiết chế, một ngôn ngữ chung =====
+   Nút: chữ nhật bo nhỏ, đổi màu nền khi rê, không nâng, không bóng.
+   Box: viền 1px, nền phẳng, bo .75rem, không thanh màu, không đốm sáng; hover chỉ đổi viền.
+   Chuyển động: chỉ mờ dần khi cuộn tới, không trượt, không xoay, không nhấp nháy, không vòng lặp. */
+:root{--r:.75rem;--r-sm:.5rem;--tint:light-dark(#eff4ff,#15223d)}
+body::after,.pxf,.wmk,.bign,.hero-bg::after,.svc::after,.sc::before,.svc::before,.ws::before,.est-r::before{display:none!important}
+.spark,.wm b,.tw{animation:none}
+main{animation:none}
+.hl>*{animation:none}
+.kick::before{border-radius:50%;box-shadow:none}
+
+/* nút */
+.btn{border-radius:var(--r-sm);min-height:2.875rem;padding:0 1.25rem;font-weight:600;box-shadow:none;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover svg{transform:none}
+.pri{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:none}
+.pri:hover{background:#1e40af;border-color:#1e40af;transform:none;box-shadow:none}
+.ghost{background:transparent;border-color:color-mix(in srgb,var(--ink) 28%,var(--line));color:var(--ink)}
+.ghost:hover{background:var(--tint);border-color:var(--blue);color:var(--deep);transform:none}
+.hero-bg .ghost{background:transparent}
+.txt{background:none;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .15s}
+.txt:hover{background:none;text-decoration-color:currentColor}.txt:hover svg{transform:none}
+.mb,.tg,.totop{border-radius:var(--r-sm);box-shadow:none;transition:background-color .15s,border-color .15s,color .15s,opacity .2s}
+.tg .sun,.tg .moon{transition:opacity .15s;transform:none!important}
+.totop{transform:none}.totop.on{transform:none}
+.copy{border-radius:var(--r-sm);background:transparent;border:1px solid var(--line);color:var(--ink);transition:background-color .15s,border-color .15s}
+.copy:hover{transform:none;background:var(--tint);border-color:var(--blue)}
+.chip{border-radius:.375rem;font-weight:600}
+.subnav a{border-radius:var(--r-sm);transition:background-color .15s,color .15s,border-color .15s}
+.opts span{border-radius:var(--r-sm);transition:background-color .15s,border-color .15s}
+.opts label:hover span{transform:none}
+.opts input:checked+span{box-shadow:none}
+.est-r .btn{background:#fff;color:#1e3a8a;border-color:#fff}.est-r .btn:hover{background:#e0e7ff;border-color:#e0e7ff}
+
+/* header + điều hướng */
+.nav a::after{transition:transform .15s}
+.dd .sub{border-radius:var(--r);box-shadow:0 .5rem 1.5rem -.5rem rgb(15 23 42/.25);transform:translate(-50%,0);transition:opacity .15s}
+.nav .sub a{border-radius:var(--r-sm)}
+.nav .sub a i{border-radius:50%}
+.dd:hover>a svg,.dd:focus-within>a svg{transform:none}
+header.s{box-shadow:none}
+
+/* box */
+.card,.pro,.sc,.svc,.est,.cbox,.aside,.pn a,.mini li,.need,.tbl,.facts div,.price tr,.warn{border-radius:var(--r);box-shadow:none}
+.card,.sc,.svc,.est,.cbox,.aside,.pn a,.tbl{background:var(--card);border:1px solid var(--line)}
+.card,.sc,.svc,.cbox,.pn a,.mini li,.pro{transition:border-color .15s,background-color .15s}
+.card:hover,.sc:hover,.svc:hover,.cbox:hover,.pn a:hover,.mini li:hover,.pro:hover,.facts div:hover,.grade span:hover,.chip:hover{transform:none;box-shadow:none}
+.card:hover,.svc:hover,.cbox:hover,.pn a:hover,.mini li:hover,.pro:hover{border-color:var(--c,var(--blue))}
+.card .ico,.cbox .ico,.pro svg,.svc h2 svg{border-radius:var(--r-sm);transition:none}
+.card:hover .ico,.pro:hover svg,.svc:hover h2 svg,.step:hover .ic,.mini li:hover b>svg.i,.cbox:hover .ico,.inc li:hover svg{transform:none}
+.card:hover .go svg{transform:none}
+.card .go{text-decoration:underline;text-underline-offset:.3em;text-decoration-color:transparent;transition:text-decoration-color .15s}
+.card:hover .go{text-decoration-color:currentColor}
+.pro,.mini li,.need{background:var(--soft);border:1px solid var(--line)}
+.sc{border-left:3px solid var(--teal)}.sc.no{border-left-color:var(--coral)}
+.svc{border-left:3px solid var(--c,var(--blue))}
+.est{box-shadow:none}
+.est-r{background:#1e3a8a}
+.est-p.pop{animation:none}
+.aside{box-shadow:none}
+.facts div{backdrop-filter:none;background:var(--card)}
+.grade span,.grade b,.bd,.sc .bd,.faq summary span{border-radius:var(--r-sm)}
+.step{transition:none}.step:hover{background:none}
+.step .when .ic{border-radius:var(--r-sm);transition:none}
+.faq summary span{transition:background-color .15s}
+.faq details[open] summary span{transform:none}
+.fgrid nav a:hover,.fc a:hover{transform:none}
+.price tr{transition:none}
+
+/* hero: nền phẳng, khung mã tĩnh */
+.hero-bg{background:linear-gradient(90deg,transparent 50%,#1e3a8a 50%)}
+.ws{border-radius:var(--r);box-shadow:none;border:1px solid rgb(255 255 255/.12)}
+.code p,.chk li,.ws-bar span{animation:none!important;opacity:1;transform:none}
+.ring .fg{animation:none!important;stroke-dashoffset:0}
+.chk li::before{animation:none!important;background-color:#14b8a6;border-color:#14b8a6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+@media(max-width:860px){.hr{background:#1e3a8a}}
+
+/* hiện dần: chỉ mờ, không trượt */
+.js .rv,.js .est.rv,.js .tbl.rv,.js .sc.rv,.js .rv[data-rv="scale"]{translate:none;scale:1;transition:opacity .4s ease var(--d,0s)}
+.js .rv.in{opacity:1}
+body.leaving main,body.leaving footer{opacity:1;transform:none}

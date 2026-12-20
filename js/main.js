@@ -3,22 +3,6 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)'),R=RM.matches;
 const root=document.documentElement;root.classList.add('js');
 const $=id=>document.getElementById(id);
 
-/* nền pixel (bỏ qua .ph nằm trong .phx vì đã ẩn bằng CSS) */
-function pix(w,h,seed,cols,alpha){
- let t=seed*9301+49297;const rnd=()=>(t=(t*9301+49297)%233280)/233280;
- const z=12,out=[];
- for(let y=0;y<h;y+=z)for(let x=0;x<w;x+=z){
-  const fx=x/w,fy=1-y/h*.7;
-  if(rnd()<fx*fx*fy*.55){const c=cols[Math.floor(rnd()*cols.length)];const a=(alpha*(.35+rnd()*.65)).toFixed(2);out.push(`<rect${rnd()<.12&&!R?' class="tw"':''} x="${x}" y="${y}" width="${z-2}" height="${z-2}" fill="${c}" opacity="${a}" style="animation-delay:${(rnd()*4).toFixed(1)}s"/>`)}}
- return `<div class="pxf" aria-hidden="true"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMaxYMin slice">${out.join('')}</svg></div>`;
-}
-document.querySelectorAll('.ph').forEach((el,i)=>{
- if(el.closest('.phx'))return;
- el.insertAdjacentHTML('afterbegin',pix(560,320,i+(+el.dataset.seed||11),['#2563eb','#38bdf8','#14b8a6','#f59e0b','#fb7185'],.22));
-});
-const hr=document.querySelector('.hr');
-if(hr)hr.insertAdjacentHTML('afterbegin',pix(600,640,5,['#ffffff','#ffffff','#7dd3fc','#fbbf24'],.28));
-
 /* hiện dần khi cuộn tới và gỡ .rv sau khi xong để không đè transition hover */
 const finishRv=el=>el.classList.remove('rv','in');
 const io=new IntersectionObserver(es=>{
@@ -60,7 +44,7 @@ $('tg').addEventListener('click',()=>{
 });
 
 /* gộp scroll listener (header thu gọn + thanh tiến độ + nút lên đầu) với rAF và cache scrollHeight */
-const prog=$('prog'),topBtn=$('totop');
+const topBtn=$('totop');
 let maxScroll=Math.max(0,root.scrollHeight-innerHeight);
 const updateMaxScroll=()=>{maxScroll=Math.max(0,root.scrollHeight-innerHeight);};
 let scrollRaf=0;
@@ -69,7 +53,6 @@ const applyScroll=()=>{
  const y=scrollY,sc=y>16;
  root.classList.toggle('hs',sc);
  hdr.classList.toggle('s',sc);
- if(prog)prog.style.transform=`scaleX(${maxScroll>0?Math.min(1,y/maxScroll):0})`;
  if(topBtn)topBtn.classList.toggle('on',y>600);
 };
 const onScroll=()=>{if(!scrollRaf)scrollRaf=requestAnimationFrame(applyScroll);};
@@ -93,16 +76,6 @@ const ddA=document.querySelector('.dd>a');
 if(ddA){const dd=ddA.parentElement;ddA.setAttribute('aria-haspopup','true');
  ddA.addEventListener('click',e=>{if(innerWidth>960&&matchMedia('(hover:none)').matches&&!dd.classList.contains('open')){e.preventDefault();e.stopImmediatePropagation();dd.classList.add('open')}},true);
  document.addEventListener('click',e=>{if(!e.target.closest('.dd'))dd.classList.remove('open')});}
-
-/* chuyển trang mượt (đồng bộ 220ms với CSS .22s) */
-if(!R)document.addEventListener('click',e=>{
- const a=e.target.closest('a[href]');
- if(RM.matches||!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
- const u=new URL(a.href,location.href);
- if(u.origin!==location.origin||/^(mailto|tel):/.test(u.protocol)||(u.pathname===location.pathname&&u.search===location.search))return;
- e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=u.href,220);
-});
-addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
 
 /* FAQ mở mượt (tắt khi reduced-motion) */
 if(!R){
@@ -131,20 +104,6 @@ if(!R){
    }
   });
  });
-}
-
-/* chữ gõ xoay vòng ở hero */
-const tw=$('tw');
-if(tw&&!R){
- const w=['chỉnh sửa đồ án','viết tiểu luận','làm website','làm phần mềm, tool','thiết kế giao diện'];
- let i=0,k=w[0].length,del=true;
- const step=()=>{
-  if(RM.matches){tw.textContent=w[i];return}
-  const t=w[i];
-  if(del){k--;tw.textContent=t.slice(0,k);if(k<=0){del=false;i=(i+1)%w.length;return setTimeout(step,260)}return setTimeout(step,32)}
-  k++;tw.textContent=w[i].slice(0,k);if(k>=w[i].length){del=true;return setTimeout(step,1700)}setTimeout(step,70);
- };
- setTimeout(step,1800);
 }
 
 /* đếm số */
