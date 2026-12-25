@@ -86,7 +86,7 @@ html:not(.js) .flow-node > * {
   background: var(--blue);
   border: 2px solid var(--line);
   box-shadow: 3px 3px 0 var(--line);
-  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background-color 0.12s linear;
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background-color 0.12s linear;
 }
 
 .demo-btn:hover {
@@ -622,7 +622,7 @@ html:not(.js) .flow-node > * {
   background: var(--spark);
   border: 2px solid #fff;
   box-shadow: 2px 2px 0 #050b1f;
-  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background-color 0.12s linear;
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background-color 0.12s linear;
 }
 
 .app-run:hover {
@@ -1017,7 +1017,7 @@ html:not(.js) .flow-node > * {
 }
 
 .ui-block {
-  transition: transform 0.28s steps(4), border-color 0.18s linear, background-color 0.18s linear, color 0.18s linear;
+  transition: transform 0.28s ease-out, border-color 0.18s linear, background-color 0.18s linear, color 0.18s linear;
 }
 
 .demo--ui[data-view="before"] .ui-block {

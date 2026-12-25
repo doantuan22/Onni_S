@@ -36,10 +36,6 @@
   --hdr-h: 76px;
 }
 
-@view-transition {
-  navigation: auto;
-}
-
 /* Reset & Base
    ========================================================================== */
 *,
@@ -158,7 +154,7 @@ blockquote {
   font-weight: 700;
   text-decoration: none;
   border: 2px solid var(--spark);
-  transition: top 0.15s steps(3);
+  transition: top 0.16s ease-out;
 }
 .skip:focus {
   top: 16px;
@@ -391,7 +387,7 @@ blockquote {
   border: 2px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background-color 0.12s linear, color 0.12s linear;
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background-color 0.12s linear, color 0.12s linear;
   white-space: nowrap;
 }
 
@@ -563,7 +559,7 @@ blockquote {
   text-decoration: none;
   color: var(--ink);
   border: 2px solid transparent;
-  transition: background-color 0.12s steps(2), border-color 0.12s steps(2);
+  transition: background-color 0.16s ease-out, border-color 0.16s ease-out;
 }
 
 .nav > a:not(.nav-cta):hover,
@@ -604,16 +600,28 @@ blockquote {
   background: var(--paper);
   border: 2px solid var(--line);
   box-shadow: var(--shadow-lg);
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 4px;
   z-index: 520;
 }
 
-.dd:hover .sub,
-.dd:focus-within .sub,
-.dd.open .sub {
-  display: flex;
+@media (min-width: 961px) {
+  .sub {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.16s ease-out, transform 0.16s ease-out, visibility 0s linear 0.16s;
+  }
+
+  .dd:hover .sub,
+  .dd:focus-within .sub,
+  .dd.open .sub {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
 }
 
 .sub a {
@@ -851,7 +859,7 @@ blockquote {
   .mob-tiles span {
     background: var(--blue);
     transform: scale(0);
-    transition: transform 0.2s steps(2);
+    transition: transform 0.2s ease-out;
   }
 
   .hdr.open .mob-tiles span {
@@ -1095,7 +1103,7 @@ blockquote {
 
 .js [data-split].is-in .w-inner {
   transform: translate3d(0, 0, 0);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
 }
 
 /* Standard reveal */
@@ -1107,7 +1115,7 @@ blockquote {
 .js [data-rv]:not([data-rv="pixel"]).is-in {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s linear;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease-out;
 }
 
 /* Pixel Mask Reveal */
@@ -1130,7 +1138,7 @@ blockquote {
   background: var(--mask-bg, var(--paper));
   transform: scale(1.04);
   opacity: 1;
-  transition: transform 0.22s steps(3) var(--pd, 0ms), opacity 0.16s linear var(--pd, 0ms);
+  transition: transform 0.36s cubic-bezier(0.33, 0, 0.2, 1) var(--pd, 0ms), opacity 0.3s ease-out var(--pd, 0ms);
 }
 
 .px-mask i.alt {
@@ -1489,7 +1497,7 @@ html:not(.js) .yesno + .yesno {
   letter-spacing: 0.04em;
   color: var(--ink);
   border: 2px solid transparent;
-  transition: background-color 0.14s steps(2), color 0.14s steps(2);
+  transition: background-color 0.16s ease-out, color 0.16s ease-out;
 }
 
 .yesno-btn[aria-pressed="true"][data-mode="yes"] {
@@ -2183,7 +2191,7 @@ html:not(.js) [data-copy] { display: none; }
 
 .cta-email .ch {
   display: inline-block;
-  transition: transform 0.18s steps(2);
+  transition: transform 0.16s ease-out;
 }
 
 .cta-email:hover .ch {
@@ -2239,7 +2247,7 @@ html:not(.js) [data-copy] { display: none; }
   border: 2px solid #fff;
   background: var(--blue);
   color: #fff;
-  transition: transform 0.1s steps(2), background-color 0.12s linear;
+  transition: transform 0.16s ease-out, background-color 0.12s linear;
 }
 
 .copy-btn:hover {
@@ -2399,7 +2407,7 @@ html:not(.js) [data-copy] { display: none; }
   z-index: 9999;
   opacity: 0;
   transform: translate3d(-100px, -100px, 0);
-  transition: width 0.14s steps(2), height 0.14s steps(2), background-color 0.14s linear, opacity 0.15s linear;
+  transition: width 0.16s ease-out, height 0.16s ease-out, background-color 0.14s linear, opacity 0.15s linear;
 }
 
 .px-cursor.on {
@@ -2420,29 +2428,33 @@ html:not(.js) [data-copy] { display: none; }
   }
 }
 
+/* Màn chuyển trang (js/page.js): nằm dưới header, tông nhạt để không chớp */
 .px-curtain {
   position: fixed;
   inset: 0;
-  z-index: 9990;
+  z-index: 450;
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  grid-template-rows: repeat(6, 1fr);
   pointer-events: none;
 }
 
 .px-curtain i {
   display: block;
-  background: var(--blue);
+  background: var(--paper-2);
   transform: scale(0);
-  transition: transform 0.2s steps(2) var(--td, 0ms);
+  transform-origin: 0 0;
+  transition: transform 0.26s cubic-bezier(0.33, 0, 0.2, 1) var(--td, 0ms);
 }
 
-.px-curtain i:nth-child(5n) {
-  background: var(--deep);
+.px-curtain i:nth-child(4n + 1) {
+  background: var(--sky-50);
 }
 
-.px-curtain i:nth-child(17n) {
+.px-curtain i:nth-child(13n + 5) {
   background: var(--sky);
+}
+
+.px-curtain i:nth-child(23n + 9) {
+  background: var(--blue);
 }
 
 .px-curtain.cover {
@@ -2450,7 +2462,11 @@ html:not(.js) [data-copy] { display: none; }
 }
 
 .px-curtain.cover i {
-  transform: scale(1.04);
+  transform: scale(1.02);
+}
+
+.px-curtain.leave i {
+  transform-origin: 100% 100%;
 }
 
 .totop {
@@ -2468,14 +2484,14 @@ html:not(.js) [data-copy] { display: none; }
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px);
-  transition: opacity 0.15s linear, transform 0.15s steps(2), visibility 0s linear 0.15s;
+  transition: opacity 0.15s linear, transform 0.16s ease-out, visibility 0s linear 0.15s;
 }
 
 .totop.on {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
-  transition: opacity 0.15s linear, transform 0.15s steps(2), visibility 0s;
+  transition: opacity 0.15s linear, transform 0.16s ease-out, visibility 0s;
 }
 
 .totop:hover {

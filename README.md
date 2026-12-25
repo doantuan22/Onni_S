@@ -18,9 +18,10 @@ Onni_S/
 ├── css/style.css                   Màu, chữ, khung chung, trang chủ (màu chính trong :root)
 ├── css/service.css                 Riêng dich-vu.html (vé giá, bảng đối chiếu, biên lai)
 ├── css/detail.css                  Riêng 4 trang dich-vu/*.html
+├── js/page.js                      Chuyển trang (nạp trong <head> của mọi trang)
 ├── css/demo.css, js/demo.js        Demo tương tác ở đầu 4 trang chi tiết
 ├── css/contact.css                 Riêng lien-he.html và 404.html
-└── js/main.js                      Menu, hiệu ứng (logo hạt, tách chữ, chuyển trang pixel...), sao chép liên hệ
+└── js/main.js                      Menu, hiệu ứng (logo hạt, tách chữ...), sao chép liên hệ
 ```
 
 ## Sửa nội dung

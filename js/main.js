@@ -391,6 +391,8 @@
      ------------------------------------------------------------------------ */
   const splitEls = [...document.querySelectorAll('[data-split]')];
   if (splitEls.length) {
+    // js/page.js trả về promise này khi màn chuyển trang bắt đầu mở
+    const pageReady = window.onniPageReady || Promise.resolve();
     const splitNode = (el, counter) => {
       const children = [...el.childNodes];
       for (const node of children) {
@@ -425,7 +427,7 @@
         splitNode(el, { i: 0 });
       }
       if (el.dataset.split === 'immediate' || RM.matches || !('IntersectionObserver' in window)) {
-        requestAnimationFrame(() => el.classList.add('is-in'));
+        pageReady.then(() => requestAnimationFrame(() => el.classList.add('is-in')));
       }
     });
 
@@ -485,7 +487,7 @@
         if (el.classList.contains('is-in')) return;
         el.classList.add('is-in');
         if (el.dataset.rv === 'pixel') {
-          setTimeout(() => el.classList.add('is-done'), 420);
+          setTimeout(() => el.classList.add('is-done'), 620);
         }
       };
 
@@ -726,79 +728,6 @@
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => cursor.classList.remove('on'));
-  }
-
-  /* ------------------------------------------------------------------------
-     11. HIỆU ỨNG 11 — CHUYỂN TRANG PIXEL
-     ------------------------------------------------------------------------ */
-  if (!RM.matches) {
-    const TX_KEY = 'onni_px_tx';
-    const buildCurtain = (startCovered) => {
-      let c = document.querySelector('.px-curtain');
-      if (c) return c;
-      c = document.createElement('div');
-      c.className = startCovered ? 'px-curtain cover' : 'px-curtain';
-      c.setAttribute('aria-hidden', 'true');
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < 60; i++) {
-        const tile = document.createElement('i');
-        const col = i % 10;
-        const row = Math.floor(i / 10);
-        tile.style.setProperty('--td', `${(col + row) * 10}ms`);
-        frag.appendChild(tile);
-      }
-      c.appendChild(frag);
-      document.body.appendChild(c);
-      return c;
-    };
-
-    try {
-      if (sessionStorage.getItem(TX_KEY) === '1') {
-        sessionStorage.removeItem(TX_KEY);
-        const curtain = buildCurtain(true);
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => curtain.classList.remove('cover'));
-        });
-      }
-    } catch {}
-
-    window.addEventListener('pageshow', () => {
-      const c = document.querySelector('.px-curtain.cover');
-      if (c) c.classList.remove('cover');
-    });
-
-    document.addEventListener('click', e => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = e.target.closest('a[href]');
-      if (!a) return;
-      const href = a.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || a.target === '_blank' || a.hasAttribute('download')) return;
-
-      let dest;
-      try {
-        dest = new URL(href, window.location.href);
-      } catch {
-        return;
-      }
-      if (dest.origin !== window.location.origin) return;
-      if (dest.pathname === window.location.pathname && dest.hash) return;
-
-      e.preventDefault();
-      try { sessionStorage.setItem(TX_KEY, '1'); } catch {}
-      const curtain = buildCurtain(false);
-      void curtain.offsetWidth;
-      curtain.classList.add('cover');
-      let pending = true;
-      const navigate = () => {
-        if (!pending) return;
-        pending = false;
-        clearTimeout(deadline);
-        window.location.href = dest.href;
-      };
-      const deadline = setTimeout(navigate, 450);
-      const lastTile = curtain.lastElementChild;
-      lastTile.getAnimations?.()[0]?.finished.then(navigate, () => {});
-    });
   }
 
   /* ------------------------------------------------------------------------

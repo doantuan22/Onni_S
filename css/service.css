@@ -166,7 +166,7 @@
   color: var(--ink);
   text-decoration: none;
   filter: drop-shadow(3px 3px 0 var(--line));
-  transition: transform 0.12s steps(2), filter 0.12s steps(2), background-color 0.12s linear;
+  transition: transform 0.16s ease-out, filter 0.16s ease-out, background-color 0.12s linear;
 }
 
 /* Serrated tear-edge on right edge of each ticket */
@@ -473,7 +473,7 @@
   color: var(--ink);
   text-decoration: none;
   box-shadow: 3px 3px 0 var(--line);
-  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background-color 0.12s linear;
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background-color 0.12s linear;
 }
 
 .finder-chip:hover {
@@ -1272,7 +1272,7 @@ html:not(.js) .cmp-nojs-link {
   background: var(--paper);
   box-shadow: var(--shadow);
   text-decoration: none;
-  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background-color 0.12s linear;
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background-color 0.12s linear;
 }
 
 .pn a:hover {

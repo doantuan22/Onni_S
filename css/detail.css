@@ -1079,7 +1079,7 @@ html:not(.js) .js-only {
   border: 2px solid var(--line);
   background: #fff;
   box-shadow: var(--shadow);
-  transition: transform 0.12s steps(2), background-color 0.12s linear;
+  transition: transform 0.16s ease-out, background-color 0.12s linear;
 }
 
 .chk-label {
@@ -1107,7 +1107,7 @@ html:not(.js) .js-only {
   display: grid;
   place-items: center;
   flex: none;
-  transition: background-color 0.12s steps(2);
+  transition: background-color 0.16s ease-out;
 }
 
 .chk-box::after {
@@ -1116,7 +1116,7 @@ html:not(.js) .js-only {
   height: 12px;
   background: var(--ink);
   transform: scale(0);
-  transition: transform 0.12s steps(2);
+  transition: transform 0.16s ease-out;
 }
 
 .chk-input:checked + .chk-box {
@@ -1634,7 +1634,7 @@ html:not(.js) .js-only {
   text-align: left;
   position: relative;
   min-width: 0;
-  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
 .flow-node:hover {
@@ -2272,7 +2272,7 @@ html:not(.js) .js-only {
   background: var(--paper);
   box-shadow: var(--shadow);
   text-decoration: none;
-  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background-color 0.12s linear;
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background-color 0.12s linear;
 }
 
 .pn a.next {
