@@ -32,7 +32,7 @@
   document.querySelectorAll('.rv').forEach(el => el.classList.remove('rv', 'in'));
 
   /* ------------------------------------------------------------------------
-     1. HEADER, THANH TIẾN TRÌNH PIXEL & MENU DI ĐỘNG LẤP Ô
+     1. HEADER & MENU DI ĐỘNG LẤP Ô
      ------------------------------------------------------------------------ */
   const hdr = $('hdr');
   const mb = $('mb');
@@ -116,50 +116,15 @@
     });
   }
 
-  /* Thanh tiến trình đọc bằng ô pixel ở mép dưới header */
-  const prog = $('hdr-progress');
+  /* Nút lên đầu trang */
   const topBtn = $('totop');
-  let progCells = [];
-  if (prog) {
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 24; i++) {
-      const cell = document.createElement('span');
-      frag.appendChild(cell);
-      progCells.push(cell);
-    }
-    prog.appendChild(frag);
-  }
-
-  if (progCells.length || topBtn) {
-    let scrollRaf = 0;
-    const applyScrollUi = () => {
-      scrollRaf = 0;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-      if (progCells.length) {
-        const activeCount = Math.round(ratio * progCells.length);
-        for (let i = 0; i < progCells.length; i++) {
-          progCells[i].classList.toggle('on', i < activeCount);
-          progCells[i].classList.toggle('head', activeCount > 0 && i === activeCount - 1);
-        }
-      }
-      if (topBtn) {
-        topBtn.classList.toggle('on', window.scrollY > 560);
-      }
-    };
-    const queueScrollUi = () => {
-      if (!scrollRaf) scrollRaf = requestAnimationFrame(applyScrollUi);
-    };
-    window.addEventListener('scroll', queueScrollUi, { passive: true });
-    window.addEventListener('resize', queueScrollUi, { passive: true });
-    window.addEventListener('load', applyScrollUi);
-    applyScrollUi();
-
-    if (topBtn) {
-      topBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' });
-      });
-    }
+  if (topBtn) {
+    const syncTopBtn = () => topBtn.classList.toggle('on', window.scrollY > 560);
+    window.addEventListener('scroll', syncTopBtn, { passive: true });
+    syncTopBtn();
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' });
+    });
   }
 
   /* Subnav trang con (giữ tương thích) */
@@ -658,37 +623,6 @@
       window.addEventListener('scroll', checkGrades, { passive: true });
       checkGrades();
     }
-  }
-
-  /* ------------------------------------------------------------------------
-     8. HIỆU ỨNG 8 — ĐƯỜNG RAY QUY TRÌNH THEO CUỘN (FALLBACK KHI CẦN)
-     ------------------------------------------------------------------------ */
-  const stepsWrap = $('steps-wrap');
-  const supportsScrollTimeline = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline: view()');
-  if (stepsWrap && !RM.matches && !supportsScrollTimeline) {
-    let stepsActive = false;
-    let stepsRaf = 0;
-    const updateRail = () => {
-      stepsRaf = 0;
-      const rect = stepsWrap.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const p = Math.min(1, Math.max(0.05, (vh * 0.85 - rect.top) / (vh * 0.55)));
-      stepsWrap.style.setProperty('--rail-p', p.toFixed(3));
-    };
-    const onRailScroll = () => {
-      if (stepsActive && !stepsRaf) stepsRaf = requestAnimationFrame(updateRail);
-    };
-    if ('IntersectionObserver' in window) {
-      const rObs = new IntersectionObserver(entries => {
-        stepsActive = entries[0].isIntersecting;
-        if (stepsActive) onRailScroll();
-      });
-      rObs.observe(stepsWrap);
-    } else {
-      stepsActive = true;
-    }
-    window.addEventListener('scroll', onRailScroll, { passive: true });
-    updateRail();
   }
 
   /* ------------------------------------------------------------------------

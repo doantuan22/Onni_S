@@ -57,7 +57,7 @@ Vercel:
 
 - Giao diện "xưởng pixel": nền sáng, màu theo logo (#38bdf8, #2563eb, #1d4ed8, điểm nhấn #f59e0b), ô vuông cạnh cứng, bóng lệch không mờ. Giá ghi ở trang chủ, `dich-vu.html` và các trang `dich-vu/*.html`; khi đổi giá phải sửa ở cả các nơi đó và trong JSON-LD.
 - Trang liên hệ: hai kênh email và điện thoại có nút sao chép, nút soạn email mở ứng dụng thư (`mailto:`), không có form.
-- Hiệu ứng: logo tự ráp từ hạt pixel (né chuột, bấm để tách), tiêu đề trồi từng từ, thẻ dịch vụ xếp chồng khi cuộn, đóng dấu A+, đường ray quy trình, chuyển trang bằng lưới ô vuông, 4 demo tương tác ở trang chi tiết.
+- Hiệu ứng: logo tự ráp từ hạt pixel (né chuột, bấm để tách), tiêu đề trồi từng từ, thẻ dịch vụ xếp chồng khi cuộn, đóng dấu A+, chuyển trang bằng lưới ô vuông, 4 demo tương tác ở trang chi tiết.
 - Tắt JS vẫn đọc được toàn bộ nội dung; các nút chỉ chạy bằng JS tự ẩn.
 - Mọi hiệu ứng chuyển động tắt khi người dùng bật "giảm chuyển động" trong hệ điều hành.
 

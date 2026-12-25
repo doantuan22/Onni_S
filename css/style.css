@@ -483,7 +483,7 @@ blockquote {
 }
 
 /* ==========================================================================
-   1. HEADER & PIXEL PROGRESS & MOBILE PIXEL MENU
+   1. HEADER & MOBILE PIXEL MENU
    ========================================================================== */
 .hdr {
   position: sticky;
@@ -675,36 +675,6 @@ blockquote {
   stroke: var(--ink);
   stroke-width: 2.5;
   fill: none;
-}
-
-/* Pixel Reading Progress Bar along bottom edge of header */
-.hdr-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 6px;
-  display: grid;
-  grid-template-columns: repeat(24, 1fr);
-  gap: 2px;
-  padding-inline: 2px;
-  pointer-events: none;
-  background: transparent;
-}
-
-.hdr-progress span {
-  display: block;
-  height: 100%;
-  background: transparent;
-  transition: background-color 0.08s steps(1);
-}
-
-.hdr-progress span.on {
-  background: var(--blue);
-}
-
-.hdr-progress span.head {
-  background: var(--spark);
 }
 
 /* Mobile Pixel Curtain Menu */
@@ -1879,124 +1849,29 @@ html:not(.js) .yesno + .yesno {
 }
 
 /* ==========================================================================
-   6. PROCESS 4 STEPS + SCROLL RAIL (Effect 8)
+   6. PROCESS 4 STEPS
    ========================================================================== */
-.steps {
-  position: relative;
-}
-
-.steps-rail-wrap {
-  position: relative;
+.process {
   margin-top: 40px;
-}
-
-.steps-rail {
-  position: relative;
-  height: 12px;
-  border: 2px solid var(--line);
-  background: var(--paper);
-  margin-bottom: 24px;
-  overflow: visible;
-}
-
-.steps-fill {
-  height: 100%;
-  width: 100%;
-  background: var(--blue);
-  transform-origin: left center;
-  transform: scaleX(var(--rail-p, 1));
-}
-
-.steps-runner {
-  position: absolute;
-  top: 50%;
-  left: calc(var(--rail-p, 1) * 100%);
-  width: 18px;
-  height: 18px;
-  background: var(--spark);
-  border: 2px solid var(--line);
-  transform: translate(-50%, -50%);
-}
-
-@supports (animation-timeline: view()) {
-  .steps-fill {
-    animation: rail-grow linear both;
-    animation-timeline: view();
-    animation-range: entry 15% cover 55%;
-  }
-  .steps-runner {
-    animation: runner-move linear both;
-    animation-timeline: view();
-    animation-range: entry 15% cover 55%;
-  }
-  @keyframes rail-grow {
-    from { transform: scaleX(0.05); }
-    to { transform: scaleX(1); }
-  }
-  @keyframes runner-move {
-    from { left: 2%; }
-    to { left: 98%; }
-  }
 }
 
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.step-card {
-  border: 2px solid var(--line);
-  background: var(--paper);
-  box-shadow: var(--shadow);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.step-num {
-  font-family: var(--font-px);
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--blue);
-}
-
-.step-card h3 {
-  font-family: var(--font-disp);
-  font-weight: 700;
-  font-size: 22px;
-  line-height: 1.2;
-}
-
-.step-card p {
-  font-size: 16px;
-  color: var(--ink-2);
-}
-
-@media (max-width: 960px) {
-  .steps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .steps-rail {
-    display: none;
-  }
-}
-
-@media (max-width: 560px) {
-  .steps-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* A shared timeline keeps the marker aligned even on the vertical track. */
-.process {
-  view-timeline-name: --process;
-}
-
-.process .steps-grid {
   gap: clamp(24px, 3vw, 48px);
+  counter-reset: step;
+}
+
+.steps-grid li {
+  counter-increment: step;
+}
+
+.steps-grid li::before {
+  content: "0" counter(step);
+  display: block;
+  margin-bottom: 14px;
+  font: 700 40px/1 var(--font-px);
+  color: var(--blue);
 }
 
 .process h3 {
@@ -2004,73 +1879,19 @@ html:not(.js) .yesno + .yesno {
   margin-bottom: 10px;
 }
 
-.process p { color: var(--ink-2); }
-
-.process .steps-rail {
-  display: block;
-  height: 8px;
-  overflow: clip;
-  overflow-clip-margin: 12px;
-}
-
-.process .steps-runner {
-  top: -7px;
-  left: 0;
-  width: 100%;
-  background: none;
-  border: none;
-  transform: translateX(calc(var(--rail-p, 1) * 100%));
-  animation: none;
-}
-
-.process .steps-runner::before {
-  content: "";
-  display: block;
-  width: 18px;
-  height: 18px;
-  margin-left: -9px;
-  background: var(--spark);
-  border: 2px solid var(--ink);
+.process p {
+  color: var(--ink-2);
 }
 
 @media (max-width: 960px) {
-  .process .steps-grid {
-    grid-template-columns: 1fr;
-    padding-left: 36px;
-  }
-  .process .steps-rail {
-    position: absolute;
-    inset: 5px auto 5px 5px;
-    width: 8px;
-    height: auto;
-    margin: 0;
-  }
-  .process .steps-fill {
-    transform-origin: center top;
-    transform: scaleY(var(--rail-p, 1));
-  }
-  .process .steps-runner {
-    top: -9px;
-    left: 2px;
-    height: 100%;
-    transform: translateY(calc(var(--rail-p, 1) * 100%));
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@supports (animation-timeline: view()) {
-  .process .steps-fill,
-  .process .steps-runner {
-    animation: rail-grow linear both;
-    animation-timeline: --process;
-    animation-range: cover 10% cover 70%;
-  }
-  .process .steps-runner { animation-name: travel-x; }
-  @keyframes travel-x { from { transform: translateX(0); } to { transform: translateX(100%); } }
-  @media (max-width: 960px) {
-    .process .steps-fill { animation-name: grow-y; }
-    .process .steps-runner { animation-name: travel-y; }
-    @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-    @keyframes travel-y { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@media (max-width: 560px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2817,13 +2638,6 @@ html:not(.js) [data-copy] { display: none; }
     opacity: 1 !important;
     transform: none !important;
   }
-  .steps-fill {
-    transform: scaleX(1) !important;
-  }
-  .steps-runner {
-    left: 98% !important;
-  }
-  .process .steps-runner { display: none; }
 }
 
 /* Màn rất hẹp (<375px): nút được xuống dòng thay vì tràn */
