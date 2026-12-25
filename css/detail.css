@@ -124,7 +124,7 @@ html:not(.js) .js-only {
 }
 
 .detail-svc-no {
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-size: 22px;
   font-weight: 700;
   line-height: 1;
@@ -444,7 +444,7 @@ html:not(.js) .js-only {
 }
 
 .fact-idx {
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
@@ -1173,7 +1173,7 @@ html:not(.js) .js-only {
 }
 
 .chk-num {
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-size: 20px;
   font-weight: 700;
   color: var(--ink-2);

@@ -33,7 +33,7 @@ Onni_S/
 
 ## Mở trên máy
 
-Mở trực tiếp file `index.html` bằng trình duyệt. Cần có mạng để tải font Bricolage Grotesque, Be Vietnam Pro, JetBrains Mono và Pixelify Sans từ Google Fonts (Pixelify chỉ dùng cho chữ không dấu: wordmark, số, A+, 404); không có mạng trang vẫn chạy, chỉ đổi sang font mặc định.
+Mở trực tiếp file `index.html` bằng trình duyệt. Cần có mạng để tải font Bricolage Grotesque, Be Vietnam Pro, JetBrains Mono và Pixelify Sans từ Google Fonts (Pixelify chỉ dùng cho wordmark, A+ và 404; không dùng cho số vì 2, 5 và 8 trông giống nhau); không có mạng trang vẫn chạy, chỉ đổi sang font mặc định.
 
 ## Đưa lên mạng
 

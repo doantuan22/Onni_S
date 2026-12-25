@@ -211,7 +211,7 @@
 }
 
 .biz-no {
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-size: 20px;
   line-height: 1;
   padding: 3px 8px;
@@ -251,7 +251,7 @@
 }
 
 .biz-val--tel {
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-weight: 700;
   font-size: clamp(38px, 5.4vw, 72px);
   letter-spacing: 0.02em;
@@ -524,7 +524,7 @@
 }
 
 .prep-no {
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-size: 26px;
   font-weight: 700;
   line-height: 1;
@@ -591,14 +591,14 @@
   border-bottom: 0;
 }
 
-.prep-tick {
+.prep-items .prep-tick {
   width: 24px;
   height: 24px;
   display: grid;
   place-items: center;
   margin-top: 2px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   border: 2px solid var(--line);
   background: var(--paper-2);

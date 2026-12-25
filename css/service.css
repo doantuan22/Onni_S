@@ -579,7 +579,7 @@
 }
 
 .cmp-no {
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-size: 20px;
   font-weight: 700;
   line-height: 1;
@@ -1192,7 +1192,7 @@ html:not(.js) .cmp-nojs-link {
 }
 
 .input-num {
-  font-family: var(--font-px);
+  font-family: var(--font-mono);
   font-size: 28px;
   font-weight: 700;
   line-height: 1;
